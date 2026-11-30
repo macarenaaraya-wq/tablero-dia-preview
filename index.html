@@ -205,9 +205,52 @@
   .short .now { padding: 10px 14px 12px; }
   .short .now .ttl { font-size: 21px; }
   .short .chip { height: 52px; }
+  /* ===== Colores por agenda con más contraste =====
+     Haulmer = índigo · Personal (Topito y familia) = ámbar (distinto del coral de "No interrumpir") */
+  .col.work, .col.personal { background: #FFFFFF; padding: 0 0 10px; overflow: hidden; }
+  .col .col-head { padding: 12px 16px; margin-bottom: 8px; }
+  .col.work .col-head { background: #4B4BE0; }
+  .col.personal .col-head { background: #E39A1E; }
+  .col .col-name, .col .col-count { color: #FFFFFF; }
+  .col .col-count { opacity: 0.85; }
+  .col .col-name i { background: #FFFFFF !important; }
+  .col .list { padding: 0 10px; }
+  .work .ev.live { background: #E6E6FC; box-shadow: inset 4px 0 0 #4B4BE0; }
+  .personal .ev.live { background: #FCEFD8; box-shadow: inset 4px 0 0 #E39A1E; }
+  .work .ev.live .tm { color: #3B3BC4; }
+  .personal .ev.live .tm { color: #A86A00; }
+  .work .ev .tm { color: #3B3BC4; }
+  .personal .ev .tm { color: #A86A00; }
+  .work-c { background: #4B4BE0; }
+  .personal-c { background: #E39A1E; }
+
+  /* En curso: color pleno de su agenda */
+  .now, .now.work { background: #4B4BE0; color: #FFFFFF; }
+  .now.personal { background: #E39A1E; color: #FFFFFF; }
+  .now .top, .now .also { color: rgba(255,255,255,0.85); }
+  .now .bar, .now.personal .bar { background: rgba(255,255,255,0.3); }
+  .now .bar span, .now.personal .bar span { background: #FFFFFF; }
+  .now.idle { background: #EDF6F0; color: #3F7A5C; }
+  .now.idle .top { color: #3F7A5C; }
+
+  /* Siguiente: blanco con borde de su agenda */
+  .nx, .nx.work { border: 2px solid #4B4BE0; box-shadow: inset 6px 0 0 #4B4BE0; padding-left: 18px; }
+  .nx.personal { border-color: #E39A1E; box-shadow: inset 6px 0 0 #E39A1E; }
+  .nx.work .tm { color: #3B3BC4; }
+  .nx.personal .tm { color: #A86A00; }
+  .nx .in, .nx.work .in { background: #E6E6FC; color: #3B3BC4; }
+  .nx.personal .in { background: #FCEFD8; color: #A86A00; }
+  .nx.soon .in { background: #FFF1DD; color: #C9731F; }
+
+  /* Aviso para pasar a pantalla completa */
+  .fs-hint { position: fixed; left: 50%; bottom: 14px; -webkit-transform: translateX(-50%); transform: translateX(-50%);
+             background: rgba(46,48,56,0.85); color: #FFFFFF; font-size: 14px; padding: 8px 16px; border-radius: 9999px;
+             display: none; }
+  .fs-hint.on { display: block; }
 </style>
 </head>
 <body>
+<div class="fs-hint" id="fsHint">Toca la pantalla para ocultar la barra</div>
 <div class="screen flex">
 
   <aside class="side flex">
@@ -543,7 +586,7 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-11-30.8";
+  var BUILD = "2026-11-30.9";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
@@ -569,6 +612,24 @@
   fit();
   window.addEventListener("resize", fit);
   window.addEventListener("orientationchange", function () { setTimeout(fit, 300); });
+
+  // ===== Pantalla completa: un toque oculta la barra de la URL =====
+  function isFull() {
+    return !!(document.fullscreenElement || document.webkitFullscreenElement || document.webkitIsFullScreen || document.mozFullScreen);
+  }
+  function goFull() {
+    var el = document.documentElement;
+    var fn = el.requestFullscreen || el.webkitRequestFullscreen || el.webkitRequestFullScreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+    if (fn && !isFull()) { try { fn.call(el); } catch (e) {} }
+    setTimeout(function () { window.scrollTo(0, 1); fit(); }, 300);
+  }
+  var canFull = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen || document.documentElement.webkitRequestFullScreen);
+  function syncHint() { $("fsHint").className = "fs-hint" + (canFull && !isFull() ? " on" : ""); setTimeout(fit, 200); }
+  document.addEventListener("click", goFull);
+  document.addEventListener("touchend", goFull);
+  document.addEventListener("fullscreenchange", syncHint);
+  document.addEventListener("webkitfullscreenchange", syncHint);
+  syncHint();
 
   render();
   loadWeather();
