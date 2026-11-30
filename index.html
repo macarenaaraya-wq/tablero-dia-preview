@@ -247,6 +247,7 @@
              background: rgba(46,48,56,0.85); color: #FFFFFF; font-size: 14px; padding: 8px 16px; border-radius: 9999px;
              display: none; }
   .fs-hint.on { display: block; }
+  .emj { width: 1.1em; height: 1.1em; vertical-align: -0.18em; margin-right: 0.3em; }
 </style>
 </head>
 <body>
@@ -323,20 +324,20 @@
   var EVENTS = [
     { s: "09:45", e: "11:00", t: "Focus Time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
     { s: "11:00", e: "12:00", t: "Sync Design Chapter", cal: "Haulmer", group: "work", guests: 1 },
-    { s: "11:45", e: "12:30", t: "Facu", cal: "Topito", group: "personal", shared: true },
+    { s: "11:45", e: "12:30", t: "\uD83D\uDEB8 Facu", cal: "Topito", group: "personal", shared: true },
     { s: "11:45", e: "13:30", t: "assessments", cal: "Haulmer", group: "work", guests: 0 },
     { s: "12:30", e: "13:00", t: "Discuss fotos", cal: "Haulmer", group: "work", guests: 2 },
-    { s: "13:00", e: "14:00", t: "Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
-    { s: "14:00", e: "14:15", t: "Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 6 },
+    { s: "13:00", e: "14:00", t: "\uD83E\uDD57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
+    { s: "14:00", e: "14:15", t: "\uD83E\uDD9A Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 6 },
     { s: "14:30", e: "15:00", t: "Eduardo / Macarena", cal: "Haulmer", group: "work", guests: 1 },
     { s: "15:00", e: "15:30", t: "Catalina / Macarena", cal: "Haulmer", group: "work", guests: 1 },
-    { s: "15:00", e: "15:45", t: "samanta avila", cal: "Topito", group: "personal", shared: true },
+    { s: "15:00", e: "15:45", t: "\uD83E\uDDE9 samanta ávila", cal: "Topito", group: "personal", shared: true },
     { s: "15:30", e: "16:00", t: "Maria de los Angeles / Macarena", cal: "Haulmer", group: "work", guests: 1 },
-    { s: "15:45", e: "16:30", t: "Helena Von Frey", cal: "Topito", group: "personal", shared: true },
+    { s: "15:45", e: "16:30", t: "\uD83E\uDDE9 Helena Von Frey", cal: "Topito", group: "personal", shared: true },
     { s: "16:00", e: "16:30", t: "Revision skills | copilot PD para PRD", cal: "Haulmer", group: "work", guests: 1 },
-    { s: "16:30", e: "17:15", t: "Salvador Gonzalez", cal: "Topito", group: "personal", shared: true },
+    { s: "16:30", e: "17:15", t: "\uD83E\uDDE9 Salvador González", cal: "Topito", group: "personal", shared: true },
     { s: "16:45", e: "18:30", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
-    { s: "18:15", e: "19:00", t: "Vicente Leiva", cal: "Topito", group: "personal", shared: true },
+    { s: "18:15", e: "19:00", t: "\uD83E\uDDE9 Vicente Leiva", cal: "Topito", group: "personal", shared: true },
     { s: "19:00", e: "20:00", t: "Revision de cierre de mes", cal: "Mokisha", group: "personal", guests: 0 }
   ];
 
@@ -350,6 +351,30 @@
   function toMin(s) { var p = s.split(":"); return (+p[0]) * 60 + (+p[1]); }
   function hhmm(m) { return pad(Math.floor(m / 60)) + ":" + pad(m % 60); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  // Emojis como imágenes Twemoji: Android 4.4 no tiene fuente para los emojis nuevos (saldrían cuadraditos)
+  var EMOJI_RE = /(?:[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF])\uFE0F?(?:\u200D(?:[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF])\uFE0F?)*/g;
+  var EMOJI_CDN = "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/";
+  function emojiCode(seq) {
+    var hasZwj = seq.indexOf("\u200D") >= 0, out = [];
+    for (var i = 0; i < seq.length; i++) {
+      var c = seq.charCodeAt(i);
+      if (c >= 0xD800 && c <= 0xDBFF) { c = (c - 0xD800) * 0x400 + (seq.charCodeAt(++i) - 0xDC00) + 0x10000; }
+      if (c === 0xFE0F && !hasZwj) continue;
+      out.push(c.toString(16));
+    }
+    return out.join("-");
+  }
+  function emo(s) {
+    s = String(s).replace(/^\s+|\s+$/g, "");
+    var html = "", last = 0, m;
+    EMOJI_RE.lastIndex = 0;
+    while ((m = EMOJI_RE.exec(s))) {
+      html += esc(s.slice(last, m.index)) +
+        '<img class="emj" alt="" src="' + EMOJI_CDN + emojiCode(m[0]) + '.png" onerror="this.style.display=\'none\'">';
+      last = m.index + m[0].length;
+    }
+    return html + esc(s.slice(last));
+  }
   function cleanTitle(s) { return String(s).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, "").replace(/^\s+/, ""); }
   function dur(m) {
     if (m < 60) return m + " min";
@@ -432,7 +457,7 @@
     var cur = segs[0] || { k: "go", e: toMin(DAY.end), ev: null };
     var sub;
     if (cur.k === "stop") {
-      sub = (cur.ev ? cur.ev.t : "En reunion") + " · hasta " + hhmm(cur.e);
+      sub = (cur.ev ? cleanTitle(cur.ev.t) : "En reunion") + " · hasta " + hhmm(cur.e);
     } else if (cur.k === "away") {
       sub = "Vuelve a las " + hhmm(cur.e);
     } else {
@@ -454,9 +479,9 @@
       var pct = Math.max(3, Math.min(100, Math.round((now - l.sm) / (l.em - l.sm) * 100)));
       html = '<div class="now ' + l.group + '">' +
         '<div class="top flex"><span>' + l.s + " – " + l.e + " · " + esc(l.cal) + "</span><span>quedan " + dur(l.em - now) + "</span></div>" +
-        '<div class="ttl">' + esc(cleanTitle(l.t)) + "</div>" +
+        '<div class="ttl">' + emo((l.t)) + "</div>" +
         '<div class="bar"><span style="width:' + pct + '%"></span></div>' +
-        (live.length > 1 ? '<div class="also">+ ' + esc(cleanTitle(live[1].t)) + (live.length > 2 ? " y " + (live.length - 2) + " más" : "") + "</div>" : "") +
+        (live.length > 1 ? '<div class="also">+ ' + emo((live[1].t)) + (live.length > 2 ? " y " + (live.length - 2) + " más" : "") + "</div>" : "") +
         "</div>";
     } else {
       html = '<div class="now idle"><div class="top flex"><span>Nada en curso</span></div><div class="ttl">Tiempo libre</div></div>';
@@ -471,7 +496,7 @@
       $("next").innerHTML = '<div class="nx ' + nx.group + (inN <= 15 ? " soon" : "") + '">' +
         '<div class="nx-top flex"><span class="tm">' + nx.s + '<small> – ' + nx.e + "</small></span>" +
         '<span class="in">en ' + dur(inN) + "</span></div>" +
-        '<div class="nm">' + esc(cleanTitle(nx.t)) + "</div></div>";
+        '<div class="nm">' + emo((nx.t)) + "</div></div>";
     } else {
       $("next").innerHTML = '<div class="nx"><div class="nm">No quedan eventos hoy</div></div>';
     }
@@ -505,7 +530,7 @@
       var st = ev.sm <= now ? "live" : "up";
       open += '<div class="ev flex ' + st + '">' +
         '<div class="tm">' + ev.s + "<small>" + ev.e + "</small></div>" +
-        '<div class="nm">' + esc(cleanTitle(ev.t)) + "</div>" +
+        '<div class="nm">' + emo((ev.t)) + "</div>" +
         "</div>";
       pend++;
     }
@@ -586,7 +611,7 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-11-30.9";
+  var BUILD = "2026-11-30.10";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
