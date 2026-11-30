@@ -72,7 +72,7 @@
   .bar-top { margin-bottom: 14px; }
   .chip {
     -webkit-align-items: center; align-items: center;
-    background: #FFFFFF; border-radius: 9999px; height: 52px; padding: 0 18px;
+    background: #FFFFFF; border-radius: 9999px; height: 60px; padding: 0 18px;
   }
   .weather { -webkit-flex: 1; flex: 1; margin-right: 14px; min-width: 0; padding: 0 16px 0 14px; }
   .weather .temp { font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 300; margin-right: 8px; }
@@ -85,21 +85,21 @@
   .tz b { font-family: "Outfit", sans-serif; font-size: 15px; font-weight: 400; color: #2E3038; }
   .weather .ico { width: 24px; height: 24px; margin-right: 8px; -webkit-flex-shrink: 0; flex-shrink: 0; }
 
-  .focus { padding-right: 12px; width: 296px; -webkit-flex-shrink: 0; flex-shrink: 0; }
-  .focus .st { min-width: 0; }
-  .focus .st-l, .focus .st-s { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .focus .st { -webkit-flex: 1; flex: 1; }
-  .focus .st-l { font-size: 17px; font-weight: 500; line-height: 1.1; }
-  .focus .st-s { font-size: 13px; color: #A7A9B0; margin-top: 2px; }
-  .focus .sdot { width: 10px; height: 10px; border-radius: 50%; margin-right: 12px; -webkit-flex-shrink: 0; flex-shrink: 0; }
-  .badge { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 9999px; padding: 4px 9px; margin-left: 10px; white-space: nowrap; -webkit-flex-shrink: 0; flex-shrink: 0; background: #F1F0EC; color: #A7A9B0; }
-  .focus.on { background: #ECECFE; color: #3D3DB8; }
-  .focus.on .st-s { color: #8585C8; }
-  .focus.on .badge { background: #8C8CFF; color: #FFFFFF; }
-  .s-free .sdot { background: #5CC48F; }
-  .s-busy .sdot { background: #FF8A80; }
-  .s-lunch .sdot { background: #F5C66B; }
-  .s-focus .sdot { background: #8C8CFF; }
+  /* Señal "¿puedo pasar?" — verde = sí, coral = no */
+  .focus { width: 340px; -webkit-flex-shrink: 0; flex-shrink: 0; padding: 0 18px 0 10px; color: #FFFFFF;
+           -webkit-transition: background .4s; transition: background .4s; }
+  .focus.go   { background: #46B37E; }
+  .focus.stop { background: #EE6457; }
+  .focus .ic { width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; margin-right: 12px;
+               -webkit-flex-shrink: 0; flex-shrink: 0; position: relative; }
+  .focus .ic svg { position: absolute; left: 9px; top: 9px; width: 22px; height: 22px; }
+  .focus .ic:after { content: ""; position: absolute; left: -5px; top: -5px; right: -5px; bottom: -5px;
+                     border-radius: 50%; border: 2px solid rgba(255,255,255,0.55); }
+  .focus.go .ic:after { display: none; }
+  .focus.stop .ic:after { -webkit-animation: pulse 2s ease-in-out infinite; animation: pulse 2s ease-in-out infinite; }
+  .focus .st { -webkit-flex: 1; flex: 1; min-width: 0; }
+  .focus .st-l { font-size: 22px; font-weight: 600; line-height: 1.05; white-space: nowrap; }
+  .focus .st-s { font-size: 14px; margin-top: 3px; color: rgba(255,255,255,0.88); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .cols { -webkit-flex: 1; flex: 1; min-height: 0; }
   .col {
@@ -180,13 +180,12 @@
           <div><span>Barcelona</span><b id="tzBcn">--:--</b></div>
         </div>
       </div>
-      <div class="chip focus flex" id="focus">
-        <span class="sdot pulse" id="sDot"></span>
+      <div class="chip focus flex go" id="focus">
+        <span class="ic" id="sIc"></span>
         <div class="st">
           <div class="st-l" id="sLbl">&nbsp;</div>
           <div class="st-s" id="sSub">&nbsp;</div>
         </div>
-        <span class="badge" id="sBadge"></span>
       </div>
     </div>
 
@@ -274,25 +273,25 @@
     return t;
   }
 
+  var IC_GO = '<svg viewBox="0 0 24 24" fill="none" stroke="#46B37E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var IC_STOP = '<svg viewBox="0 0 24 24" fill="none" stroke="#EE6457" stroke-width="2.6" stroke-linecap="round"><path d="M6 12h12"/></svg>';
+
   function renderStatus(now) {
     var live = liveAt(now), af = autoFocus(now);
-    var on = !!af;
-    var cls, lbl, sub;
-    if (on) {
-      cls = "s-focus"; lbl = "Modo foco";
-      sub = "Hasta las " + af.e;
+    var go, lbl, sub;
+    if (af) {
+      go = false; lbl = "No interrumpir"; sub = "Modo foco · hasta las " + af.e;
     } else if (live.length === 1 && LUNCH_RE.test(live[0].t)) {
-      cls = "s-lunch"; lbl = "Almorzando"; sub = "Vuelvo a las " + live[0].e;
+      go = true; lbl = "Puedes pasar"; sub = "Estoy almorzando";
     } else if (live.length) {
-      cls = "s-busy"; lbl = "En reunión"; sub = "Libre a las " + hhmm(nextFree(now));
+      go = false; lbl = "No interrumpir"; sub = "En reunión · libre a las " + hhmm(nextFree(now));
     } else {
       var up = null;
       for (var i = 0; i < EVENTS.length; i++) if (EVENTS[i].sm > now && (!up || EVENTS[i].sm < up.sm)) up = EVENTS[i];
-      cls = "s-free"; lbl = "Disponible"; sub = up ? "Hasta las " + up.s : "Resto del día libre";
+      go = true; lbl = "Puedes pasar"; sub = up ? "Disponible hasta las " + up.s : "Disponible el resto del día";
     }
-    $("sBadge").textContent = on ? "Foco on" : "Foco off";
-    $("focus").className = "chip focus flex " + cls + (on ? " on" : "");
-    $("sDot").className = "sdot" + (cls === "s-free" ? "" : " pulse");
+    $("focus").className = "chip focus flex " + (go ? "go" : "stop");
+    $("sIc").innerHTML = go ? IC_GO : IC_STOP;
     $("sLbl").textContent = lbl;
     $("sSub").textContent = sub;
   }
