@@ -90,7 +90,7 @@
   .day-bar i { position: absolute; top: 0; bottom: 0; }
   .day-bar i.go { background: #A6DDBF; }
   .day-bar i.stop { background: #F5A39B; }
-  .day-bar i.away { background: #D9DADF; }
+  .day-bar i.away { background: #7A9BB8; }
   .day-bar i.past { opacity: 0.35; }
   .day-bar b { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: #2E3038; border-radius: 2px; }
   .day-ticks { position: relative; height: 14px; margin-top: 4px; }
@@ -100,7 +100,7 @@
   .slot .sd { width: 10px; height: 10px; border-radius: 50%; margin-right: 10px; -webkit-flex-shrink: 0; flex-shrink: 0; }
   .slot.go .sd { background: #46B37E; }
   .slot.stop .sd { background: #EE6457; }
-  .slot.away .sd { background: #B9BBC1; }
+  .slot.away .sd { background: #5B7C99; }
   .slot .tm { font-family: "Outfit", sans-serif; font-size: 18px; font-weight: 300; width: 58px; -webkit-flex-shrink: 0; flex-shrink: 0; }
   .slot .nm { font-size: 15px; font-weight: 500; min-width: 0; -webkit-flex: 1; flex: 1; line-height: 1.2; }
   .slot .nm small { display: block; font-size: 13px; font-weight: 400; color: #A7A9B0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -129,7 +129,7 @@
   .focus { width: 340px; -webkit-flex-shrink: 0; flex-shrink: 0; padding: 0 18px 0 10px; color: #FFFFFF;
            -webkit-transition: background .4s; transition: background .4s; }
   .focus.go   { background: #46B37E; }
-  .focus.away { background: #B9BBC1; }
+  .focus.away { background: #5B7C99; }
   .focus.away .ic:after { display: none; }
   .focus.stop { background: #EE6457; }
   .focus .ic { width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; margin-right: 12px;
@@ -453,7 +453,7 @@
   var IC = {
     go: '<svg viewBox="0 0 24 24" fill="none" stroke="#46B37E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     stop: '<svg viewBox="0 0 24 24" fill="none" stroke="#EE6457" stroke-width="2.6" stroke-linecap="round"><path d="M6 12h12"/></svg>',
-    away: '<svg viewBox="0 0 24 24" fill="none" stroke="#9A9CA3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>'
+    away: '<svg viewBox="0 0 24 24" fill="none" stroke="#5B7C99" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>'
   };
   var LBL = { go: "Puedes pasar", stop: "No interrumpir", away: "No estoy" };
 
@@ -618,7 +618,7 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-11-30.12";
+  var BUILD = "2026-11-30.13";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
