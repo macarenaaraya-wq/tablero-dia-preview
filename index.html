@@ -424,8 +424,23 @@
     lastKey = now;
   }
 
+  // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
+  var BUILD = "2026-11-30.4";
+  function checkUpdate() {
+    var x = new XMLHttpRequest();
+    x.open("GET", location.pathname + "?nc=" + Date.now(), true);
+    x.setRequestHeader("Cache-Control", "no-cache");
+    x.onreadystatechange = function () {
+      if (x.readyState !== 4 || x.status !== 200) return;
+      var m = /var BUILD = "([^"]+)"/.exec(x.responseText);
+      if (m && m[1] !== BUILD) location.replace(location.pathname + "?v=" + m[1] + (sim ? "&hora=" + sim[1] + ":" + sim[2] : ""));
+    };
+    x.send();
+  }
+
   render();
   loadWeather();
+  setInterval(checkUpdate, 2 * 60 * 1000);
   setInterval(function () { if (nowMin() !== lastKey) render(); }, 5000);
   setInterval(loadWeather, 30 * 60 * 1000);
 })();
