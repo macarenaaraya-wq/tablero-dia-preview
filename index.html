@@ -187,8 +187,9 @@
     color: #E53935;
   }
   .empty { font-size: 15px; color: #9A9CA3; padding: 14px 10px; }
-  .past-head { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #B3B5BB;
+  .past-head, .day-head { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #B3B5BB;
                padding: 14px 10px 6px; margin-top: 6px; border-top: 1px dashed #ECEAE5; }
+  .day-head { color: #6B6BFF; border-top-color: #D1D1F5; }
 
   .work .col-name i { background: #8C8CFF; }
   .personal .col-name i { background: #FFA48C; }
@@ -339,7 +340,14 @@
     { s: "16:30", e: "17:15", t: "\uD83E\uDDE9 Salvador González", cal: "Topito", group: "personal", shared: true },
     { s: "16:45", e: "18:30", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
     { s: "18:15", e: "19:00", t: "\uD83E\uDDE9 Vicente Leiva", cal: "Topito", group: "personal", shared: true },
-    { s: "19:00", e: "20:00", t: "Revisión de cierre de mes", cal: "Mokisha", group: "personal", guests: 0 }
+    { s: "19:00", e: "20:00", t: "Revisión de cierre de mes", cal: "Mokisha", group: "personal", guests: 0 },
+    // Día siguiente (day: 1). Se muestra cuando hoy queda casi vacío.
+    { day: 1, s: "09:00", e: "09:30", t: "Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 6 },
+    { day: 1, s: "10:00", e: "10:30", t: "1:1 PM", cal: "Haulmer", group: "work", guests: 1 },
+    { day: 1, s: "11:00", e: "12:00", t: "Focus Time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
+    { day: 1, s: "12:30", e: "13:00", t: "Sync diseño", cal: "Haulmer", group: "work", guests: 2 },
+    { day: 1, s: "15:00", e: "15:45", t: "\uD83E\uDDE9 Cita Topito", cal: "Topito", group: "personal", shared: true },
+    { day: 1, s: "16:00", e: "17:00", t: "Workshop AIRDS", cal: "Haulmer", group: "work", guests: 4 }
   ];
 
   var DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
@@ -382,11 +390,31 @@
     var h = Math.floor(m / 60), r = m % 60;
     return h + " h" + (r ? " " + r : "");
   }
-  for (var i = 0; i < EVENTS.length; i++) { EVENTS[i].sm = toMin(EVENTS[i].s); EVENTS[i].em = toMin(EVENTS[i].e); }
+  for (var i = 0; i < EVENTS.length; i++) {
+    EVENTS[i].day = EVENTS[i].day || 0;
+    EVENTS[i].sm = toMin(EVENTS[i].s);
+    EVENTS[i].em = toMin(EVENTS[i].e);
+  }
 
   // ?hora=13:05 simula otra hora
   var sim = /[?&]hora=(\d{1,2}):(\d{2})/.exec(location.search);
   function nowMin() { if (sim) return (+sim[1]) * 60 + (+sim[2]); var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+
+  // Si quedan 0, 1 o un par de eventos hoy, empezamos a mostrar mañana
+  var TOMORROW_WHEN_LEFT = 2;
+  function evDay(ev) { return ev.day || 0; }
+  function remToday(now) {
+    var n = 0;
+    for (var i = 0; i < EVENTS.length; i++) if (evDay(EVENTS[i]) === 0 && EVENTS[i].em > now) n++;
+    return n;
+  }
+  function showTomorrow(now) { return remToday(now) <= TOMORROW_WHEN_LEFT; }
+  function tomorrowLabel() {
+    var d = new Date();
+    d.setDate(d.getDate() + 1);
+    return "Mañana · " + DIAS[d.getDay()] + " " + d.getDate() + " " + MESES[d.getMonth()];
+  }
+  function absStart(ev) { return evDay(ev) * 1440 + ev.sm; }
 
   function isMokisha(ev) { return /mokisha/i.test(String(ev.cal || "")); }
   // Panel izquierdo (en curso / siguiente) y señal de puerta: Haulmer o Mokisha
@@ -396,6 +424,7 @@
     var r = [];
     for (var i = 0; i < EVENTS.length; i++) {
       var ev = EVENTS[i];
+      if (evDay(ev) !== 0) continue;
       if (!sideOk(ev)) continue;
       if (ev.sm <= now && ev.em > now) r.push(ev);
     }
@@ -428,7 +457,7 @@
     var best = { k: "go", ev: null }, rank = { go: 1, away: 2, stop: 3 };
     for (var i = 0; i < EVENTS.length; i++) {
       var ev = EVENTS[i], k = kind(ev);
-      if (!k || ev.sm > t || ev.em <= t) continue;
+      if (evDay(ev) !== 0 || !k || ev.sm > t || ev.em <= t) continue;
       var pri = (ev.type === "focus" || FOCUS_RE.test(ev.t) || LUNCH_RE.test(ev.t)) ? 1 : 0;
       var bpri = best.ev && (best.ev.type === "focus" || FOCUS_RE.test(best.ev.t) || LUNCH_RE.test(best.ev.t)) ? 1 : 0;
       if (!best.ev || rank[k] > rank[best.k] || (k === best.k && (pri > bpri || (pri === bpri && ev.em < best.ev.em)))) best = { k: k, ev: ev };
@@ -439,7 +468,7 @@
   function segments(from, to) {
     var cuts = [from, to];
     for (var i = 0; i < EVENTS.length; i++) {
-      var ev = EVENTS[i]; if (!kind(ev)) continue;
+      var ev = EVENTS[i]; if (evDay(ev) !== 0 || !kind(ev)) continue;
       if (ev.sm > from && ev.sm < to) cuts.push(ev.sm);
       if (ev.em > from && ev.em < to) cuts.push(ev.em);
     }
@@ -500,21 +529,27 @@
     }
     $("now").innerHTML = html;
 
-    // Siguiente: próximo Haulmer o Mokisha
-    var nx = null;
+    // Siguiente: próximo Haulmer o Mokisha (hoy; si el día se acaba, mañana)
+    var nx = null, loadTmr = showTomorrow(now);
     for (var q = 0; q < EVENTS.length; q++) {
       var cand = EVENTS[q];
-      if (!sideOk(cand) || cand.sm <= now) continue;
-      if (!nx || cand.sm < nx.sm || (cand.sm === nx.sm && cand.group === "work" && nx.group !== "work")) nx = cand;
+      if (!sideOk(cand)) continue;
+      if (evDay(cand) === 0) {
+        if (cand.sm <= now) continue;
+      } else if (!(loadTmr && evDay(cand) === 1)) {
+        continue;
+      }
+      if (!nx || absStart(cand) < absStart(nx) || (absStart(cand) === absStart(nx) && cand.group === "work" && nx.group !== "work")) nx = cand;
     }
     if (nx) {
-      var inN = nx.sm - now;
-      $("next").innerHTML = '<div class="nx ' + sideClass(nx) + (inN <= 15 ? " soon" : "") + '">' +
-        '<div class="nx-top flex"><span class="tm">' + nx.s + '<small> – ' + nx.e + " · " + esc(nx.cal) + "</small></span>" +
-        '<span class="in">en ' + dur(inN) + "</span></div>" +
+      var inN = evDay(nx) === 0 ? (nx.sm - now) : ((1440 - now) + nx.sm);
+      var whenLbl = evDay(nx) === 0 ? ("en " + dur(inN)) : "mañana";
+      $("next").innerHTML = '<div class="nx ' + sideClass(nx) + (evDay(nx) === 0 && inN <= 15 ? " soon" : "") + '">' +
+        '<div class="nx-top flex"><span class="tm">' + nx.s + '<small> – ' + nx.e + " · " + esc(nx.cal) + (evDay(nx) === 1 ? " · mañana" : "") + "</small></span>" +
+        '<span class="in">' + whenLbl + "</span></div>" +
         '<div class="nm">' + emo((nx.t)) + "</div></div>";
     } else {
-      $("next").innerHTML = '<div class="nx"><div class="nm">No quedan eventos Haulmer hoy</div></div>';
+      $("next").innerHTML = '<div class="nx"><div class="nm">Sin próximos en Haulmer</div></div>';
     }
 
     // Solo slots libres (facil de leer): desde ahora hasta fin del dia
@@ -533,24 +568,35 @@
   }
 
   function renderCol(group, listId, countId, now) {
-    var open = "", pend = 0, lineDone = false;
+    var open = "", pend = 0, lineDone = false, loadTmr = showTomorrow(now), tmrShown = false;
     for (var i = 0; i < EVENTS.length; i++) {
       var ev = EVENTS[i];
       if (ev.group !== group) continue;
-      if (ev.em <= now) continue; // sin "ya paso"
-      // Linea roja: justo antes del primer evento futuro (no en curso)
-      if (!lineDone && ev.sm > now) {
-        open += '<div class="nowline"></div>';
-        lineDone = true;
+      if (evDay(ev) === 0) {
+        if (ev.em <= now) continue; // sin "ya paso"
+        if (!lineDone && ev.sm > now) {
+          open += '<div class="nowline"></div>';
+          lineDone = true;
+        }
+        var st = ev.sm <= now ? "live" : "up";
+        open += '<div class="ev flex ' + st + '">' +
+          '<div class="tm">' + ev.s + "<small>" + ev.e + "</small></div>" +
+          '<div class="nm">' + emo((ev.t)) + "</div>" +
+          "</div>";
+        pend++;
+      } else if (loadTmr && evDay(ev) === 1) {
+        if (!tmrShown) {
+          open += '<div class="day-head">' + esc(tomorrowLabel()) + "</div>";
+          tmrShown = true;
+        }
+        open += '<div class="ev flex up">' +
+          '<div class="tm">' + ev.s + "<small>" + ev.e + "</small></div>" +
+          '<div class="nm">' + emo((ev.t)) + "</div>" +
+          "</div>";
+        pend++;
       }
-      var st = ev.sm <= now ? "live" : "up";
-      open += '<div class="ev flex ' + st + '">' +
-        '<div class="tm">' + ev.s + "<small>" + ev.e + "</small></div>" +
-        '<div class="nm">' + emo((ev.t)) + "</div>" +
-        "</div>";
-      pend++;
     }
-    if (!lineDone && pend) open = '<div class="nowline"></div>' + open;
+    if (!lineDone && pend && !tmrShown) open = '<div class="nowline"></div>' + open;
     var el = $(listId);
     el.innerHTML = open || '<div class="empty">Nada más hoy</div>';
     el.scrollTop = 0;
@@ -627,7 +673,7 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-11-30.14";
+  var BUILD = "2026-11-30.15";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
