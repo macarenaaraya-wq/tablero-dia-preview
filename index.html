@@ -208,8 +208,7 @@
     <div class="label">Siguiente</div>
     <div id="next"></div>
 
-    <div class="label">Cuándo puedes pasar</div>
-    <div class="day"><div class="day-bar" id="dayBar"></div><div class="day-ticks" id="dayTicks"></div></div>
+    <div class="label">Horarios libres</div>
     <div class="slots" id="slots"></div>
   </aside>
 
@@ -269,21 +268,21 @@
   var EVENTS = [
     { s: "09:45", e: "11:00", t: "Focus Time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
     { s: "11:00", e: "12:00", t: "Sync Design Chapter", cal: "Haulmer", group: "work", guests: 1 },
-    { s: "11:45", e: "12:30", t: "\uD83D\uDEB8 Facu", cal: "Topito", group: "personal", shared: true },
+    { s: "11:45", e: "12:30", t: "Facu", cal: "Topito", group: "personal", shared: true },
     { s: "11:45", e: "13:30", t: "assessments", cal: "Haulmer", group: "work", guests: 0 },
     { s: "12:30", e: "13:00", t: "Discuss fotos", cal: "Haulmer", group: "work", guests: 2 },
-    { s: "13:00", e: "14:00", t: "\uD83E\uDD57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
-    { s: "14:00", e: "14:15", t: "\uD83E\uDD9A Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 6 },
+    { s: "13:00", e: "14:00", t: "Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
+    { s: "14:00", e: "14:15", t: "Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 6 },
     { s: "14:30", e: "15:00", t: "Eduardo / Macarena", cal: "Haulmer", group: "work", guests: 1 },
     { s: "15:00", e: "15:30", t: "Catalina / Macarena", cal: "Haulmer", group: "work", guests: 1 },
-    { s: "15:00", e: "15:45", t: "\uD83E\uDDE9 samanta ávila", cal: "Topito", group: "personal", shared: true },
-    { s: "15:30", e: "16:00", t: "María de los Ángeles / Macarena", cal: "Haulmer", group: "work", guests: 1 },
-    { s: "15:45", e: "16:30", t: "\uD83E\uDDE9 Helena Von Frey", cal: "Topito", group: "personal", shared: true },
-    { s: "16:00", e: "16:30", t: "Revisión skills | copilot PD para PRD", cal: "Haulmer", group: "work", guests: 1 },
-    { s: "16:30", e: "17:15", t: "\uD83E\uDDE9 Salvador González", cal: "Topito", group: "personal", shared: true },
+    { s: "15:00", e: "15:45", t: "samanta avila", cal: "Topito", group: "personal", shared: true },
+    { s: "15:30", e: "16:00", t: "Maria de los Angeles / Macarena", cal: "Haulmer", group: "work", guests: 1 },
+    { s: "15:45", e: "16:30", t: "Helena Von Frey", cal: "Topito", group: "personal", shared: true },
+    { s: "16:00", e: "16:30", t: "Revision skills | copilot PD para PRD", cal: "Haulmer", group: "work", guests: 1 },
+    { s: "16:30", e: "17:15", t: "Salvador Gonzalez", cal: "Topito", group: "personal", shared: true },
     { s: "16:45", e: "18:30", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
-    { s: "18:15", e: "19:00", t: "\uD83E\uDDE9 Vicente Leiva", cal: "Topito", group: "personal", shared: true },
-    { s: "19:00", e: "20:00", t: "Revisión de cierre de mes", cal: "Mokisha", group: "personal", guests: 0 }
+    { s: "18:15", e: "19:00", t: "Vicente Leiva", cal: "Topito", group: "personal", shared: true },
+    { s: "19:00", e: "20:00", t: "Revision de cierre de mes", cal: "Mokisha", group: "personal", guests: 0 }
   ];
 
   var DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
@@ -296,6 +295,7 @@
   function toMin(s) { var p = s.split(":"); return (+p[0]) * 60 + (+p[1]); }
   function hhmm(m) { return pad(Math.floor(m / 60)) + ":" + pad(m % 60); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function cleanTitle(s) { return String(s).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, "").replace(/^\s+/, ""); }
   function dur(m) {
     if (m < 60) return m + " min";
     var h = Math.floor(m / 60), r = m % 60;
@@ -377,12 +377,11 @@
     var cur = segs[0] || { k: "go", e: toMin(DAY.end), ev: null };
     var sub;
     if (cur.k === "stop") {
-      var n = cur.ev.guests;
-      sub = "Reunión con " + n + " · libre a las " + hhmm(cur.e);
+      sub = (cur.ev ? cur.ev.t : "En reunion") + " · hasta " + hhmm(cur.e);
     } else if (cur.k === "away") {
-      sub = cur.ev.t + " · vuelvo a las " + hhmm(cur.e);
+      sub = "Vuelve a las " + hhmm(cur.e);
     } else {
-      sub = cur.ev ? why(cur.ev) : (segs.length > 1 ? "Disponible hasta las " + hhmm(cur.e) : "Disponible el resto del día");
+      sub = segs.length > 1 ? "Libre hasta las " + hhmm(cur.e) : "Libre el resto del dia";
     }
     $("focus").className = "chip focus flex " + cur.k;
     $("sIc").innerHTML = IC[cur.k];
@@ -400,9 +399,9 @@
       var pct = Math.max(3, Math.min(100, Math.round((now - l.sm) / (l.em - l.sm) * 100)));
       html = '<div class="now ' + l.group + '">' +
         '<div class="top flex"><span>' + l.s + " – " + l.e + " · " + esc(l.cal) + "</span><span>quedan " + dur(l.em - now) + "</span></div>" +
-        '<div class="ttl">' + esc(l.t) + "</div>" +
+        '<div class="ttl">' + esc(cleanTitle(l.t)) + "</div>" +
         '<div class="bar"><span style="width:' + pct + '%"></span></div>' +
-        (live.length > 1 ? '<div class="also">+ ' + esc(live[1].t) + (live.length > 2 ? " y " + (live.length - 2) + " más" : "") + "</div>" : "") +
+        (live.length > 1 ? '<div class="also">+ ' + esc(cleanTitle(live[1].t)) + (live.length > 2 ? " y " + (live.length - 2) + " más" : "") + "</div>" : "") +
         "</div>";
     } else {
       html = '<div class="now idle"><div class="top flex"><span>Nada en curso</span></div><div class="ttl">Tiempo libre</div></div>';
@@ -417,58 +416,43 @@
       $("next").innerHTML = '<div class="nx ' + nx.group + (inN <= 15 ? " soon" : "") + '">' +
         '<div class="nx-top flex"><span class="tm">' + nx.s + '<small> – ' + nx.e + "</small></span>" +
         '<span class="in">en ' + dur(inN) + "</span></div>" +
-        '<div class="nm">' + esc(nx.t) + "</div></div>";
+        '<div class="nm">' + esc(cleanTitle(nx.t)) + "</div></div>";
     } else {
       $("next").innerHTML = '<div class="nx"><div class="nm">No quedan eventos hoy</div></div>';
     }
 
-    // Barra del día
-    var d0 = toMin(DAY.start), d1 = toMin(DAY.end), span = d1 - d0;
-    var all = segments(d0, d1), b = "";
-    for (var i = 0; i < all.length; i++) {
-      var sg = all[i];
-      b += '<i class="' + sg.k + (sg.e <= now ? " past" : "") + '" style="left:' + ((sg.s - d0) / span * 100) + "%;width:" + ((sg.e - sg.s) / span * 100) + '%"></i>';
-    }
-    if (now >= d0 && now <= d1) b += '<b style="left:' + ((now - d0) / span * 100) + '%"></b>';
-    var ticks = "";
-    for (var h = Math.ceil(d0 / 60 / 3) * 3; h * 60 <= d1; h += 3) ticks += '<span style="left:' + ((h * 60 - d0) / span * 100) + '%">' + h + "</span>";
-    $("dayBar").innerHTML = b;
-    $("dayTicks").innerHTML = ticks;
-
-    // Próximos tramos
+    // Solo slots libres (facil de leer): desde ahora hasta fin del dia
+    var free = [];
+    for (var k = 0; k < segs.length; k++) if (segs[k].k === "go") free.push(segs[k]);
     var rows = "";
-    for (var k = 0; k < Math.min(3, segs.length); k++) {
-      var g = segs[k];
-      var label = g.k === "stop" ? (g.evs.length > 1 ? g.evs.length + " reuniones" : g.ev.t) : why(g.ev);
-      if (g.k === "go" && !g.ev) label = "Libre";
-      rows += '<div class="slot flex ' + g.k + '">' +
+    for (var f = 0; f < Math.min(5, free.length); f++) {
+      var g = free[f];
+      var mins = g.e - g.s;
+      var when = (f === 0 && g.s <= now) ? ("Ahora · hasta " + hhmm(g.e)) : (hhmm(g.s) + " - " + hhmm(g.e));
+      rows += '<div class="slot flex go">' +
         '<span class="sd"></span>' +
-        '<span class="tm">' + (k === 0 ? "Ahora" : hhmm(g.s)) + "</span>" +
-        '<span class="nm">' + LBL[g.k] + "<small>" + esc(label) + "</small></span>" +
-        '<span class="in">hasta ' + hhmm(g.e) + "</span></div>";
+        '<span class="nm">' + when + "<small>" + dur(mins) + " libres</small></span></div>";
     }
-    $("slots").innerHTML = rows || '<div class="slot flex go"><span class="sd"></span><span class="nm">Puedes pasar<small>El día terminó</small></span></div>';
+    $("slots").innerHTML = rows || '<div class="slot flex go"><span class="sd"></span><span class="nm">Sin huecos libres<small>Resto del dia ocupado</small></span></div>';
   }
 
   function renderCol(group, listId, countId, now) {
-    var open = "", past = "", pend = 0, nDone = 0;
+    var open = "", pend = 0;
     for (var i = 0; i < EVENTS.length; i++) {
       var ev = EVENTS[i];
       if (ev.group !== group) continue;
-      var st = ev.em <= now ? "done" : (ev.sm <= now ? "live" : "up");
-      var row = '<div class="ev flex ' + st + '">' +
+      if (ev.em <= now) continue; // sin "ya paso"
+      var st = ev.sm <= now ? "live" : "up";
+      open += '<div class="ev flex ' + st + '">' +
         '<div class="tm">' + ev.s + "<small>" + ev.e + "</small></div>" +
-        '<div class="nm">' + esc(ev.t) + "</div>" +
-        (group === "personal" ? '<div class="cal">' + esc(ev.cal) + "</div>" : "") +
+        '<div class="nm">' + esc(cleanTitle(ev.t)) + "</div>" +
         "</div>";
-      if (st === "done") { past += row; nDone++; } else { open += row; pend++; }
+      pend++;
     }
-    var h = open || '<div class="empty">Listo por hoy</div>';
-    if (nDone) h += '<div class="past-head">Ya pasó · ' + nDone + "</div>" + past;
     var el = $(listId);
-    el.innerHTML = h;
+    el.innerHTML = open || '<div class="empty">Nada mas hoy</div>';
     el.scrollTop = 0;
-    $(countId).textContent = pend ? pend + (pend === 1 ? " pendiente" : " pendientes") : "al día";
+    $(countId).textContent = pend ? pend + (pend === 1 ? " pendiente" : " pendientes") : "al dia";
   }
 
   // ===== Clima (Open-Meteo, sin clave) =====
@@ -541,14 +525,14 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-11-30.6";
+  var BUILD = "2026-11-30.7";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
     x.setRequestHeader("Cache-Control", "no-cache");
     x.onreadystatechange = function () {
       if (x.readyState !== 4 || x.status !== 200) return;
-      var m = /var BUILD = "([^"]+)"/.exec(x.responseText);
+      var m = /var BUILD = "2026-11-30.7"]+)"/.exec(x.responseText);
       if (m && m[1] !== BUILD) location.replace(location.pathname + "?v=" + m[1] + (sim ? "&hora=" + sim[1] + ":" + sim[2] : ""));
     };
     x.send();
