@@ -242,16 +242,10 @@
   .nx.personal .in { background: #FCEFD8; color: #A86A00; }
   .nx.soon .in { background: #FFF1DD; color: #C9731F; }
 
-  /* Aviso para pasar a pantalla completa */
-  .fs-hint { position: fixed; left: 50%; bottom: 14px; -webkit-transform: translateX(-50%); transform: translateX(-50%);
-             background: rgba(46,48,56,0.85); color: #FFFFFF; font-size: 14px; padding: 8px 16px; border-radius: 9999px;
-             display: none; }
-  .fs-hint.on { display: block; }
   .emj { width: 1.1em; height: 1.1em; vertical-align: -0.18em; margin-right: 0.3em; }
 </style>
 </head>
 <body>
-<div class="fs-hint" id="fsHint">Toca la pantalla para ocultar la barra</div>
 <div class="screen flex">
 
   <aside class="side flex">
@@ -316,10 +310,9 @@
   var WEATHER = { lat: -33.45, lon: -70.66, place: "Santiago" };
 
   // Datos de ejemplo (reemplazar por el feed real del calendario).
-  //  group:  "work" = Haulmer · "personal" = resto
-  //  guests: cuántas personas además de ti (attendees del evento, sin contarte)
-  //  type:   "focus" (Focus Time) · "away" (Fuera de la oficina) · vacío = evento normal
-  //  shared: true = calendario compartido de otra persona (se muestra, pero no cambia tu señal)
+  //  group:  "work" = Haulmer · "personal" = vista (Topito, etc.)
+  //  Panel izquierdo + señal puerta: solo Haulmer, o calendario Mokisha
+  //  guests / type / shared: igual que antes
   var DAY = { start: "08:00", end: "20:00" };
   var EVENTS = [
     { s: "09:45", e: "11:00", t: "Focus Time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
@@ -387,16 +380,27 @@
   var sim = /[?&]hora=(\d{1,2}):(\d{2})/.exec(location.search);
   function nowMin() { if (sim) return (+sim[1]) * 60 + (+sim[2]); var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
 
+  function isMokisha(ev) { return /mokisha/i.test(String(ev.cal || "")); }
+  // Panel izquierdo (en curso / siguiente) y señal de puerta: Haulmer o Mokisha
+  function sideOk(ev) { return ev.group === "work" || isMokisha(ev); }
   function liveAt(now) {
     var r = [];
-    for (var i = 0; i < EVENTS.length; i++) if (EVENTS[i].sm <= now && EVENTS[i].em > now) r.push(EVENTS[i]);
-    r.sort(function (a, b) { return a.em - b.em; });
+    for (var i = 0; i < EVENTS.length; i++) {
+      var ev = EVENTS[i];
+      if (!sideOk(ev)) continue;
+      if (ev.sm <= now && ev.em > now) r.push(ev);
+    }
+    // Haulmer primero, luego Mokisha
+    r.sort(function (a, b) {
+      var aw = a.group === "work" ? 0 : 1, bw = b.group === "work" ? 0 : 1;
+      return aw - bw || a.em - b.em;
+    });
     return r;
   }
   // ¿Qué significa cada evento para quien quiere entrar?
   //  stop = reunión con otras personas · away = no estoy · go = focus, almuerzo o algo solo conmigo
   function kind(ev) {
-    if (ev.shared) return null;
+    if (!sideOk(ev)) return null; // personal (Topito, etc.) solo se ve en su columna
     if (ev.type === "away") return "away";
     if (ev.type === "focus" || FOCUS_RE.test(ev.t)) return "go";
     if (LUNCH_RE.test(ev.t)) return "go";
@@ -470,14 +474,13 @@
   }
 
   function renderSide(now, segs) {
-    // En curso: primero tus eventos, después los compartidos
+    // En curso: solo Haulmer (o Mokisha)
     var live = liveAt(now);
-    live.sort(function (a, b) { return (a.shared ? 1 : 0) - (b.shared ? 1 : 0) || a.em - b.em; });
     var html;
     if (live.length) {
       var l = live[0];
       var pct = Math.max(3, Math.min(100, Math.round((now - l.sm) / (l.em - l.sm) * 100)));
-      html = '<div class="now ' + l.group + '">' +
+      html = '<div class="now ' + (isMokisha(l) ? "personal" : "work") + '">' +
         '<div class="top flex"><span>' + l.s + " – " + l.e + " · " + esc(l.cal) + "</span><span>quedan " + dur(l.em - now) + "</span></div>" +
         '<div class="ttl">' + emo((l.t)) + "</div>" +
         '<div class="bar"><span style="width:' + pct + '%"></span></div>' +
@@ -488,9 +491,13 @@
     }
     $("now").innerHTML = html;
 
-    // Siguiente: el próximo evento que empieza (de cualquier agenda)
+    // Siguiente: próximo Haulmer o Mokisha
     var nx = null;
-    for (var q = 0; q < EVENTS.length; q++) if (EVENTS[q].sm > now && (!nx || EVENTS[q].sm < nx.sm)) nx = EVENTS[q];
+    for (var q = 0; q < EVENTS.length; q++) {
+      var cand = EVENTS[q];
+      if (!sideOk(cand) || cand.sm <= now) continue;
+      if (!nx || cand.sm < nx.sm || (cand.sm === nx.sm && cand.group === "work" && nx.group !== "work")) nx = cand;
+    }
     if (nx) {
       var inN = nx.sm - now;
       $("next").innerHTML = '<div class="nx ' + nx.group + (inN <= 15 ? " soon" : "") + '">' +
@@ -611,7 +618,7 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-11-30.11";
+  var BUILD = "2026-11-30.12";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
@@ -638,23 +645,6 @@
   window.addEventListener("resize", fit);
   window.addEventListener("orientationchange", function () { setTimeout(fit, 300); });
 
-  // ===== Pantalla completa: un toque oculta la barra de la URL =====
-  function isFull() {
-    return !!(document.fullscreenElement || document.webkitFullscreenElement || document.webkitIsFullScreen || document.mozFullScreen);
-  }
-  function goFull() {
-    var el = document.documentElement;
-    var fn = el.requestFullscreen || el.webkitRequestFullscreen || el.webkitRequestFullScreen || el.mozRequestFullScreen || el.msRequestFullscreen;
-    if (fn && !isFull()) { try { fn.call(el); } catch (e) {} }
-    setTimeout(function () { window.scrollTo(0, 1); fit(); }, 300);
-  }
-  var canFull = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen || document.documentElement.webkitRequestFullScreen);
-  function syncHint() { $("fsHint").className = "fs-hint" + (canFull && !isFull() ? " on" : ""); setTimeout(fit, 200); }
-  document.addEventListener("click", goFull);
-  document.addEventListener("touchend", goFull);
-  document.addEventListener("fullscreenchange", syncHint);
-  document.addEventListener("webkitfullscreenchange", syncHint);
-  syncHint();
 
   render();
   loadWeather();
