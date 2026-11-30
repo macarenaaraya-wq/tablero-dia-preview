@@ -242,6 +242,14 @@
   .nx.personal .in { background: #FCEFD8; color: #A86A00; }
   .nx.soon .in { background: #FFF1DD; color: #C9731F; }
 
+  /* Mokisha: panel izquierdo (no usar estilo Personal) */
+  .now.mokisha { background: #0F766E; color: #FFFFFF; }
+  .now.mokisha .bar { background: rgba(255,255,255,0.3); }
+  .now.mokisha .bar span { background: #FFFFFF; }
+  .nx.mokisha { border-color: #0F766E; box-shadow: inset 6px 0 0 #0F766E; }
+  .nx.mokisha .tm { color: #0F766E; }
+  .nx.mokisha .in { background: #CCFBF1; color: #0F766E; }
+
   .emj { width: 1.1em; height: 1.1em; vertical-align: -0.18em; margin-right: 0.3em; }
 </style>
 </head>
@@ -383,6 +391,7 @@
   function isMokisha(ev) { return /mokisha/i.test(String(ev.cal || "")); }
   // Panel izquierdo (en curso / siguiente) y señal de puerta: Haulmer o Mokisha
   function sideOk(ev) { return ev.group === "work" || isMokisha(ev); }
+  function sideClass(ev) { return isMokisha(ev) ? "mokisha" : "work"; }
   function liveAt(now) {
     var r = [];
     for (var i = 0; i < EVENTS.length; i++) {
@@ -480,7 +489,7 @@
     if (live.length) {
       var l = live[0];
       var pct = Math.max(3, Math.min(100, Math.round((now - l.sm) / (l.em - l.sm) * 100)));
-      html = '<div class="now ' + (isMokisha(l) ? "personal" : "work") + '">' +
+      html = '<div class="now ' + sideClass(l) + '">' +
         '<div class="top flex"><span>' + l.s + " – " + l.e + " · " + esc(l.cal) + "</span><span>quedan " + dur(l.em - now) + "</span></div>" +
         '<div class="ttl">' + emo((l.t)) + "</div>" +
         '<div class="bar"><span style="width:' + pct + '%"></span></div>' +
@@ -500,12 +509,12 @@
     }
     if (nx) {
       var inN = nx.sm - now;
-      $("next").innerHTML = '<div class="nx ' + nx.group + (inN <= 15 ? " soon" : "") + '">' +
-        '<div class="nx-top flex"><span class="tm">' + nx.s + '<small> – ' + nx.e + "</small></span>" +
+      $("next").innerHTML = '<div class="nx ' + sideClass(nx) + (inN <= 15 ? " soon" : "") + '">' +
+        '<div class="nx-top flex"><span class="tm">' + nx.s + '<small> – ' + nx.e + " · " + esc(nx.cal) + "</small></span>" +
         '<span class="in">en ' + dur(inN) + "</span></div>" +
         '<div class="nm">' + emo((nx.t)) + "</div></div>";
     } else {
-      $("next").innerHTML = '<div class="nx"><div class="nm">No quedan eventos hoy</div></div>';
+      $("next").innerHTML = '<div class="nx"><div class="nm">No quedan eventos Haulmer hoy</div></div>';
     }
 
     // Solo slots libres (facil de leer): desde ahora hasta fin del dia
@@ -618,7 +627,7 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-11-30.13";
+  var BUILD = "2026-11-30.14";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
