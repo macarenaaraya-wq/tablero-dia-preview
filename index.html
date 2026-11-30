@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Agenda de hoy</title>
+<title>·</title>
 <!-- Pantalla dedicada · Galaxy Tab 3 Lite SM-T116BU · 1024x600 (15,3 x 9 cm)
      Android 4.4: sin variables CSS, sin flex-gap, JS ES5. Textos mínimos 13-14px. -->
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
@@ -149,6 +149,8 @@
     -webkit-flex-direction: column; flex-direction: column;
     background: #FFFFFF; border-radius: 22px; padding: 16px 12px 10px;
   }
+  .col.work { background: #EEF0FF; }
+  .col.personal { background: #FFF3EE; }
   .col + .col { margin-left: 14px; }
   .col-head { -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between;
               padding: 0 6px 10px; }
@@ -165,15 +167,25 @@
   .ev .cal { font-size: 12px; color: #B3B5BB; margin-left: 6px; white-space: nowrap; }
   .ev.done { opacity: 0.4; }
   .ev.done .nm { color: #8A8D96; }
-  .work .ev.live { background: #F1F1FE; }
-  .personal .ev.live { background: #FFF3EE; }
+  .work .ev.live { background: #E0E1FF; }
+  .personal .ev.live { background: #FFE4D9; }
   .work .ev.live .tm { color: #6B6BFF; }
   .personal .ev.live .tm { color: #F08467; }
   .ev.live .nm { font-weight: 600; }
-  .nowline { height: 1px; border-radius: 2px; margin: 4px 6px 6px; position: relative; }
-  .work .nowline { background: #A3A3FF; }
-  .personal .nowline { background: #FFB3A0; }
-  .nowline:before { content: ""; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: inherit; }
+  /* Linea de "ahora" (estilo calendario): roja y visible */
+  .nowline {
+    height: 3px; border-radius: 2px; margin: 2px 4px 10px; position: relative;
+    background: #E53935;
+  }
+  .nowline:before {
+    content: ""; position: absolute; left: -5px; top: -4px;
+    width: 11px; height: 11px; border-radius: 50%; background: #E53935;
+  }
+  .nowline:after {
+    content: "ahora"; position: absolute; right: 0; top: -16px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    color: #E53935;
+  }
   .empty { font-size: 15px; color: #9A9CA3; padding: 14px 10px; }
   .past-head { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #B3B5BB;
                padding: 14px 10px 6px; margin-top: 6px; border-top: 1px dashed #ECEAE5; }
@@ -437,11 +449,16 @@
   }
 
   function renderCol(group, listId, countId, now) {
-    var open = "", pend = 0;
+    var open = "", pend = 0, lineDone = false;
     for (var i = 0; i < EVENTS.length; i++) {
       var ev = EVENTS[i];
       if (ev.group !== group) continue;
       if (ev.em <= now) continue; // sin "ya paso"
+      // Linea roja: justo antes del primer evento futuro (no en curso)
+      if (!lineDone && ev.sm > now) {
+        open += '<div class="nowline"></div>';
+        lineDone = true;
+      }
       var st = ev.sm <= now ? "live" : "up";
       open += '<div class="ev flex ' + st + '">' +
         '<div class="tm">' + ev.s + "<small>" + ev.e + "</small></div>" +
@@ -449,6 +466,7 @@
         "</div>";
       pend++;
     }
+    if (!lineDone && pend) open = '<div class="nowline"></div>' + open;
     var el = $(listId);
     el.innerHTML = open || '<div class="empty">Nada mas hoy</div>';
     el.scrollTop = 0;
@@ -525,14 +543,14 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-11-30.7";
+  var BUILD = "2026-11-30.8";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
     x.setRequestHeader("Cache-Control", "no-cache");
     x.onreadystatechange = function () {
       if (x.readyState !== 4 || x.status !== 200) return;
-      var m = /var BUILD = "2026-11-30.7"]+)"/.exec(x.responseText);
+      var m = /var BUILD = "([^"]+)"/.exec(x.responseText);
       if (m && m[1] !== BUILD) location.replace(location.pathname + "?v=" + m[1] + (sim ? "&hora=" + sim[1] + ":" + sim[2] : ""));
     };
     x.send();
