@@ -3,92 +3,166 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Agenda de hoy</title>
+<!-- Pantalla dedicada · Galaxy Tab 3 Lite SM-T116BU · 1024x600 (15,3 x 9 cm)
+     Android 4.4: sin variables CSS, sin flex-gap, JS ES5. Textos mínimos 13-14px. -->
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 100%; height: 100%;
-    background: #F4F2EE; color: #2E3038;
+    background: #F4F2EE;
+    color: #2E3038;
     font-family: "Manrope", -apple-system, Roboto, sans-serif;
     overflow: hidden;
+    -webkit-font-smoothing: antialiased;
   }
-  .flex { display: -webkit-box; display: -webkit-flex; display: flex; }
-  .screen {
-    width: 100%; height: 100%; padding: 8px;
-    -webkit-box-orient: horizontal; -webkit-flex-direction: row; flex-direction: row;
-    overflow: hidden;
-  }
+  .flex { display: -webkit-flex; display: flex; }
+  /* Se diseña siempre a 1024 de ancho y se escala con zoom al tamaño real de la pantalla (ver fit()) */
+  .screen { width: 1024px; height: 600px; padding: 14px; overflow: hidden; }
+
+  /* ===== Columna izquierda: hora + ahora + próximos ===== */
   .side {
-    width: 30%; max-width: 280px; min-width: 200px;
-    -webkit-flex-shrink: 0; flex-shrink: 0;
-    -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
-    background: #FFFFFF; border-radius: 14px; padding: 10px 12px 8px;
-    margin-right: 8px; overflow: hidden;
+    width: 35%; -webkit-flex-shrink: 0; flex-shrink: 0;
+    -webkit-flex-direction: column; flex-direction: column;
+    background: #FFFFFF; border-radius: 22px; padding: 20px 18px 16px; overflow: hidden;
+    margin-right: 14px;
   }
-  .clock { font-family: "Outfit", "Manrope", sans-serif; font-size: 52px; font-weight: 200; line-height: 0.9; letter-spacing: -1px; }
+  .clock {
+    font-family: "Outfit", "Manrope", sans-serif;
+    font-size: 92px; font-weight: 200; line-height: 0.85; letter-spacing: -2px;
+  }
   .clock .sep { color: #8C8CFF; }
-  .date { font-size: 13px; color: #8A8D96; margin-top: 3px; }
+  .date { font-size: 19px; font-weight: 400; color: #8A8D96; margin-top: 8px; }
   .date b { color: #2E3038; font-weight: 500; text-transform: capitalize; }
-  .label { font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #A7A9B0; margin: 8px 2px 5px; }
-  .now { border-radius: 10px; padding: 8px 10px 10px; background: #ECECFE; }
+
+  .label {
+    font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #A7A9B0; margin: 18px 2px 8px;
+  }
+
+  .now {
+    border-radius: 18px; padding: 14px 16px 16px; color: #2E3038;
+    background: #ECECFE;
+  }
   .now.personal { background: #FFEFE8; }
   .now.idle { background: #EDF6F0; color: #3F7A5C; }
-  .now .top { -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: center; align-items: center; font-size: 11px; color: #8A8D96; }
-  .now .ttl { font-size: 16px; font-weight: 500; line-height: 1.15; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .now .bar { height: 3px; border-radius: 9999px; background: rgba(75,75,255,0.12); margin-top: 7px; overflow: hidden; }
+  .now .top { -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: center; align-items: center;
+              font-size: 14px; font-weight: 400; color: #8A8D96; }
+  .now .ttl { font-size: 24px; font-weight: 500; line-height: 1.15; margin-top: 6px;
+              display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .now .bar { height: 4px; border-radius: 9999px; background: rgba(75,75,255,0.12); margin-top: 12px; overflow: hidden; }
   .now .bar span { display: block; height: 100%; background: #6B6BFF; border-radius: 9999px; }
-  .now .also { font-size: 11px; margin-top: 5px; color: #8A8D96; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .now .also { font-size: 14px; margin-top: 10px; color: #8A8D96; }
   .now.personal .bar { background: rgba(255,122,89,0.15); }
   .now.personal .bar span { background: #FF8F73; }
-  .next { -webkit-align-items: center; align-items: center; background: #F8F7F4; border-radius: 8px; padding: 6px 8px; margin-bottom: 3px; }
-  .next .dot { width: 6px; height: 6px; border-radius: 50%; margin-right: 6px; -webkit-flex-shrink: 0; flex-shrink: 0; }
-  .next .tm { font-family: "Outfit", sans-serif; font-size: 14px; font-weight: 300; width: 42px; -webkit-flex-shrink: 0; flex-shrink: 0; }
-  .next .nm { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; }
-  .next .in { font-size: 10px; color: #A7A9B0; margin-left: 4px; white-space: nowrap; }
+
+  .next { -webkit-align-items: center; align-items: center;
+          background: #F8F7F4; border-radius: 14px; padding: 10px 12px; margin-bottom: 6px; }
+  .next .dot { width: 8px; height: 8px; border-radius: 50%; margin-right: 10px; -webkit-flex-shrink: 0; flex-shrink: 0; }
+  .next .tm { font-family: "Outfit", sans-serif; font-size: 20px; font-weight: 300; width: 60px; -webkit-flex-shrink: 0; flex-shrink: 0; }
+  .next .nm { font-size: 16px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; -webkit-flex: 1; flex: 1; }
+  .next .in { font-size: 13px; color: #A7A9B0; margin-left: 8px; white-space: nowrap; }
   .next.soon .in { color: #D9822B; font-weight: 500; }
   .work-c { background: #8C8CFF; }
   .personal-c { background: #FFA48C; }
-  .main { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; min-width: 0; -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column; overflow: hidden; }
-  .bar-top { margin-bottom: 8px; -webkit-align-items: stretch; align-items: stretch; min-width: 0; }
-  .chip { -webkit-align-items: center; align-items: center; background: #FFFFFF; border-radius: 9999px; height: 40px; padding: 0 10px; min-width: 0; }
-  .weather { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; margin-right: 8px; min-width: 0; }
-  .weather .temp { font-family: "Outfit", sans-serif; font-size: 20px; font-weight: 300; margin-right: 5px; }
-  .weather .wtxt { min-width: 0; -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; line-height: 1.15; overflow: hidden; }
-  .weather .desc, .weather .mm { font-size: 11px; color: #8A8D96; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .weather .mm { color: #A7A9B0; font-size: 10px; }
-  .tz { border-left: 1px solid #ECEAE5; padding-left: 8px; margin-left: 6px; line-height: 1.15; white-space: nowrap; }
-  .tz div { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; }
-  .tz span { font-size: 10px; color: #A7A9B0; margin-right: 5px; }
-  .tz b { font-family: "Outfit", sans-serif; font-size: 12px; font-weight: 400; color: #2E3038; }
-  .weather .ico { width: 18px; height: 18px; margin-right: 5px; -webkit-flex-shrink: 0; flex-shrink: 0; }
-  .focus { width: 38%; max-width: 220px; -webkit-flex-shrink: 0; flex-shrink: 0; padding-right: 8px; }
-  .focus .st { min-width: 0; -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; }
-  .focus .st-l, .focus .st-s { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .focus .st-l { font-size: 13px; font-weight: 500; line-height: 1.1; }
-  .focus .st-s { font-size: 10px; color: #A7A9B0; margin-top: 1px; }
-  .focus .sdot { width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; -webkit-flex-shrink: 0; flex-shrink: 0; }
-  .badge { font-size: 9px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 9999px; padding: 2px 6px; margin-left: 4px; white-space: nowrap; -webkit-flex-shrink: 0; flex-shrink: 0; background: #F1F0EC; color: #A7A9B0; }
-  .focus.on { background: #ECECFE; color: #3D3DB8; }
-  .focus.on .st-s { color: #8585C8; }
-  .focus.on .badge { background: #8C8CFF; color: #FFFFFF; }
-  .s-free .sdot { background: #5CC48F; }
-  .s-busy .sdot { background: #FF8A80; }
-  .s-lunch .sdot { background: #F5C66B; }
-  .s-focus .sdot { background: #8C8CFF; }
-  .cols { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; min-width: 0; min-height: 0; overflow: hidden; }
-  .col { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; min-width: 0; -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column; background: #FFFFFF; border-radius: 14px; padding: 8px 6px 4px; overflow: hidden; }
-  .col + .col { margin-left: 8px; }
-  .col-head { -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; padding: 0 4px 5px; }
-  .col-name { font-size: 13px; font-weight: 500; -webkit-align-items: center; align-items: center; }
-  .col-name i { width: 6px; height: 6px; border-radius: 50%; margin-right: 6px; display: inline-block; }
-  .col-count { font-size: 10px; color: #A7A9B0; }
-  .list { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; min-height: 0; min-width: 0; }
+
+  /* Siguiente */
+  .nx { border-radius: 16px; padding: 10px 14px 12px;
+        background: #FFFFFF; border: 2px solid #DCDCFB; }
+  .nx.personal { border-color: #FFD9CC; }
+  .nx-top { -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; }
+  .nx .tm { font-family: "Outfit", sans-serif; font-size: 24px; font-weight: 300; line-height: 1; }
+  .nx .tm small { font-size: 15px; color: #A7A9B0; }
+  .nx.work .tm { color: #6B6BFF; }
+  .nx.personal .tm { color: #F08467; }
+  .nx .nm { font-size: 18px; font-weight: 500; line-height: 1.2; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nx .in { font-size: 13px; font-weight: 500; border-radius: 9999px; padding: 4px 10px; margin-left: 8px; white-space: nowrap;
+            background: #F1F1FE; color: #6B6BFF; -webkit-flex-shrink: 0; flex-shrink: 0; }
+  .nx.personal .in { background: #FFF3EE; color: #F08467; }
+  .nx.soon .in { background: #FFF1DD; color: #C9731F; }
+  .slots { -webkit-flex: 1; flex: 1; min-height: 0; overflow: hidden; }
+
+  /* Cuándo puedes pasar */
+  .day { position: relative; margin: 2px 2px 26px; }
+  .day-bar { position: relative; height: 12px; border-radius: 9999px; background: #F1F0EC; overflow: hidden; }
+  .day-bar i { position: absolute; top: 0; bottom: 0; }
+  .day-bar i.go { background: #A6DDBF; }
+  .day-bar i.stop { background: #F5A39B; }
+  .day-bar i.away { background: #D9DADF; }
+  .day-bar i.past { opacity: 0.35; }
+  .day-bar b { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: #2E3038; border-radius: 2px; }
+  .day-ticks { position: relative; height: 14px; margin-top: 4px; }
+  .day-ticks span { position: absolute; font-size: 12px; color: #A7A9B0; -webkit-transform: translateX(-50%); transform: translateX(-50%); }
+  .slot { -webkit-align-items: center; align-items: center; padding: 8px 6px; border-top: 1px solid #F1F0EC; }
+  .slot:first-child { border-top: 0; }
+  .slot .sd { width: 10px; height: 10px; border-radius: 50%; margin-right: 10px; -webkit-flex-shrink: 0; flex-shrink: 0; }
+  .slot.go .sd { background: #46B37E; }
+  .slot.stop .sd { background: #EE6457; }
+  .slot.away .sd { background: #B9BBC1; }
+  .slot .tm { font-family: "Outfit", sans-serif; font-size: 18px; font-weight: 300; width: 58px; -webkit-flex-shrink: 0; flex-shrink: 0; }
+  .slot .nm { font-size: 15px; font-weight: 500; min-width: 0; -webkit-flex: 1; flex: 1; line-height: 1.2; }
+  .slot .nm small { display: block; font-size: 13px; font-weight: 400; color: #A7A9B0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .slot .in { font-size: 13px; color: #A7A9B0; margin-left: 8px; white-space: nowrap; }
+
+  /* ===== Zona derecha ===== */
+  .main { -webkit-flex: 1; flex: 1; min-width: 0; -webkit-flex-direction: column; flex-direction: column; }
+
+  .bar-top { margin-bottom: 14px; }
+  .chip {
+    -webkit-align-items: center; align-items: center;
+    background: #FFFFFF; border-radius: 9999px; height: 60px; padding: 0 18px;
+  }
+  .weather { -webkit-flex: 1; flex: 1; margin-right: 14px; min-width: 0; padding: 0 16px 0 14px; }
+  .weather .temp { font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 300; margin-right: 8px; }
+  .weather .wtxt { min-width: 0; -webkit-flex: 1; flex: 1; line-height: 1.2; overflow: hidden; }
+  .weather .desc { font-size: 14px; color: #8A8D96; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .weather .mm { font-size: 13px; color: #A7A9B0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tz { border-left: 1px solid #ECEAE5; padding-left: 12px; margin-left: 10px; line-height: 1.25; white-space: nowrap; }
+  .tz div { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; }
+  .tz span { font-size: 13px; color: #A7A9B0; margin-right: 8px; }
+  .tz b { font-family: "Outfit", sans-serif; font-size: 15px; font-weight: 400; color: #2E3038; }
+  .weather .ico { width: 24px; height: 24px; margin-right: 8px; -webkit-flex-shrink: 0; flex-shrink: 0; }
+
+  /* Señal "¿puedo pasar?" — verde = sí, coral = no */
+  .focus { width: 340px; -webkit-flex-shrink: 0; flex-shrink: 0; padding: 0 18px 0 10px; color: #FFFFFF;
+           -webkit-transition: background .4s; transition: background .4s; }
+  .focus.go   { background: #46B37E; }
+  .focus.away { background: #B9BBC1; }
+  .focus.away .ic:after { display: none; }
+  .focus.stop { background: #EE6457; }
+  .focus .ic { width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; margin-right: 12px;
+               -webkit-flex-shrink: 0; flex-shrink: 0; position: relative; }
+  .focus .ic svg { position: absolute; left: 9px; top: 9px; width: 22px; height: 22px; }
+  .focus .ic:after { content: ""; position: absolute; left: -5px; top: -5px; right: -5px; bottom: -5px;
+                     border-radius: 50%; border: 2px solid rgba(255,255,255,0.55); }
+  .focus.go .ic:after { display: none; }
+  .focus.stop .ic:after { -webkit-animation: pulse 2s ease-in-out infinite; animation: pulse 2s ease-in-out infinite; }
+  .focus .st { -webkit-flex: 1; flex: 1; min-width: 0; }
+  .focus .st-l { font-size: 22px; font-weight: 600; line-height: 1.05; white-space: nowrap; }
+  .focus .st-s { font-size: 14px; margin-top: 3px; color: rgba(255,255,255,0.88); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .cols { -webkit-flex: 1; flex: 1; min-height: 0; }
+  .col {
+    -webkit-flex: 1; flex: 1; min-width: 0;
+    -webkit-flex-direction: column; flex-direction: column;
+    background: #FFFFFF; border-radius: 22px; padding: 16px 12px 10px;
+  }
+  .col + .col { margin-left: 14px; }
+  .col-head { -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between;
+              padding: 0 6px 10px; }
+  .col-name { font-size: 19px; font-weight: 500; -webkit-align-items: center; align-items: center; }
+  .col-name i { width: 8px; height: 8px; border-radius: 50%; margin-right: 10px; display: inline-block; }
+  .col-count { font-size: 14px; color: #A7A9B0; }
+
+  .list { -webkit-flex: 1; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 0; }
   .list::-webkit-scrollbar { display: none; }
-  .ev { -webkit-align-items: center; align-items: center; padding: 4px 6px; border-radius: 7px; margin-bottom: 1px; min-width: 0; }
-  .ev .tm { width: 40px; -webkit-flex-shrink: 0; flex-shrink: 0; font-family: "Outfit", sans-serif; font-size: 13px; font-weight: 300; line-height: 1; }
-  .ev .tm small { display: block; font-family: "Manrope", sans-serif; font-size: 9px; color: #B3B5BB; margin-top: 1px; }
-  .ev .nm { font-size: 12px; font-weight: 400; line-height: 1.2; min-width: 0; -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ev { -webkit-align-items: center; align-items: center; padding: 8px 10px; border-bottom: 0; border-radius: 12px; margin-bottom: 3px; }
+  .ev .tm { width: 62px; -webkit-flex-shrink: 0; flex-shrink: 0; font-family: "Outfit", sans-serif; font-size: 19px; font-weight: 300; line-height: 1; }
+  .ev .tm small { display: block; font-family: "Manrope", sans-serif; font-size: 12px; font-weight: 400; color: #B3B5BB; margin-top: 2px; }
+  .ev .nm { font-size: 16px; font-weight: 400; line-height: 1.25; min-width: 0; -webkit-flex: 1; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ev .cal { font-size: 12px; color: #B3B5BB; margin-left: 6px; white-space: nowrap; }
   .ev.done { opacity: 0.4; }
   .ev.done .nm { color: #8A8D96; }
   .work .ev.live { background: #F1F1FE; }
@@ -96,35 +170,49 @@
   .work .ev.live .tm { color: #6B6BFF; }
   .personal .ev.live .tm { color: #F08467; }
   .ev.live .nm { font-weight: 600; }
-  .nowline { height: 1px; border-radius: 2px; margin: 2px 4px 3px; position: relative; }
+  .nowline { height: 1px; border-radius: 2px; margin: 4px 6px 6px; position: relative; }
   .work .nowline { background: #A3A3FF; }
   .personal .nowline { background: #FFB3A0; }
-  .nowline:before { content: ""; position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: inherit; }
-  .empty { font-size: 12px; color: #9A9CA3; padding: 8px 6px; }
+  .nowline:before { content: ""; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: inherit; }
+  .empty { font-size: 15px; color: #9A9CA3; padding: 14px 10px; }
+  .past-head { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #B3B5BB;
+               padding: 14px 10px 6px; margin-top: 6px; border-top: 1px dashed #ECEAE5; }
+
   .work .col-name i { background: #8C8CFF; }
   .personal .col-name i { background: #FFA48C; }
+
   .pulse { -webkit-animation: pulse 2s ease-in-out infinite; animation: pulse 2s ease-in-out infinite; }
   @-webkit-keyframes pulse { 50% { opacity: 0.4; } }
   @keyframes pulse { 50% { opacity: 0.4; } }
-  /* WebView angosto (Jelly chrome): Personal debajo, nunca scroll X */
-  @media (max-width: 820px) {
-    .cols { -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column; }
-    .col + .col { margin-left: 0; margin-top: 8px; }
-    .side { width: 34%; max-width: 240px; min-width: 180px; }
-    .focus { display: none; }
-  }
+
+  /* Pantallas bajas (barra del navegador visible): todo más compacto */
+  .short .screen { padding: 10px; }
+  .short .clock { font-size: 72px; }
+  .short .date { font-size: 17px; margin-top: 4px; }
+  .short .label { margin: 12px 2px 6px; }
+  .short .now { padding: 10px 14px 12px; }
+  .short .now .ttl { font-size: 21px; }
+  .short .chip { height: 52px; }
 </style>
 </head>
 <body>
 <div class="screen flex">
+
   <aside class="side flex">
     <div class="clock" id="clock">--<span class="sep">:</span>--</div>
     <div class="date" id="date">&nbsp;</div>
+
     <div class="label">En curso</div>
     <div id="now"></div>
-    <div class="label">Proximos</div>
-    <div id="nexts"></div>
+
+    <div class="label">Siguiente</div>
+    <div id="next"></div>
+
+    <div class="label">Cuándo puedes pasar</div>
+    <div class="day"><div class="day-bar" id="dayBar"></div><div class="day-ticks" id="dayTicks"></div></div>
+    <div class="slots" id="slots"></div>
   </aside>
+
   <section class="main flex">
     <div class="bar-top flex">
       <div class="chip weather flex" id="weather">
@@ -135,19 +223,19 @@
           <div class="mm" id="wMm"></div>
         </div>
         <div class="tz">
-          <div><span>SCL</span><b id="tzScl">--:--</b></div>
-          <div><span>BCN</span><b id="tzBcn">--:--</b></div>
+          <div><span>Santiago</span><b id="tzScl">--:--</b></div>
+          <div><span>Barcelona</span><b id="tzBcn">--:--</b></div>
         </div>
       </div>
-      <div class="chip focus flex" id="focus">
-        <span class="sdot pulse" id="sDot"></span>
+      <div class="chip focus flex go" id="focus">
+        <span class="ic" id="sIc"></span>
         <div class="st">
           <div class="st-l" id="sLbl">&nbsp;</div>
           <div class="st-s" id="sSub">&nbsp;</div>
         </div>
-        <span class="badge" id="sBadge"></span>
       </div>
     </div>
+
     <div class="cols flex">
       <div class="col work flex">
         <div class="col-head flex">
@@ -166,103 +254,325 @@
     </div>
   </section>
 </div>
+
 <script>
 (function () {
-  var WEATHER = { lat: -33.45, lon: -70.66 };
+  // ===== Configuración =====
+  var WEATHER = { lat: -33.45, lon: -70.66, place: "Santiago" };
+
+  // Datos de ejemplo (reemplazar por el feed real del calendario).
+  //  group:  "work" = Haulmer · "personal" = resto
+  //  guests: cuántas personas además de ti (attendees del evento, sin contarte)
+  //  type:   "focus" (Focus Time) · "away" (Fuera de la oficina) · vacío = evento normal
+  //  shared: true = calendario compartido de otra persona (se muestra, pero no cambia tu señal)
+  var DAY = { start: "08:00", end: "20:00" };
   var EVENTS = [
-    { s: "09:45", e: "11:00", t: "Focus Time", cal: "Haulmer", group: "work" },
-    { s: "11:00", e: "12:00", t: "Sync Design Chapter", cal: "Haulmer", group: "work" },
-    { s: "11:45", e: "12:30", t: "Facu", cal: "Topito", group: "personal" },
-    { s: "11:45", e: "13:30", t: "assessments", cal: "Haulmer", group: "work" },
-    { s: "12:30", e: "13:00", t: "Discuss fotos", cal: "Haulmer", group: "work" },
-    { s: "13:00", e: "14:00", t: "Almuerzo", cal: "Haulmer", group: "work" },
-    { s: "14:00", e: "14:15", t: "Daily AndCo. Experience", cal: "Haulmer", group: "work" },
-    { s: "14:30", e: "15:00", t: "Eduardo / Macarena", cal: "Haulmer", group: "work" },
-    { s: "15:00", e: "15:30", t: "Catalina / Macarena", cal: "Haulmer", group: "work" },
-    { s: "15:00", e: "15:45", t: "samanta avila", cal: "Topito", group: "personal" },
-    { s: "15:30", e: "16:00", t: "Maria de los Angeles / Macarena", cal: "Haulmer", group: "work" },
-    { s: "15:45", e: "16:30", t: "Helena Von Frey", cal: "Topito", group: "personal" },
-    { s: "16:00", e: "16:30", t: "Revision skills | copilot PD", cal: "Haulmer", group: "work" },
-    { s: "16:30", e: "17:15", t: "Salvador Gonzalez", cal: "Topito", group: "personal" },
-    { s: "16:45", e: "18:30", t: "Pilates", cal: "Haulmer", group: "work" },
-    { s: "18:15", e: "19:00", t: "Vicente Leiva", cal: "Topito", group: "personal" },
-    { s: "19:00", e: "20:00", t: "Revision de cierre de mes", cal: "Mokisha", group: "personal" }
+    { s: "09:45", e: "11:00", t: "Focus Time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
+    { s: "11:00", e: "12:00", t: "Sync Design Chapter", cal: "Haulmer", group: "work", guests: 1 },
+    { s: "11:45", e: "12:30", t: "\uD83D\uDEB8 Facu", cal: "Topito", group: "personal", shared: true },
+    { s: "11:45", e: "13:30", t: "assessments", cal: "Haulmer", group: "work", guests: 0 },
+    { s: "12:30", e: "13:00", t: "Discuss fotos", cal: "Haulmer", group: "work", guests: 2 },
+    { s: "13:00", e: "14:00", t: "\uD83E\uDD57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
+    { s: "14:00", e: "14:15", t: "\uD83E\uDD9A Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 6 },
+    { s: "14:30", e: "15:00", t: "Eduardo / Macarena", cal: "Haulmer", group: "work", guests: 1 },
+    { s: "15:00", e: "15:30", t: "Catalina / Macarena", cal: "Haulmer", group: "work", guests: 1 },
+    { s: "15:00", e: "15:45", t: "\uD83E\uDDE9 samanta ávila", cal: "Topito", group: "personal", shared: true },
+    { s: "15:30", e: "16:00", t: "María de los Ángeles / Macarena", cal: "Haulmer", group: "work", guests: 1 },
+    { s: "15:45", e: "16:30", t: "\uD83E\uDDE9 Helena Von Frey", cal: "Topito", group: "personal", shared: true },
+    { s: "16:00", e: "16:30", t: "Revisión skills | copilot PD para PRD", cal: "Haulmer", group: "work", guests: 1 },
+    { s: "16:30", e: "17:15", t: "\uD83E\uDDE9 Salvador González", cal: "Topito", group: "personal", shared: true },
+    { s: "16:45", e: "18:30", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
+    { s: "18:15", e: "19:00", t: "\uD83E\uDDE9 Vicente Leiva", cal: "Topito", group: "personal", shared: true },
+    { s: "19:00", e: "20:00", t: "Revisión de cierre de mes", cal: "Mokisha", group: "personal", guests: 0 }
   ];
-  var DIAS = ["domingo","lunes","martes","miercoles","jueves","viernes","sabado"];
-  var MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+
+  var DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  var MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
   var FOCUS_RE = /focus|foco|deep work/i;
   var LUNCH_RE = /almuerzo|lunch/i;
-  function $(id){return document.getElementById(id);}
-  function pad(n){return n<10?"0"+n:""+n;}
-  function toMin(s){var p=s.split(":");return (+p[0])*60+(+p[1]);}
-  function hhmm(m){return pad(Math.floor(m/60))+":"+pad(m%60);}
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-  function dur(m){if(m<60)return m+" min";var h=Math.floor(m/60),r=m%60;return h+" h"+(r?" "+r:"");}
-  for(var i=0;i<EVENTS.length;i++){EVENTS[i].sm=toMin(EVENTS[i].s);EVENTS[i].em=toMin(EVENTS[i].e);}
-  var sim=/[?&]hora=(\d{1,2}):(\d{2})/.exec(location.search);
-  function nowMin(){if(sim)return(+sim[1])*60+(+sim[2]);var d=new Date();return d.getHours()*60+d.getMinutes();}
-  function liveAt(now){var r=[];for(var i=0;i<EVENTS.length;i++)if(EVENTS[i].sm<=now&&EVENTS[i].em>now)r.push(EVENTS[i]);r.sort(function(a,b){return a.em-b.em;});return r;}
-  function autoFocus(now){var l=liveAt(now);for(var i=0;i<l.length;i++)if(FOCUS_RE.test(l[i].t))return l[i];return null;}
-  function nextFree(t){var moved=true;while(moved){moved=false;for(var i=0;i<EVENTS.length;i++)if(EVENTS[i].sm<=t&&EVENTS[i].em>t){t=EVENTS[i].em;moved=true;}}return t;}
-  function renderStatus(now){
-    var live=liveAt(now),af=autoFocus(now),on=!!af,cls,lbl,sub;
-    if(on){cls="s-focus";lbl="Modo foco";sub="Hasta las "+af.e;}
-    else if(live.length===1&&LUNCH_RE.test(live[0].t)){cls="s-lunch";lbl="Almorzando";sub="Vuelvo a las "+live[0].e;}
-    else if(live.length){cls="s-busy";lbl="En reunion";sub="Libre a las "+hhmm(nextFree(now));}
-    else{var up=null;for(var i=0;i<EVENTS.length;i++)if(EVENTS[i].sm>now&&(!up||EVENTS[i].sm<up.sm))up=EVENTS[i];cls="s-free";lbl="Disponible";sub=up?"Hasta las "+up.s:"Resto del dia libre";}
-    $("sBadge").textContent=on?"Foco on":"Foco off";
-    $("focus").className="chip focus flex "+cls+(on?" on":"");
-    $("sDot").className="sdot"+(cls==="s-free"?"":" pulse");
-    $("sLbl").textContent=lbl;$("sSub").textContent=sub;
+
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function toMin(s) { var p = s.split(":"); return (+p[0]) * 60 + (+p[1]); }
+  function hhmm(m) { return pad(Math.floor(m / 60)) + ":" + pad(m % 60); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function dur(m) {
+    if (m < 60) return m + " min";
+    var h = Math.floor(m / 60), r = m % 60;
+    return h + " h" + (r ? " " + r : "");
   }
-  function renderSide(now){
-    var live=liveAt(now),html;
-    if(live.length){var l=live[0];var pct=Math.max(3,Math.min(100,Math.round((now-l.sm)/(l.em-l.sm)*100)));
-      html='<div class="now '+l.group+'"><div class="top flex"><span>'+l.s+"-"+l.e+" · "+esc(l.cal)+'</span><span>quedan '+dur(l.em-now)+'</span></div><div class="ttl">'+esc(l.t)+'</div><div class="bar"><span style="width:'+pct+'%"></span></div>'+(live.length>1?'<div class="also">+ '+esc(live[1].t)+(live.length>2?" y "+(live.length-2)+" mas":"")+"</div>":"")+"</div>";}
-    else html='<div class="now idle"><div class="top flex"><span>Nada en curso</span></div><div class="ttl">Tiempo libre</div></div>';
-    $("now").innerHTML=html;
-    var up=[];for(var i=0;i<EVENTS.length;i++)if(EVENTS[i].sm>now)up.push(EVENTS[i]);
-    up.sort(function(a,b){return a.sm-b.sm;});
-    var h="";for(var k=0;k<Math.min(3,up.length);k++){var x=up[k],inM=x.sm-now;
-      h+='<div class="next flex'+(inM<=15?" soon":"")+'"><span class="dot '+x.group+'-c"></span><span class="tm">'+x.s+'</span><span class="nm">'+esc(x.t)+'</span><span class="in">en '+dur(inM)+"</span></div>";}
-    if(!up.length)h='<div class="next flex"><span class="nm">No quedan eventos hoy</span></div>';
-    $("nexts").innerHTML=h;
+  for (var i = 0; i < EVENTS.length; i++) { EVENTS[i].sm = toMin(EVENTS[i].s); EVENTS[i].em = toMin(EVENTS[i].e); }
+
+  // ?hora=13:05 simula otra hora
+  var sim = /[?&]hora=(\d{1,2}):(\d{2})/.exec(location.search);
+  function nowMin() { if (sim) return (+sim[1]) * 60 + (+sim[2]); var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+
+  function liveAt(now) {
+    var r = [];
+    for (var i = 0; i < EVENTS.length; i++) if (EVENTS[i].sm <= now && EVENTS[i].em > now) r.push(EVENTS[i]);
+    r.sort(function (a, b) { return a.em - b.em; });
+    return r;
   }
-  function renderCol(group,listId,countId,now){
-    var h="",pend=0,lineDone=false,firstOpen=-1,idx=0;
-    for(var i=0;i<EVENTS.length;i++){var ev=EVENTS[i];if(ev.group!==group)continue;
-      var st=ev.em<=now?"done":(ev.sm<=now?"live":"up");if(st!=="done")pend++;
-      if(!lineDone&&ev.sm>now){h+='<div class="nowline" id="'+listId+'-now"></div>';lineDone=true;}
-      if(st!=="done"&&firstOpen<0)firstOpen=idx;
-      h+='<div class="ev flex '+st+'"'+(firstOpen===idx?' id="'+listId+'-first"':"")+"><div class=\"tm\">"+ev.s+"<small>"+ev.e+"</small></div><div class=\"nm\">"+esc(ev.t)+"</div></div>";idx++;}
-    if(!lineDone)h+='<div class="nowline"></div><div class="empty">Listo por hoy</div>';
-    var el=$(listId);el.innerHTML=h;$(countId).textContent=pend?pend+" pend.":"al dia";
-    var anchor=document.getElementById(listId+"-first")||document.getElementById(listId+"-now");
-    if(anchor){var prev=anchor.previousSibling;el.scrollTop=Math.max(0,(prev&&prev.className&&prev.className.indexOf("ev")>=0?prev.offsetTop:anchor.offsetTop)-el.offsetTop-4);}
+  // ¿Qué significa cada evento para quien quiere entrar?
+  //  stop = reunión con otras personas · away = no estoy · go = focus, almuerzo o algo solo conmigo
+  function kind(ev) {
+    if (ev.shared) return null;
+    if (ev.type === "away") return "away";
+    if (ev.type === "focus" || FOCUS_RE.test(ev.t)) return "go";
+    if (LUNCH_RE.test(ev.t)) return "go";
+    return ev.guests > 0 ? "stop" : "go";
   }
-  var WCODES=[[0,"Despejado"],[1,"Mayormente despejado"],[2,"Parcial nublado"],[3,"Nublado"],[45,"Niebla"],[48,"Niebla"],[51,"Llovizna"],[61,"Lluvia"],[63,"Lluvia"],[65,"Lluvia fuerte"],[80,"Chubascos"],[95,"Tormenta"]];
-  var ICONS={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z"/>',rain:'<path d="M16 13v8M8 13v8M12 15v8M20 16.6A5 5 0 0 0 18 7h-1.3A8 8 0 1 0 4 15.3"/>'};
-  function loadWeather(){
-    var url="https://api.open-meteo.com/v1/forecast?latitude="+WEATHER.lat+"&longitude="+WEATHER.lon+"&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1";
-    var x=new XMLHttpRequest();x.open("GET",url,true);
-    x.onreadystatechange=function(){if(x.readyState!==4||x.status!==200)return;try{
-      var d=JSON.parse(x.responseText),c=d.current.weather_code,desc="-";
-      for(var i=0;i<WCODES.length;i++)if(WCODES[i][0]===c)desc=WCODES[i][1];
-      var kind=c<=1?"sun":(c>=51?"rain":"cloud");
-      $("wIco").innerHTML=ICONS[kind];$("wIco").setAttribute("stroke",kind==="sun"?"#F2B33D":(kind==="rain"?"#4B8BFF":"#9A9CA3"));
-      $("wTemp").textContent=Math.round(d.current.temperature_2m)+"°";$("wDesc").textContent=desc;
-      $("wMm").textContent="↑"+Math.round(d.daily.temperature_2m_max[0])+"°  ↓"+Math.round(d.daily.temperature_2m_min[0])+"°";
-    }catch(e){}};x.send();
+  function why(ev) {
+    if (!ev) return "Sin eventos";
+    if (ev.type === "away") return ev.t;
+    if (ev.type === "focus" || FOCUS_RE.test(ev.t)) return "Focus time";
+    if (LUNCH_RE.test(ev.t)) return "Almorzando";
+    if (ev.guests > 0) return ev.t;
+    return "Trabajando en " + ev.t;
   }
-  function nthSunday(y,m,n){if(n>0){var d=new Date(Date.UTC(y,m,1));return 1+(7-d.getUTCDay())%7+(n-1)*7;}var last=new Date(Date.UTC(y,m+1,0));return last.getUTCDate()-last.getUTCDay();}
-  function offsetSantiago(ms){var y=new Date(ms).getUTCFullYear();var endDst=Date.UTC(y,3,nthSunday(y,3,1),3);var startDst=Date.UTC(y,8,nthSunday(y,8,1),4);return (ms<endDst||ms>=startDst)?-180:-240;}
-  function offsetBarcelona(ms){var y=new Date(ms).getUTCFullYear();var a=Date.UTC(y,2,nthSunday(y,2,-1),1),b=Date.UTC(y,9,nthSunday(y,9,-1),1);return (ms>=a&&ms<b)?120:60;}
-  function renderZones(now){var ms=Date.now();var scl=sim?now:Math.floor(((ms/60000+offsetSantiago(ms))%1440+1440)%1440);var bcn=((scl-offsetSantiago(ms)+offsetBarcelona(ms))%1440+1440)%1440;$("tzScl").textContent=hhmm(scl);$("tzBcn").textContent=hhmm(bcn);}
-  var lastKey="";
-  function render(){var d=new Date(),now=nowMin();$("clock").innerHTML=pad(Math.floor(now/60))+'<span class="sep">:</span>'+pad(now%60);$("date").innerHTML="<b>"+DIAS[d.getDay()]+"</b> "+d.getDate()+" "+MESES[d.getMonth()];renderStatus(now);renderZones(now);renderSide(now);renderCol("work","lWork","cWork",now);renderCol("personal","lPersonal","cPersonal",now);lastKey=now;}
-  render();loadWeather();
-  setInterval(function(){if(nowMin()!==lastKey)render();},5000);
-  setInterval(loadWeather,30*60*1000);
+  // Estado en un minuto dado: stop gana a away, away gana a go
+  function stateAt(t) {
+    var best = { k: "go", ev: null }, rank = { go: 1, away: 2, stop: 3 };
+    for (var i = 0; i < EVENTS.length; i++) {
+      var ev = EVENTS[i], k = kind(ev);
+      if (!k || ev.sm > t || ev.em <= t) continue;
+      var pri = (ev.type === "focus" || FOCUS_RE.test(ev.t) || LUNCH_RE.test(ev.t)) ? 1 : 0;
+      var bpri = best.ev && (best.ev.type === "focus" || FOCUS_RE.test(best.ev.t) || LUNCH_RE.test(best.ev.t)) ? 1 : 0;
+      if (!best.ev || rank[k] > rank[best.k] || (k === best.k && (pri > bpri || (pri === bpri && ev.em < best.ev.em)))) best = { k: k, ev: ev };
+    }
+    return best;
+  }
+  // Tramos del día con el mismo estado, desde "from"
+  function segments(from, to) {
+    var cuts = [from, to];
+    for (var i = 0; i < EVENTS.length; i++) {
+      var ev = EVENTS[i]; if (!kind(ev)) continue;
+      if (ev.sm > from && ev.sm < to) cuts.push(ev.sm);
+      if (ev.em > from && ev.em < to) cuts.push(ev.em);
+    }
+    cuts.sort(function (a, b) { return a - b; });
+    var segs = [];
+    for (var j = 0; j < cuts.length - 1; j++) {
+      if (cuts[j] === cuts[j + 1]) continue;
+      var st = stateAt(cuts[j]);
+      var last = segs[segs.length - 1];
+      if (last && last.k === st.k && (st.k !== "stop" || last.ev === st.ev || st.k === "stop")) {
+        last.e = cuts[j + 1];
+        if (st.k === "stop" && last.evs.indexOf(st.ev) < 0) last.evs.push(st.ev);
+      } else {
+        segs.push({ k: st.k, s: cuts[j], e: cuts[j + 1], ev: st.ev, evs: st.ev ? [st.ev] : [] });
+      }
+    }
+    return segs;
+  }
+
+  var IC = {
+    go: '<svg viewBox="0 0 24 24" fill="none" stroke="#46B37E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    stop: '<svg viewBox="0 0 24 24" fill="none" stroke="#EE6457" stroke-width="2.6" stroke-linecap="round"><path d="M6 12h12"/></svg>',
+    away: '<svg viewBox="0 0 24 24" fill="none" stroke="#9A9CA3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>'
+  };
+  var LBL = { go: "Puedes pasar", stop: "No interrumpir", away: "No estoy" };
+
+  function renderStatus(now, segs) {
+    var cur = segs[0] || { k: "go", e: toMin(DAY.end), ev: null };
+    var sub;
+    if (cur.k === "stop") {
+      var n = cur.ev.guests;
+      sub = "Reunión con " + n + " · libre a las " + hhmm(cur.e);
+    } else if (cur.k === "away") {
+      sub = cur.ev.t + " · vuelvo a las " + hhmm(cur.e);
+    } else {
+      sub = cur.ev ? why(cur.ev) : (segs.length > 1 ? "Disponible hasta las " + hhmm(cur.e) : "Disponible el resto del día");
+    }
+    $("focus").className = "chip focus flex " + cur.k;
+    $("sIc").innerHTML = IC[cur.k];
+    $("sLbl").textContent = LBL[cur.k];
+    $("sSub").textContent = sub;
+  }
+
+  function renderSide(now, segs) {
+    // En curso: primero tus eventos, después los compartidos
+    var live = liveAt(now);
+    live.sort(function (a, b) { return (a.shared ? 1 : 0) - (b.shared ? 1 : 0) || a.em - b.em; });
+    var html;
+    if (live.length) {
+      var l = live[0];
+      var pct = Math.max(3, Math.min(100, Math.round((now - l.sm) / (l.em - l.sm) * 100)));
+      html = '<div class="now ' + l.group + '">' +
+        '<div class="top flex"><span>' + l.s + " – " + l.e + " · " + esc(l.cal) + "</span><span>quedan " + dur(l.em - now) + "</span></div>" +
+        '<div class="ttl">' + esc(l.t) + "</div>" +
+        '<div class="bar"><span style="width:' + pct + '%"></span></div>' +
+        (live.length > 1 ? '<div class="also">+ ' + esc(live[1].t) + (live.length > 2 ? " y " + (live.length - 2) + " más" : "") + "</div>" : "") +
+        "</div>";
+    } else {
+      html = '<div class="now idle"><div class="top flex"><span>Nada en curso</span></div><div class="ttl">Tiempo libre</div></div>';
+    }
+    $("now").innerHTML = html;
+
+    // Siguiente: el próximo evento que empieza (de cualquier agenda)
+    var nx = null;
+    for (var q = 0; q < EVENTS.length; q++) if (EVENTS[q].sm > now && (!nx || EVENTS[q].sm < nx.sm)) nx = EVENTS[q];
+    if (nx) {
+      var inN = nx.sm - now;
+      $("next").innerHTML = '<div class="nx ' + nx.group + (inN <= 15 ? " soon" : "") + '">' +
+        '<div class="nx-top flex"><span class="tm">' + nx.s + '<small> – ' + nx.e + "</small></span>" +
+        '<span class="in">en ' + dur(inN) + "</span></div>" +
+        '<div class="nm">' + esc(nx.t) + "</div></div>";
+    } else {
+      $("next").innerHTML = '<div class="nx"><div class="nm">No quedan eventos hoy</div></div>';
+    }
+
+    // Barra del día
+    var d0 = toMin(DAY.start), d1 = toMin(DAY.end), span = d1 - d0;
+    var all = segments(d0, d1), b = "";
+    for (var i = 0; i < all.length; i++) {
+      var sg = all[i];
+      b += '<i class="' + sg.k + (sg.e <= now ? " past" : "") + '" style="left:' + ((sg.s - d0) / span * 100) + "%;width:" + ((sg.e - sg.s) / span * 100) + '%"></i>';
+    }
+    if (now >= d0 && now <= d1) b += '<b style="left:' + ((now - d0) / span * 100) + '%"></b>';
+    var ticks = "";
+    for (var h = Math.ceil(d0 / 60 / 3) * 3; h * 60 <= d1; h += 3) ticks += '<span style="left:' + ((h * 60 - d0) / span * 100) + '%">' + h + "</span>";
+    $("dayBar").innerHTML = b;
+    $("dayTicks").innerHTML = ticks;
+
+    // Próximos tramos
+    var rows = "";
+    for (var k = 0; k < Math.min(3, segs.length); k++) {
+      var g = segs[k];
+      var label = g.k === "stop" ? (g.evs.length > 1 ? g.evs.length + " reuniones" : g.ev.t) : why(g.ev);
+      if (g.k === "go" && !g.ev) label = "Libre";
+      rows += '<div class="slot flex ' + g.k + '">' +
+        '<span class="sd"></span>' +
+        '<span class="tm">' + (k === 0 ? "Ahora" : hhmm(g.s)) + "</span>" +
+        '<span class="nm">' + LBL[g.k] + "<small>" + esc(label) + "</small></span>" +
+        '<span class="in">hasta ' + hhmm(g.e) + "</span></div>";
+    }
+    $("slots").innerHTML = rows || '<div class="slot flex go"><span class="sd"></span><span class="nm">Puedes pasar<small>El día terminó</small></span></div>';
+  }
+
+  function renderCol(group, listId, countId, now) {
+    var open = "", past = "", pend = 0, nDone = 0;
+    for (var i = 0; i < EVENTS.length; i++) {
+      var ev = EVENTS[i];
+      if (ev.group !== group) continue;
+      var st = ev.em <= now ? "done" : (ev.sm <= now ? "live" : "up");
+      var row = '<div class="ev flex ' + st + '">' +
+        '<div class="tm">' + ev.s + "<small>" + ev.e + "</small></div>" +
+        '<div class="nm">' + esc(ev.t) + "</div>" +
+        (group === "personal" ? '<div class="cal">' + esc(ev.cal) + "</div>" : "") +
+        "</div>";
+      if (st === "done") { past += row; nDone++; } else { open += row; pend++; }
+    }
+    var h = open || '<div class="empty">Listo por hoy</div>';
+    if (nDone) h += '<div class="past-head">Ya pasó · ' + nDone + "</div>" + past;
+    var el = $(listId);
+    el.innerHTML = h;
+    el.scrollTop = 0;
+    $(countId).textContent = pend ? pend + (pend === 1 ? " pendiente" : " pendientes") : "al día";
+  }
+
+  // ===== Clima (Open-Meteo, sin clave) =====
+  var WCODES = [[0, "Despejado"], [1, "Mayormente despejado"], [2, "Parcialmente nublado"], [3, "Nublado"],
+    [45, "Niebla"], [48, "Niebla"], [51, "Llovizna"], [53, "Llovizna"], [55, "Llovizna"],
+    [61, "Lluvia débil"], [63, "Lluvia"], [65, "Lluvia fuerte"], [71, "Nieve"], [73, "Nieve"], [75, "Nieve"],
+    [80, "Chubascos"], [81, "Chubascos"], [82, "Chubascos fuertes"], [95, "Tormenta"], [96, "Tormenta"], [99, "Tormenta"]];
+  var ICONS = {
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z"/>',
+    rain: '<path d="M16 13v8M8 13v8M12 15v8M20 16.6A5 5 0 0 0 18 7h-1.3A8 8 0 1 0 4 15.3"/>'
+  };
+  function loadWeather() {
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + WEATHER.lat + "&longitude=" + WEATHER.lon +
+      "&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1";
+    var x = new XMLHttpRequest();
+    x.open("GET", url, true);
+    x.onreadystatechange = function () {
+      if (x.readyState !== 4 || x.status !== 200) return;
+      try {
+        var d = JSON.parse(x.responseText), c = d.current.weather_code, desc = "—";
+        for (var i = 0; i < WCODES.length; i++) if (WCODES[i][0] === c) desc = WCODES[i][1];
+        var kind = c <= 1 ? "sun" : (c >= 51 ? "rain" : "cloud");
+        $("wIco").innerHTML = ICONS[kind];
+        $("wIco").setAttribute("stroke", kind === "sun" ? "#F2B33D" : (kind === "rain" ? "#4B8BFF" : "#9A9CA3"));
+        $("wTemp").textContent = Math.round(d.current.temperature_2m) + "°";
+        $("wDesc").textContent = desc;
+        $("wMm").textContent = "↑" + Math.round(d.daily.temperature_2m_max[0]) + "°  ↓" + Math.round(d.daily.temperature_2m_min[0]) + "°";
+      } catch (e) {}
+    };
+    x.send();
+  }
+
+  // ===== Hora Santiago / Barcelona (reglas DST a mano: WebView 4.4 no garantiza Intl con zonas) =====
+  function nthSunday(y, m, n) { // n-ésimo domingo del mes (n=-1: último), en UTC
+    if (n > 0) { var d = new Date(Date.UTC(y, m, 1)); return 1 + (7 - d.getUTCDay()) % 7 + (n - 1) * 7; }
+    var last = new Date(Date.UTC(y, m + 1, 0)); return last.getUTCDate() - last.getUTCDay();
+  }
+  function offsetSantiago(ms) { // -3 en verano (1er dom. sept → 1er dom. abril), -4 en invierno; cambio 04:00 UTC
+    var y = new Date(ms).getUTCFullYear();
+    var endDst = Date.UTC(y, 3, nthSunday(y, 3, 1), 3);
+    var startDst = Date.UTC(y, 8, nthSunday(y, 8, 1), 4);
+    return (ms < endDst || ms >= startDst) ? -180 : -240;
+  }
+  function offsetBarcelona(ms) { // +2 entre último dom. marzo y último dom. octubre (01:00 UTC), si no +1
+    var y = new Date(ms).getUTCFullYear();
+    var a = Date.UTC(y, 2, nthSunday(y, 2, -1), 1), b = Date.UTC(y, 9, nthSunday(y, 9, -1), 1);
+    return (ms >= a && ms < b) ? 120 : 60;
+  }
+  function renderZones(now) {
+    var ms = Date.now();
+    var scl = sim ? now : Math.floor(((ms / 60000 + offsetSantiago(ms)) % 1440 + 1440) % 1440);
+    var bcn = ((scl - offsetSantiago(ms) + offsetBarcelona(ms)) % 1440 + 1440) % 1440;
+    $("tzScl").textContent = hhmm(scl);
+    $("tzBcn").textContent = hhmm(bcn);
+  }
+
+  var lastKey = "";
+  function render() {
+    var d = new Date(), now = nowMin();
+    $("clock").innerHTML = pad(Math.floor(now / 60)) + '<span class="sep">:</span>' + pad(now % 60);
+    $("date").innerHTML = "<b>" + DIAS[d.getDay()] + "</b> " + d.getDate() + " " + MESES[d.getMonth()];
+    var segs = segments(now, Math.max(toMin(DAY.end), now + 1));
+    renderStatus(now, segs);
+    renderZones(now);
+    renderSide(now, segs);
+    renderCol("work", "lWork", "cWork", now);
+    renderCol("personal", "lPersonal", "cPersonal", now);
+    lastKey = now;
+  }
+
+  // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
+  var BUILD = "2026-11-30.6";
+  function checkUpdate() {
+    var x = new XMLHttpRequest();
+    x.open("GET", location.pathname + "?nc=" + Date.now(), true);
+    x.setRequestHeader("Cache-Control", "no-cache");
+    x.onreadystatechange = function () {
+      if (x.readyState !== 4 || x.status !== 200) return;
+      var m = /var BUILD = "([^"]+)"/.exec(x.responseText);
+      if (m && m[1] !== BUILD) location.replace(location.pathname + "?v=" + m[1] + (sim ? "&hora=" + sim[1] + ":" + sim[2] : ""));
+    };
+    x.send();
+  }
+
+  // Escala el lienzo de 1024 px al ancho real; el alto se adapta (barra del navegador incluida)
+  function fit() {
+    var w = window.innerWidth || document.documentElement.clientWidth;
+    var hgt = window.innerHeight || document.documentElement.clientHeight;
+    var z = w / 1024;
+    document.body.style.zoom = z;
+    var H = Math.floor(hgt / z);
+    document.querySelector(".screen").style.height = H + "px";
+    document.documentElement.className = H < 580 ? "short" : "";
+  }
+  fit();
+  window.addEventListener("resize", fit);
+  window.addEventListener("orientationchange", function () { setTimeout(fit, 300); });
+
+  render();
+  loadWeather();
+  setInterval(checkUpdate, 2 * 60 * 1000);
+  setInterval(function () { if (nowMin() !== lastKey) render(); }, 5000);
+  setInterval(loadWeather, 30 * 60 * 1000);
 })();
 </script>
 </body>
