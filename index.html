@@ -332,13 +332,13 @@
     { s: "14:30", e: "15:00", t: "Eduardo / Macarena", cal: "Haulmer", group: "work", guests: 1 },
     { s: "15:00", e: "15:30", t: "Catalina / Macarena", cal: "Haulmer", group: "work", guests: 1 },
     { s: "15:00", e: "15:45", t: "\uD83E\uDDE9 samanta ávila", cal: "Topito", group: "personal", shared: true },
-    { s: "15:30", e: "16:00", t: "Maria de los Angeles / Macarena", cal: "Haulmer", group: "work", guests: 1 },
+    { s: "15:30", e: "16:00", t: "María de los Ángeles / Macarena", cal: "Haulmer", group: "work", guests: 1 },
     { s: "15:45", e: "16:30", t: "\uD83E\uDDE9 Helena Von Frey", cal: "Topito", group: "personal", shared: true },
-    { s: "16:00", e: "16:30", t: "Revision skills | copilot PD para PRD", cal: "Haulmer", group: "work", guests: 1 },
+    { s: "16:00", e: "16:30", t: "Revisión skills | copilot PD para PRD", cal: "Haulmer", group: "work", guests: 1 },
     { s: "16:30", e: "17:15", t: "\uD83E\uDDE9 Salvador González", cal: "Topito", group: "personal", shared: true },
     { s: "16:45", e: "18:30", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
     { s: "18:15", e: "19:00", t: "\uD83E\uDDE9 Vicente Leiva", cal: "Topito", group: "personal", shared: true },
-    { s: "19:00", e: "20:00", t: "Revision de cierre de mes", cal: "Mokisha", group: "personal", guests: 0 }
+    { s: "19:00", e: "20:00", t: "Revisión de cierre de mes", cal: "Mokisha", group: "personal", guests: 0 }
   ];
 
   var DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
@@ -457,11 +457,11 @@
     var cur = segs[0] || { k: "go", e: toMin(DAY.end), ev: null };
     var sub;
     if (cur.k === "stop") {
-      sub = (cur.ev ? cleanTitle(cur.ev.t) : "En reunion") + " · hasta " + hhmm(cur.e);
+      sub = (cur.ev ? cleanTitle(cur.ev.t) : "En reunión") + " · hasta " + hhmm(cur.e);
     } else if (cur.k === "away") {
       sub = "Vuelve a las " + hhmm(cur.e);
     } else {
-      sub = segs.length > 1 ? "Libre hasta las " + hhmm(cur.e) : "Libre el resto del dia";
+      sub = segs.length > 1 ? "Libre hasta las " + hhmm(cur.e) : "Libre el resto del día";
     }
     $("focus").className = "chip focus flex " + cur.k;
     $("sIc").innerHTML = IC[cur.k];
@@ -513,7 +513,7 @@
         '<span class="sd"></span>' +
         '<span class="nm">' + when + "<small>" + dur(mins) + " libres</small></span></div>";
     }
-    $("slots").innerHTML = rows || '<div class="slot flex go"><span class="sd"></span><span class="nm">Sin huecos libres<small>Resto del dia ocupado</small></span></div>';
+    $("slots").innerHTML = rows || '<div class="slot flex go"><span class="sd"></span><span class="nm">Sin huecos libres<small>Resto del día ocupado</small></span></div>';
   }
 
   function renderCol(group, listId, countId, now) {
@@ -536,9 +536,9 @@
     }
     if (!lineDone && pend) open = '<div class="nowline"></div>' + open;
     var el = $(listId);
-    el.innerHTML = open || '<div class="empty">Nada mas hoy</div>';
+    el.innerHTML = open || '<div class="empty">Nada más hoy</div>';
     el.scrollTop = 0;
-    $(countId).textContent = pend ? pend + (pend === 1 ? " pendiente" : " pendientes") : "al dia";
+    $(countId).textContent = pend ? pend + (pend === 1 ? " pendiente" : " pendientes") : "al día";
   }
 
   // ===== Clima (Open-Meteo, sin clave) =====
@@ -611,7 +611,7 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-11-30.10";
+  var BUILD = "2026-11-30.11";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
