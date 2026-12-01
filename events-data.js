@@ -1,6 +1,6 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-11-30 18:41";
-window.TABLERO_BATTERY = { level: 3, charging: true };
+window.TABLERO_UPDATED = "2026-11-30 22:38";
+window.TABLERO_BATTERY = { level: 68, charging: true };
 window.TABLERO_EVENTS = [
   { day: 0, s: "08:45", e: "10:00", t: "Focus Time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 0, s: "10:00", e: "11:00", t: "Sync Design Chapter", cal: "Haulmer", group: "work", guests: 1 },
@@ -16,10 +16,12 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "15:15", e: "15:45", t: "Catalina / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "15:45", e: "16:15", t: "María de los Ángeles / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "15:45", e: "16:30", t: "🧩 Helena Von Frey", cal: "Topito", group: "personal", guests: 0, shared: true },
+  { day: 0, s: "16:15", e: "16:45", t: "assessments", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:30", e: "17:15", t: "🧩 Salvador González", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "16:45", e: "18:30", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
   { day: 0, s: "18:15", e: "19:00", t: "🧩 Vicente Leiva", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "19:00", e: "20:00", t: "Revisión de cierre de mes", cal: "Mokisha", group: "personal", guests: 0 },
+  { day: 0, s: "20:00", e: "21:00", t: "preparar fechas", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:00", e: "09:45", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 1, s: "09:00", e: "12:30", t: "🚸 Aqualuna", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "09:45", e: "11:00", t: "Fuera de la oficina", cal: "Haulmer", group: "work", guests: 0, type: "away" },
@@ -27,8 +29,9 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "12:35", e: "13:15", t: "Cluster Payments FI PDs Sync", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "13:30", e: "14:30", t: "🥗 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "14:00", e: "14:15", t: "🦚 Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 1, s: "15:00", e: "15:45", t: "🧩 tomás valenzuela", cal: "Topito", group: "personal", guests: 0, shared: true },
+  { day: 1, s: "15:30", e: "16:00", t: "Revisión skills | copilot PD para PRD", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "15:45", e: "16:30", t: "🧩 leonardo hidalgo", cal: "Topito", group: "personal", guests: 0, shared: true },
-  { day: 1, s: "16:00", e: "16:30", t: "Revisión skills | copilot PD para PRD", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "16:30", e: "17:15", t: "🧩 salvador gonzález", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "16:30", e: "17:20", t: "Refi - SuperApp", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "17:20", e: "18:05", t: "Design Ops", cal: "Haulmer", group: "work", guests: 1 },
