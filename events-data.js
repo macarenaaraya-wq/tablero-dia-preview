@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-01 13:37";
+window.TABLERO_UPDATED = "2026-12-01 13:47";
 window.TABLERO_BATTERY = { level: 94, charging: true };
 window.TABLERO_EVENTS = [
   { day: 0, s: "09:00", e: "09:45", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
@@ -43,3 +43,7 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "16:00", e: "16:30", t: "Sync de medio ciclo (marco)", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "16:45", e: "18:30", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
 ];
+window.TABLERO_ALLDAY = [
+  { day: 13, t: "Bravecto", cal: "Mokisha", group: "personal", date: "2026-12-14" },
+];
+window.TABLERO_HOLIDAY = { t: "Inmaculada Concepci\u00f3n", date: "2026-12-08", days: 7 };
