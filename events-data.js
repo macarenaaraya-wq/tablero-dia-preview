@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-01 18:26";
+window.TABLERO_UPDATED = "2026-12-01 18:28";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
   { day: 0, s: "09:00", e: "09:45", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
@@ -24,7 +24,6 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "16:30", e: "17:15", t: "\ud83e\udde9 salvador gonz\u00e1lez", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "17:00", e: "17:15", t: "Preparar sesi\u00f3n estrat\u00e9gica", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "17:20", e: "18:05", t: "Design Ops", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 0, s: "18:15", e: "19:00", t: "SEO SEO SEO SEO SEO", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "19:00", e: "19:45", t: "documentaci\u00f3n linear / confluence / notion", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "09:00", e: "09:45", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 1, s: "09:00", e: "09:45", t: "Revisi\u00f3n abonos (payments)", cal: "Haulmer", group: "work", guests: 1 },
