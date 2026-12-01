@@ -34,7 +34,12 @@
     font-size: 92px; font-weight: 200; line-height: 0.85; letter-spacing: -2px;
   }
   .clock .sep { color: #8C8CFF; }
-  .date { font-size: 19px; font-weight: 400; color: #8A8D96; margin-top: 8px; }
+  .date-row {
+    -webkit-align-items: baseline; align-items: baseline;
+    -webkit-justify-content: space-between; justify-content: space-between;
+    margin-top: 8px; gap: 8px;
+  }
+  .date { font-size: 19px; font-weight: 400; color: #8A8D96; min-width: 0; }
   .date b { color: #2E3038; font-weight: 500; text-transform: capitalize; }
 
   .label {
@@ -258,35 +263,14 @@
     font-size: 16px; font-weight: 600; text-align: center; box-shadow: 0 6px 18px rgba(0,0,0,.18);
   }
   .batt-alert.on { display: block; }
-  .batt-chip {
-    -webkit-align-items: center; align-items: center;
-    margin-top: 10px; padding: 8px 12px; border-radius: 14px;
-    background: #F1F0EC; color: #2E3038;
+  .batt-inline {
+    -webkit-flex-shrink: 0; flex-shrink: 0;
+    font-size: 13px; font-weight: 500; color: #8A8D96;
+    white-space: nowrap; letter-spacing: 0.01em;
   }
-  .batt-chip .batt-ico {
-    width: 28px; height: 14px; border: 1.5px solid #8A8D96; border-radius: 3px;
-    margin-right: 10px; position: relative; -webkit-flex-shrink: 0; flex-shrink: 0;
-  }
-  .batt-chip .batt-ico:after {
-    content: ""; position: absolute; right: -5px; top: 3px; width: 3px; height: 6px;
-    background: #8A8D96; border-radius: 0 2px 2px 0;
-  }
-  .batt-chip .batt-fill {
-    position: absolute; left: 2px; top: 2px; bottom: 2px; width: 0%;
-    background: #46B37E; border-radius: 1px;
-  }
-  .batt-chip.warn .batt-fill { background: #D9822B; }
-  .batt-chip.low .batt-fill { background: #EE6457; }
-  .batt-chip.low { background: #FEE2E2; }
-  .batt-chip.warn { background: #FEF3C7; }
-  .batt-chip.charge .batt-fill { background: #46B37E; }
-  .batt-chip .batt-txt { min-width: 0; -webkit-flex: 1; flex: 1; line-height: 1.2; }
-  .batt-chip .batt-pct {
-    font-family: "Outfit", sans-serif; font-size: 20px; font-weight: 300; line-height: 1;
-  }
-  .batt-chip .batt-hint { font-size: 12px; color: #8A8D96; margin-top: 2px; }
-  .batt-chip.low .batt-hint { color: #B45309; font-weight: 500; }
-  .batt-chip.warn .batt-hint { color: #B45309; }
+  .batt-inline.warn { color: #B45309; }
+  .batt-inline.low { color: #EE6457; font-weight: 600; }
+  .batt-inline.charge { color: #3F7A5C; }
   .cal-tag {
     display: inline-block; margin-left: 8px; font-size: 11px; font-weight: 600;
     letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 9999px;
@@ -300,13 +284,9 @@
 
   <aside class="side flex">
     <div class="clock" id="clock">--<span class="sep">:</span>--</div>
-    <div class="date" id="date">&nbsp;</div>
-    <div class="batt-chip flex" id="battChip" aria-live="polite">
-      <div class="batt-ico"><div class="batt-fill" id="battFill"></div></div>
-      <div class="batt-txt">
-        <div class="batt-pct" id="battPct">--%</div>
-        <div class="batt-hint" id="battHint">Batería</div>
-      </div>
+    <div class="date-row flex">
+      <div class="date" id="date">&nbsp;</div>
+      <div class="batt-inline" id="battChip" aria-live="polite"><span id="battPct">--%</span><span id="battHint"></span></div>
     </div>
 
     <div class="label">En curso</div>
@@ -722,7 +702,7 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-11-30.25";
+  var BUILD = "2026-11-30.27";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
@@ -746,12 +726,11 @@
     document.documentElement.className = H < 580 ? "short" : "";
   }
 
-  // ===== Estado de batería (siempre visible) + alerta ≤20% =====
+  // ===== Batería (junto a la fecha) + alerta ≤20% =====
   function paintBattery(level, charging) {
     level = Math.max(0, Math.min(100, Math.round(level)));
     var alert = $("battAlert");
     var chip = $("battChip");
-    var fill = $("battFill");
     var pct = $("battPct");
     var hint = $("battHint");
     var low = level <= 20;
@@ -762,25 +741,41 @@
       if (needPlug) alert.textContent = "Carga la tablet · batería al " + level + "%";
     }
     if (pct) pct.textContent = level + "%";
-    if (fill) fill.style.width = Math.max(8, Math.round(level * 0.78)) + "%";
     if (hint) {
-      if (charging) hint.textContent = low ? "Cargando · sigue enchufada" : "Cargando";
-      else if (low) hint.textContent = "Enchufa ahora";
-      else if (warn) hint.textContent = "Conviene enchufar pronto";
-      else hint.textContent = "Sin cable";
+      if (charging) hint.textContent = " · cargando";
+      else if (low) hint.textContent = " · enchufa";
+      else if (warn) hint.textContent = " · baja";
+      else hint.textContent = "";
     }
     if (chip) {
-      var cls = "batt-chip flex";
+      var cls = "batt-inline";
       if (charging) cls += " charge";
       if (low) cls += " low";
       else if (warn) cls += " warn";
       chip.className = cls;
     }
   }
+  function readKioskBattery() {
+    try {
+      if (window.WebviewKioskBatteryInterface && WebviewKioskBatteryInterface.getBatteryStatus) {
+        var st = WebviewKioskBatteryInterface.getBatteryStatus();
+        if (typeof st === "string") {
+          try { st = JSON.parse(st); } catch (e) { st = null; }
+        }
+        if (st && st.level != null) {
+          var lvl = st.level <= 1 ? Math.round(st.level * 100) : Math.round(st.level);
+          paintBattery(lvl, !!(st.charging || st.isCharging));
+          return true;
+        }
+      }
+    } catch (e) {}
+    return false;
+  }
   function setupBattery() {
     if (window.TABLERO_BATTERY && window.TABLERO_BATTERY.level != null) {
       paintBattery(window.TABLERO_BATTERY.level, !!window.TABLERO_BATTERY.charging);
     }
+    if (readKioskBattery()) setInterval(readKioskBattery, 60 * 1000);
     if (!navigator.getBattery) return;
     navigator.getBattery().then(function (bat) {
       function tick() { paintBattery(Math.round(bat.level * 100), !!bat.charging); }
@@ -791,12 +786,31 @@
     }).catch(function () {});
   }
 
+  // Despertar / subir brillo con tap (el kiosk atenúa; no apaga del todo)
+  function wakeScreen() {
+    try {
+      if (window.WebviewKioskBrightnessInterface && WebviewKioskBrightnessInterface.setBrightness) {
+        WebviewKioskBrightnessInterface.setBrightness(100);
+      }
+    } catch (e) {}
+  }
+  function setupWakeOnTap() {
+    var wake = function () { wakeScreen(); };
+    document.addEventListener("touchstart", wake, false);
+    document.addEventListener("mousedown", wake, false);
+    document.addEventListener("click", wake, false);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) wakeScreen();
+    }, false);
+  }
+
   fit();
   window.addEventListener("resize", fit);
   window.addEventListener("orientationchange", function () { setTimeout(fit, 300); });
 
 
   setupBattery();
+  setupWakeOnTap();
   render();
   loadWeather();
   setInterval(checkUpdate, 2 * 60 * 1000);
