@@ -34,9 +34,9 @@
   }
   .clock .sep { color: #8C8CFF; }
   .date-row {
-    -webkit-align-items: baseline; align-items: baseline;
-    -webkit-justify-content: space-between; justify-content: space-between;
-    margin-top: 8px; gap: 8px;
+    -webkit-align-items: center; align-items: center;
+    -webkit-justify-content: flex-start; justify-content: flex-start;
+    margin-top: 8px;
   }
   .date { font-size: 19px; font-weight: 400; color: #8A8D96; min-width: 0; }
   .date b { color: #2E3038; font-weight: 500; text-transform: capitalize; }
@@ -263,9 +263,24 @@
   }
   .batt-alert.on { display: block; }
   .batt-inline {
+    -webkit-align-items: center; align-items: center;
     -webkit-flex-shrink: 0; flex-shrink: 0;
+    margin-left: 8px;
     font-size: 13px; font-weight: 500; color: #8A8D96;
     white-space: nowrap; letter-spacing: 0.01em;
+  }
+  .batt-inline .batt-ico {
+    width: 18px; height: 10px; border: 1.5px solid currentColor; border-radius: 2px;
+    margin-right: 5px; position: relative; -webkit-flex-shrink: 0; flex-shrink: 0;
+    opacity: 0.85;
+  }
+  .batt-inline .batt-ico:after {
+    content: ""; position: absolute; right: -4px; top: 2px; width: 2px; height: 4px;
+    background: currentColor; border-radius: 0 1px 1px 0;
+  }
+  .batt-inline .batt-fill {
+    position: absolute; left: 1px; top: 1px; bottom: 1px; width: 0%;
+    background: currentColor; border-radius: 1px;
   }
   .batt-inline.warn { color: #B45309; }
   .batt-inline.low { color: #EE6457; font-weight: 600; }
@@ -285,7 +300,10 @@
     <div class="clock" id="clock">--<span class="sep">:</span>--</div>
     <div class="date-row flex">
       <div class="date" id="date">&nbsp;</div>
-      <div class="batt-inline" id="battChip" aria-live="polite"><span id="battPct">--%</span><span id="battHint"></span></div>
+      <div class="batt-inline flex" id="battChip" aria-live="polite">
+        <div class="batt-ico"><div class="batt-fill" id="battFill"></div></div>
+        <span id="battPct">--%</span><span id="battHint"></span>
+      </div>
     </div>
 
     <div class="label">En curso</div>
@@ -701,7 +719,7 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-11-30.31";
+  var BUILD = "2026-11-30.33";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
@@ -740,6 +758,8 @@
       if (needPlug) alert.textContent = "Carga la tablet · batería al " + level + "%";
     }
     if (pct) pct.textContent = level + "%";
+    var fill = $("battFill");
+    if (fill) fill.style.width = Math.max(10, Math.round(level * 0.72)) + "%";
     if (hint) {
       if (charging) hint.textContent = " · cargando";
       else if (low) hint.textContent = " · enchufa";
@@ -747,7 +767,7 @@
       else hint.textContent = "";
     }
     if (chip) {
-      var cls = "batt-inline";
+      var cls = "batt-inline flex";
       if (charging) cls += " charge";
       if (low) cls += " low";
       else if (warn) cls += " warn";
