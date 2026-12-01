@@ -749,7 +749,7 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-11-30.42";
+  var BUILD = "2026-11-30.43";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
@@ -803,7 +803,6 @@
       else if (warn) cls += " warn";
       chip.className = cls;
     }
-    window.__TABLERO_CHARGING = !!charging;
   }
   function readKioskBattery() {
     try {
@@ -836,50 +835,7 @@
     }).catch(function () {});
   }
 
-  // Sueño suave: esta tablet no despierta con tap si apaga del todo.
-  // Atenúa a casi negro (1 min sin cable / 2 min enchufada); un tap vuelve el brillo.
-  var IDLE_MS_UNPLUGGED = 60 * 1000;
-  var IDLE_MS_PLUGGED = 120 * 1000;
-  var BRIGHT_ON = 100;
-  var BRIGHT_DIM = 1;
-  var idleTimer = null;
-  var isDimmed = false;
-  window.__TABLERO_CHARGING = !!(window.TABLERO_BATTERY && window.TABLERO_BATTERY.charging);
-
-  function setBright(level) {
-    try {
-      if (window.WebviewKioskBrightnessInterface && WebviewKioskBrightnessInterface.setBrightness) {
-        WebviewKioskBrightnessInterface.setBrightness(level);
-      }
-    } catch (e) {}
-  }
-  function idleLimitMs() {
-    return window.__TABLERO_CHARGING ? IDLE_MS_PLUGGED : IDLE_MS_UNPLUGGED;
-  }
-  function scheduleDim() {
-    if (idleTimer) clearTimeout(idleTimer);
-    idleTimer = setTimeout(function () {
-      isDimmed = true;
-      setBright(BRIGHT_DIM);
-    }, idleLimitMs());
-  }
-  function wakeScreen() {
-    isDimmed = false;
-    setBright(BRIGHT_ON);
-    scheduleDim();
-  }
-  function setupWakeOnTap() {
-    var onInteract = function () { wakeScreen(); };
-    document.addEventListener("touchstart", onInteract, true);
-    document.addEventListener("touchend", onInteract, true);
-    document.addEventListener("mousedown", onInteract, true);
-    document.addEventListener("click", onInteract, true);
-    document.addEventListener("visibilitychange", function () {
-      if (!document.hidden) wakeScreen();
-    }, false);
-    window.addEventListener("pageshow", wakeScreen, false);
-    wakeScreen();
-  }
+  // Sin wake por tap: apagado real del sistema (botón físico). Mejor para batería.
 
   fit();
   window.addEventListener("resize", fit);
@@ -887,7 +843,6 @@
 
 
   setupBattery();
-  setupWakeOnTap();
   render();
   loadWeather();
   setInterval(checkUpdate, 2 * 60 * 1000);
