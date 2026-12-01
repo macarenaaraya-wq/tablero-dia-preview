@@ -265,12 +265,12 @@
   .col .col-count { opacity: 0.85; }
   .col .col-name i { background: #FFFFFF !important; }
   .col .list { padding: 0 10px; }
-  /* Preview micro Red (Topito): info mínima, sin clonar la app */
+  /* Preview micro (Topito): neutro del tablero, sin rojo de alerta */
   .bus {
     -webkit-flex-shrink: 0; flex-shrink: 0;
     margin: 6px 10px 10px; padding: 10px 12px;
-    border-radius: 14px; background: #FFF5F5;
-    border: 1px solid #F3D0D0;
+    border-radius: 14px; background: #F8F7F4;
+    border: 1px solid #ECEAE5;
   }
   .bus .bus-top {
     display: -webkit-flex; display: flex;
@@ -284,15 +284,15 @@
   }
   .bus .bus-badge {
     display: inline-block; min-width: 36px; text-align: center;
-    background: #C62828; color: #FFFFFF;
+    background: #2E3038; color: #FFFFFF;
     font-size: 14px; font-weight: 700; border-radius: 6px;
     padding: 2px 8px; margin-right: 8px; letter-spacing: 0.02em;
   }
   .bus .bus-eta {
     font-family: "Outfit", sans-serif; font-size: 22px; font-weight: 300;
-    color: #1B7A3D; line-height: 1; white-space: nowrap;
+    color: #2E3038; line-height: 1; white-space: nowrap;
   }
-  .bus .bus-eta.wait { color: #C62828; }
+  .bus .bus-eta.soon { color: #1B7A3D; }
   .bus .bus-eta.muted { color: #8A8D96; font-size: 16px; }
   .bus .bus-meta {
     margin-top: 4px; font-size: 12px; color: #8A8D96;
@@ -454,7 +454,7 @@
   </section>
 </div>
 
-<script src="events-data.js?v=2026-12-01.21" charset="utf-8"></script>
+<script src="events-data.js?v=2026-12-01.22" charset="utf-8"></script>
 <script src="bus-data.js" charset="utf-8"></script>
 <script>
 (function () {
@@ -883,7 +883,9 @@
     var etaEl = $("busEta");
     if (eta && ok) {
       etaEl.textContent = eta;
-      etaEl.className = "bus-eta" + (/llegando/i.test(eta) ? " wait" : "");
+      // "Llegando" o ≤5 min → verde (positivo), resto tinta neutra
+      var soon = /llegando/i.test(eta) || /^[1-5](–|-|\s)/.test(eta) || /^[1-5]\s*min/i.test(eta);
+      etaEl.className = "bus-eta" + (soon ? " soon" : "");
     } else {
       etaEl.textContent = b && b.error ? "Sin dato" : "—";
       etaEl.className = "bus-eta muted";
@@ -955,7 +957,7 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-12-01.21";
+  var BUILD = "2026-12-01.22";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
@@ -1055,7 +1057,7 @@
   setInterval(checkUpdate, 2 * 60 * 1000);
   setInterval(function () { if (nowMin() !== lastKey) render(); }, 5000);
   setInterval(loadWeather, 30 * 60 * 1000);
-  setInterval(loadBus, 30 * 1000);
+  setInterval(loadBus, 75 * 1000);
 })();
 </script>
 </body>
