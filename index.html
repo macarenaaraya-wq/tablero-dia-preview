@@ -50,7 +50,7 @@
     -webkit-justify-content: flex-start; justify-content: flex-start;
     margin-top: 8px;
   }
-  .date { font-size: 19px; font-weight: 400; color: #8A8D96; min-width: 0; }
+  .date { font-size: 19px; font-weight: 400; color: #8A8D96; min-width: 0; line-height: 1.2; }
   .date b { color: #2E3038; font-weight: 500; text-transform: capitalize; }
 
   .label {
@@ -279,20 +279,20 @@
     -webkit-flex-shrink: 0; flex-shrink: 0;
     margin-left: 8px;
     font-size: 19px; font-weight: 400; color: #8A8D96;
-    white-space: nowrap; letter-spacing: 0.01em;
+    white-space: nowrap; letter-spacing: 0.01em; line-height: 1.2;
   }
   .batt-inline .batt-ico {
-    width: 22px; height: 12px; border: 1.5px solid currentColor; border-radius: 2px;
+    width: 22px; height: 11px; border: 1.5px solid currentColor; border-radius: 2px;
     margin-right: 6px; position: relative; -webkit-flex-shrink: 0; flex-shrink: 0;
-    opacity: 0.85;
+    box-sizing: border-box; padding: 1.5px; overflow: hidden;
   }
   .batt-inline .batt-ico:after {
-    content: ""; position: absolute; right: -4px; top: 2px; width: 2.5px; height: 5px;
-    background: currentColor; border-radius: 0 1px 1px 0;
+    content: ""; position: absolute; right: -3.5px; top: 50%; margin-top: -2px;
+    width: 2px; height: 4px; background: currentColor; border-radius: 0 1px 1px 0;
   }
   .batt-inline .batt-fill {
-    position: absolute; left: 1px; top: 1px; bottom: 1px; width: 0%;
-    background: currentColor; border-radius: 1px;
+    height: 100%; width: 0%;
+    background: currentColor; border-radius: 0.5px;
   }
   .batt-inline.warn { color: #B45309; }
   .batt-inline.low { color: #EE6457; font-weight: 600; }
@@ -749,7 +749,7 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-11-30.38";
+  var BUILD = "2026-11-30.39";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
@@ -789,7 +789,7 @@
     }
     if (pct) pct.textContent = level + "%";
     var fill = $("battFill");
-    if (fill) fill.style.width = Math.max(10, Math.round(level * 0.72)) + "%";
+    if (fill) fill.style.width = (level <= 0 ? 0 : Math.max(8, level)) + "%";
     if (hint) {
       if (charging) hint.textContent = " · cargando";
       else if (low) hint.textContent = " · enchufa";
