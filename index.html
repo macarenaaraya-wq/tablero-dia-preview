@@ -265,6 +265,39 @@
   .col .col-count { opacity: 0.85; }
   .col .col-name i { background: #FFFFFF !important; }
   .col .list { padding: 0 10px; }
+  /* Preview micro Red (Topito): info mínima, sin clonar la app */
+  .bus {
+    -webkit-flex-shrink: 0; flex-shrink: 0;
+    margin: 6px 10px 10px; padding: 10px 12px;
+    border-radius: 14px; background: #FFF5F5;
+    border: 1px solid #F3D0D0;
+  }
+  .bus .bus-top {
+    display: -webkit-flex; display: flex;
+    -webkit-align-items: center; align-items: center;
+    -webkit-justify-content: space-between; justify-content: space-between;
+  }
+  .bus .bus-route {
+    display: -webkit-inline-flex; display: inline-flex;
+    -webkit-align-items: center; align-items: center;
+    font-size: 15px; font-weight: 600; color: #2E3038;
+  }
+  .bus .bus-badge {
+    display: inline-block; min-width: 36px; text-align: center;
+    background: #C62828; color: #FFFFFF;
+    font-size: 14px; font-weight: 700; border-radius: 6px;
+    padding: 2px 8px; margin-right: 8px; letter-spacing: 0.02em;
+  }
+  .bus .bus-eta {
+    font-family: "Outfit", sans-serif; font-size: 22px; font-weight: 300;
+    color: #1B7A3D; line-height: 1; white-space: nowrap;
+  }
+  .bus .bus-eta.wait { color: #C62828; }
+  .bus .bus-eta.muted { color: #8A8D96; font-size: 16px; }
+  .bus .bus-meta {
+    margin-top: 4px; font-size: 12px; color: #8A8D96;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
   .work .ev.live { background: #E6E6FC; box-shadow: inset 4px 0 0 #4B4BE0; }
   .personal .ev.live { background: #FCEFD8; box-shadow: inset 4px 0 0 #E39A1E; }
   .work .ev.live .tm { color: #3B3BC4; }
@@ -409,16 +442,25 @@
           <div class="col-count" id="cPersonal"></div>
         </div>
         <div class="list" id="lPersonal"></div>
+        <div class="bus" id="bus517" aria-live="polite">
+          <div class="bus-top">
+            <div class="bus-route"><span class="bus-badge">517</span><span id="busDest">Peñalolén</span></div>
+            <div class="bus-eta muted" id="busEta">—</div>
+          </div>
+          <div class="bus-meta" id="busMeta">PC715 · Carlos Antúnez / Los Leones</div>
+        </div>
       </div>
     </div>
   </section>
 </div>
 
-<script src="events-data.js?v=2026-12-01.17" charset="utf-8"></script>
+<script src="events-data.js?v=2026-12-01.18" charset="utf-8"></script>
+<script src="bus-data.js" charset="utf-8"></script>
 <script>
 (function () {
   // ===== Configuración =====
   var WEATHER = { lat: -33.45, lon: -70.66, place: "Santiago" };
+  var BUS = { stop: "PC715", route: "517", dest: "Peñalolén" };
 
   // Datos de ejemplo (reemplazar por el feed real del calendario).
   //  group:  "work" = Haulmer · "personal" = vista (Topito, etc.)
@@ -827,6 +869,51 @@
     x.send();
   }
 
+  // ===== Micro 517 @ PC715 (Red Movilidad; sync Mac → bus-data.js) =====
+  function paintBus(b) {
+    if (!$("busEta")) return;
+    b = b || window.TABLERO_BUS || null;
+    var dest = (b && b.dest) ? b.dest : BUS.dest;
+    var stop = (b && b.stop) ? b.stop : BUS.stop;
+    var route = (b && b.route) ? b.route : BUS.route;
+    var name = (b && b.stopName) ? b.stopName : "Carlos Antúnez / Los Leones";
+    var eta = b && b.eta ? b.eta : null;
+    var ok = b && b.ok && route === BUS.route && stop === BUS.stop;
+    $("busDest").textContent = dest;
+    var etaEl = $("busEta");
+    if (eta && ok) {
+      etaEl.textContent = eta;
+      etaEl.className = "bus-eta" + (/llegando/i.test(eta) ? " wait" : "");
+    } else {
+      etaEl.textContent = b && b.error ? "Sin dato" : "—";
+      etaEl.className = "bus-eta muted";
+    }
+    var bits = [stop + " · " + name];
+    if (ok && b.eta2) bits.push("sig. " + b.eta2);
+    if (b && b.updated) {
+      var m = /(\d{2}:\d{2})/.exec(b.updated);
+      if (m) bits.push("act. " + m[1]);
+    }
+    $("busMeta").textContent = bits.join(" · ");
+  }
+  function loadBus() {
+    paintBus(window.TABLERO_BUS);
+    var x = new XMLHttpRequest();
+    x.open("GET", "bus-data.js?t=" + Date.now(), true);
+    x.setRequestHeader("Cache-Control", "no-cache");
+    x.onreadystatechange = function () {
+      if (x.readyState !== 4 || x.status !== 200) return;
+      try {
+        var m = /window\.TABLERO_BUS\s*=\s*(\{[\s\S]*\});/.exec(x.responseText);
+        if (m) {
+          window.TABLERO_BUS = JSON.parse(m[1]);
+          paintBus(window.TABLERO_BUS);
+        }
+      } catch (e) {}
+    };
+    x.send();
+  }
+
   // ===== Hora Santiago / Barcelona (reglas DST a mano: WebView 4.4 no garantiza Intl con zonas) =====
   function nthSunday(y, m, n) { // n-ésimo domingo del mes (n=-1: último), en UTC
     if (n > 0) { var d = new Date(Date.UTC(y, m, 1)); return 1 + (7 - d.getUTCDay()) % 7 + (n - 1) * 7; }
@@ -868,7 +955,7 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-12-01.17";
+  var BUILD = "2026-12-01.18";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
@@ -964,9 +1051,11 @@
   setupBattery();
   render();
   loadWeather();
+  loadBus();
   setInterval(checkUpdate, 2 * 60 * 1000);
   setInterval(function () { if (nowMin() !== lastKey) render(); }, 5000);
   setInterval(loadWeather, 30 * 60 * 1000);
+  setInterval(loadBus, 30 * 1000);
 })();
 </script>
 </body>
