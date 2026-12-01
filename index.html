@@ -413,7 +413,7 @@
   </section>
 </div>
 
-<script src="events-data.js?v=2026-12-01.10" charset="utf-8"></script>
+<script src="events-data.js?v=2026-12-01.11" charset="utf-8"></script>
 <script>
 (function () {
   // ===== Configuración =====
@@ -704,23 +704,25 @@
           '<div class="nb">' + esc(titles.join(" · ")) + "</div>" +
           (todayAll.length > 2 ? '<div class="ns">+' + (todayAll.length - 2) + " más</div>" : "") +
         "</div>";
-    } else if (nextAll) {
-      var dLeft = nextAll.day || 0;
-      var whenAll = dLeft === 1 ? "Mañana" : ("En " + dLeft + " días");
-      noteHtml =
-        '<div class="note">' +
-          '<div class="nk">Próximo all-day</div>' +
-          '<div class="nb">' + esc(whenAll + " · " + cleanTitle(nextAll.t)) + "</div>" +
-          (nextAll.cal ? '<div class="ns">' + esc(nextAll.cal) + "</div>" : "") +
-        "</div>";
-    } else if (holiday && holiday.t != null) {
-      var hd = holiday.days | 0;
-      var hWhen = hd === 0 ? "Hoy" : (hd === 1 ? "Mañana" : ("Faltan " + hd + " días"));
-      noteHtml =
-        '<div class="note holiday">' +
-          '<div class="nk">Próximo feriado</div>' +
-          '<div class="nb">' + esc(hWhen + " · " + holiday.t) + "</div>" +
-        "</div>";
+    } else {
+      var hd = holiday && holiday.t != null ? (holiday.days | 0) : 9999;
+      var ad = nextAll ? (nextAll.day || 0) : 9999;
+      if (nextAll && ad <= hd) {
+        var whenAll = ad === 1 ? "Mañana" : ("En " + ad + " días");
+        noteHtml =
+          '<div class="note">' +
+            '<div class="nk">Próximo all-day</div>' +
+            '<div class="nb">' + esc(whenAll + " · " + cleanTitle(nextAll.t)) + "</div>" +
+            (nextAll.cal ? '<div class="ns">' + esc(nextAll.cal) + "</div>" : "") +
+          "</div>";
+      } else if (holiday && holiday.t != null) {
+        var hWhen = hd === 0 ? "Hoy" : (hd === 1 ? "Mañana" : ("Faltan " + hd + " días"));
+        noteHtml =
+          '<div class="note holiday">' +
+            '<div class="nk">Próximo feriado</div>' +
+            '<div class="nb">' + esc(hWhen + " · " + holiday.t) + "</div>" +
+          "</div>";
+      }
     }
 
     $("slots").innerHTML =
@@ -841,7 +843,7 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-12-01.10";
+  var BUILD = "2026-12-01.11";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
