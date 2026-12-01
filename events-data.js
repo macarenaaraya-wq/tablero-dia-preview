@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-01 13:07";
+window.TABLERO_UPDATED = "2026-12-01 13:17";
 window.TABLERO_BATTERY = { level: 94, charging: true };
 window.TABLERO_EVENTS = [
   { day: 0, s: "09:00", e: "09:45", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
@@ -7,20 +7,27 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "09:15", e: "09:45", t: "situacion de las marcas", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "09:45", e: "11:00", t: "Fuera de la oficina", cal: "Haulmer", group: "work", guests: 0, type: "away" },
   { day: 0, s: "11:00", e: "12:30", t: "Tiempo de concentraci\u00f3n", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "11:15", e: "11:45", t: "armar 1 pager design ops", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 0, s: "11:15", e: "11:30", t: "Yeppo", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "11:45", e: "12:00", t: "Reembolsos", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "12:00", e: "12:30", t: "armar 1 pager design ops", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "12:35", e: "13:15", t: "Cluster Payments FI PDs Sync", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "13:15", e: "14:15", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "14:20", e: "14:45", t: "Javiera / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "14:45", e: "15:15", t: "Sebasti\u00e1n / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "15:00", e: "15:45", t: "\ud83e\udde9 tom\u00e1s valenzuela", cal: "Topito", group: "personal", guests: 0, shared: true },
+  { day: 0, s: "15:15", e: "15:30", t: "sync flash DS task force", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "15:30", e: "16:00", t: "Revisi\u00f3n skills | copilot PD para PRD", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "15:45", e: "16:30", t: "\ud83e\udde9 leonardo hidalgo", cal: "Topito", group: "personal", guests: 0, shared: true },
+  { day: 0, s: "16:00", e: "16:30", t: "Vibra jengibre", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "16:30", e: "17:00", t: "Revisi\u00f3n avances AndCo.", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "16:30", e: "17:15", t: "\ud83e\udde9 salvador gonz\u00e1lez", cal: "Topito", group: "personal", guests: 0, shared: true },
-  { day: 0, s: "16:30", e: "17:20", t: "Refi - SuperApp", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 0, s: "17:00", e: "17:15", t: "Preparar sesi\u00f3n estrat\u00e9gica", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "17:20", e: "18:05", t: "Design Ops", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "18:15", e: "19:00", t: "SEO SEO SEO SEO SEO", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "19:00", e: "19:45", t: "documentaci\u00f3n linear / confluence / notion", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "09:00", e: "09:45", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
+  { day: 1, s: "09:00", e: "09:45", t: "Revisi\u00f3n abonos (payments)", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "09:45", e: "10:15", t: "Roger / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "09:45", e: "10:30", t: "\ud83d\udeb8 Luz Josefina", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "10:30", e: "11:00", t: "Macarena / Andrea", cal: "Haulmer", group: "work", guests: 1 },
