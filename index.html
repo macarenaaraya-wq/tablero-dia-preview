@@ -100,36 +100,36 @@
   .nx.soon .in { background: #FFF1DD; color: #C9731F; }
   .slots { -webkit-flex: 1; flex: 1; min-height: 0; overflow: hidden; }
 
-  /* Próximo cambio + all-day / feriado */
-  .glance { margin-top: 2px; }
-  .change {
-    border-radius: 16px; padding: 14px 16px 16px; background: #EDF6F0; color: #3F7A5C;
+  /* Próximo cambio + all-day / feriado (compacto para glance) */
+  .glance {
+    margin-top: 2px; border-radius: 16px; overflow: hidden;
+    background: #EDF6F0; color: #3F7A5C;
   }
-  .change.stop { background: #FDECEC; color: #B91C1C; }
-  .change.away { background: #E8EEF3; color: #3D5A73; }
-  .change.rest { background: #EEF0FF; color: #4B4BAA; }
+  .glance.stop { background: #FDECEC; color: #B91C1C; }
+  .glance.away { background: #E8EEF3; color: #3D5A73; }
+  .glance.rest { background: #EEF0FF; color: #4B4BAA; }
+  .change { padding: 12px 14px 10px; }
   .change .cb {
-    font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 300;
+    font-family: "Outfit", sans-serif; font-size: 26px; font-weight: 300;
     line-height: 1.1; letter-spacing: -0.5px;
   }
   .change .cs {
-    font-size: 14px; margin-top: 6px; opacity: 0.85;
+    font-size: 13px; margin-top: 4px; opacity: 0.85;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .note {
-    margin-top: 10px; border-radius: 14px; padding: 12px 14px;
-    background: #F8F7F4; border: 1px solid #ECEAE5;
+    padding: 10px 14px 12px; border-top: 1px solid rgba(0,0,0,0.08);
+    background: rgba(255,255,255,0.45);
   }
   .note .nk {
-    font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
-    color: #A7A9B0; margin-bottom: 4px;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    opacity: 0.7; margin-bottom: 3px;
   }
   .note .nb {
-    font-size: 18px; font-weight: 500; color: #2E3038; line-height: 1.2;
+    font-size: 16px; font-weight: 500; line-height: 1.2;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .note .ns { font-size: 13px; color: #8A8D96; margin-top: 4px; }
-  .note.holiday .nb { color: #4B4BE0; }
+  .note .ns { font-size: 12px; opacity: 0.75; margin-top: 2px; }
 
   /* ===== Zona derecha ===== */
   .main { -webkit-flex: 1; flex: 1; min-width: 0; -webkit-flex-direction: column; flex-direction: column; }
@@ -413,7 +413,7 @@
   </section>
 </div>
 
-<script src="events-data.js?v=2026-12-01.12" charset="utf-8"></script>
+<script src="events-data.js?v=2026-12-01.13" charset="utf-8"></script>
 <script>
 (function () {
   // ===== Configuración =====
@@ -666,10 +666,10 @@
     var day1 = toMin(DAY.end);
     var cur = segs[0] || { k: "go", e: day1, ev: null };
     var night = isNight(now);
-    var changeCls = "change " + cur.k;
+    var glanceCls = "glance " + cur.k;
     var big, sub = "";
     if (night && cur.k === "go") {
-      changeCls = "change rest";
+      glanceCls = "glance rest";
       big = "Descanso";
       sub = "Hasta mañana";
     } else if (cur.k === "stop") {
@@ -713,12 +713,11 @@
           '<div class="note">' +
             '<div class="nk">Próximo all-day</div>' +
             '<div class="nb">' + esc(whenAll + " · " + cleanTitle(nextAll.t)) + "</div>" +
-            (nextAll.cal ? '<div class="ns">' + esc(nextAll.cal) + "</div>" : "") +
           "</div>";
       } else if (holiday && holiday.t != null) {
         var hWhen = hd === 0 ? "Hoy" : (hd === 1 ? "Mañana" : ("Faltan " + hd + " días"));
         noteHtml =
-          '<div class="note holiday">' +
+          '<div class="note">' +
             '<div class="nk">Próximo feriado</div>' +
             '<div class="nb">' + esc(hWhen + " · " + holiday.t) + "</div>" +
           "</div>";
@@ -726,8 +725,8 @@
     }
 
     $("slots").innerHTML =
-      '<div class="glance">' +
-        '<div class="' + changeCls + '">' +
+      '<div class="' + glanceCls + '">' +
+        '<div class="change">' +
           '<div class="cb">' + esc(big) + "</div>" +
           (sub ? '<div class="cs">' + esc(sub) + "</div>" : "") +
         "</div>" +
@@ -843,7 +842,7 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-12-01.12";
+  var BUILD = "2026-12-01.13";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
