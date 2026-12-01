@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <title>·</title>
-<!-- Pantalla dedicada · BUILD 2026-11-30.28 · batt-inline -->
+<!-- Pantalla dedicada · BUILD 2026-12-01.7 · batt-inline -->
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -100,9 +100,9 @@
   .nx.soon .in { background: #FFF1DD; color: #C9731F; }
   .slots { -webkit-flex: 1; flex: 1; min-height: 0; overflow: hidden; }
 
-  /* Cuándo puedes pasar */
-  .day { position: relative; margin: 2px 2px 26px; }
-  .day-bar { position: relative; height: 12px; border-radius: 9999px; background: #F1F0EC; overflow: hidden; }
+  /* Línea del día (reemplaza la lista de huecos) */
+  .day { position: relative; margin: 2px 0 0; }
+  .day-bar { position: relative; height: 14px; border-radius: 9999px; background: #F1F0EC; overflow: hidden; }
   .day-bar i { position: absolute; top: 0; bottom: 0; }
   .day-bar i.go { background: #A6DDBF; }
   .day-bar i.stop { background: #F5A39B; }
@@ -111,39 +111,70 @@
   .day-bar b { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: #2E3038; border-radius: 2px; }
   .day-ticks { position: relative; height: 14px; margin-top: 4px; }
   .day-ticks span { position: absolute; font-size: 12px; color: #A7A9B0; -webkit-transform: translateX(-50%); transform: translateX(-50%); }
-  .slot { -webkit-align-items: center; align-items: center; padding: 8px 6px; border-top: 1px solid #F1F0EC; }
-  .slot:first-child { border-top: 0; }
-  .slot .sd { width: 10px; height: 10px; border-radius: 50%; margin-right: 10px; -webkit-flex-shrink: 0; flex-shrink: 0; }
-  .slot.go .sd { background: #46B37E; }
-  .slot.stop .sd { background: #EE6457; }
-  .slot.away .sd { background: #5B7C99; }
-  .slot .tm { font-family: "Outfit", sans-serif; font-size: 18px; font-weight: 300; width: 58px; -webkit-flex-shrink: 0; flex-shrink: 0; }
-  .slot .nm { font-size: 15px; font-weight: 500; min-width: 0; -webkit-flex: 1; flex: 1; line-height: 1.2; }
-  .slot .nm small { display: block; font-size: 13px; font-weight: 400; color: #A7A9B0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .slot .in { font-size: 13px; color: #A7A9B0; margin-left: 8px; white-space: nowrap; }
+  .day-sum {
+    font-size: 15px; font-weight: 500; color: #2E3038; margin-top: 10px; line-height: 1.3;
+  }
+  .day-leg {
+    display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .day-leg span {
+    font-size: 12px; color: #8A8D96; -webkit-align-items: center; align-items: center;
+    display: -webkit-inline-flex; display: inline-flex; margin-right: 14px; margin-top: 4px;
+  }
+  .day-leg i {
+    width: 8px; height: 8px; border-radius: 50%; margin-right: 6px;
+    display: inline-block; -webkit-flex-shrink: 0; flex-shrink: 0;
+  }
+  .day-leg .lg-go { background: #46B37E; }
+  .day-leg .lg-stop { background: #EE6457; }
+  .day-leg .lg-away { background: #5B7C99; }
 
   /* ===== Zona derecha ===== */
   .main { -webkit-flex: 1; flex: 1; min-width: 0; -webkit-flex-direction: column; flex-direction: column; }
 
+  /* Misma grilla que .cols: clima = Haulmer, señal = Topito */
   .bar-top { margin-bottom: 14px; }
+  .bar-cell {
+    -webkit-flex: 1; flex: 1; min-width: 0;
+    display: -webkit-flex; display: flex;
+    -webkit-align-items: stretch; align-items: stretch;
+  }
+  .bar-cell + .bar-cell { margin-left: 14px; }
+  .bar-cell.focus-cell {
+    -webkit-justify-content: flex-start; justify-content: flex-start;
+  }
   .chip {
     -webkit-align-items: center; align-items: center;
     background: #FFFFFF; border-radius: 9999px; height: 60px; padding: 0 18px;
   }
-  .weather { -webkit-flex: 1; flex: 1; margin-right: 14px; min-width: 0; padding: 0 16px 0 14px; }
-  .weather .temp { font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 300; margin-right: 8px; }
-  .weather .wtxt { min-width: 0; -webkit-flex: 1; flex: 1; line-height: 1.2; overflow: hidden; }
+  .weather {
+    width: 100%; min-width: 0; padding: 0 16px 0 14px;
+    -webkit-flex: 1; flex: 1;
+  }
+  .weather .temp {
+    font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 300;
+    margin-right: 10px; -webkit-flex-shrink: 0; flex-shrink: 0;
+  }
+  .weather .wtxt { min-width: 0; -webkit-flex: 1; flex: 1; line-height: 1.2; }
   .weather .desc { font-size: 14px; color: #8A8D96; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .weather .mm { font-size: 13px; color: #A7A9B0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tz { border-left: 1px solid #ECEAE5; padding-left: 12px; margin-left: 10px; line-height: 1.25; white-space: nowrap; }
+  .tz {
+    border-left: 1px solid #ECEAE5; padding-left: 12px; margin-left: 10px;
+    line-height: 1.25; white-space: nowrap; -webkit-flex-shrink: 0; flex-shrink: 0;
+  }
   .tz div { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; }
   .tz span { font-size: 13px; color: #A7A9B0; margin-right: 8px; }
   .tz b { font-family: "Outfit", sans-serif; font-size: 15px; font-weight: 400; color: #2E3038; }
   .weather .ico { width: 24px; height: 24px; margin-right: 8px; -webkit-flex-shrink: 0; flex-shrink: 0; }
 
-  /* Señal "¿puedo pasar?" — verde = sí, coral = no */
-  .focus { width: 340px; -webkit-flex-shrink: 0; flex-shrink: 0; padding: 0 18px 0 10px; color: #FFFFFF;
-           -webkit-transition: background .4s; transition: background .4s; }
+  /* Señal "¿puedo pasar?": hug al contenido */
+  .focus {
+    width: auto; max-width: 100%;
+    -webkit-flex: 0 0 auto; flex: 0 0 auto;
+    padding: 0 20px 0 12px; color: #FFFFFF;
+    -webkit-transition: background .4s; transition: background .4s;
+  }
   .focus.go   { background: #46B37E; }
   .focus.away { background: #5B7C99; }
   .focus.away .ic:after { display: none; }
@@ -155,9 +186,9 @@
                      border-radius: 50%; border: 2px solid rgba(255,255,255,0.55); }
   .focus.go .ic:after { display: none; }
   .focus.stop .ic:after { -webkit-animation: pulse 2s ease-in-out infinite; animation: pulse 2s ease-in-out infinite; }
-  .focus .st { -webkit-flex: 1; flex: 1; min-width: 0; }
+  .focus .st { -webkit-flex: 0 1 auto; flex: 0 1 auto; min-width: 0; }
   .focus .st-l { font-size: 22px; font-weight: 600; line-height: 1.05; white-space: nowrap; }
-  .focus .st-s { font-size: 14px; margin-top: 3px; color: rgba(255,255,255,0.88); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .focus .st-s { font-size: 14px; margin-top: 3px; color: rgba(255,255,255,0.88); white-space: nowrap; }
 
   .cols { -webkit-flex: 1; flex: 1; min-height: 0; }
   .col {
@@ -331,29 +362,33 @@
     <div class="label">Siguiente</div>
     <div id="next"></div>
 
-    <div class="label">Horarios libres</div>
+    <div class="label">Cuándo pasar</div>
     <div class="slots" id="slots"></div>
   </aside>
 
   <section class="main flex">
     <div class="bar-top flex">
-      <div class="chip weather flex" id="weather">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#F2B33D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="wIco"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <span class="temp" id="wTemp">--°</span>
-        <div class="wtxt">
-          <div class="desc" id="wDesc">Clima</div>
-          <div class="mm" id="wMm"></div>
-        </div>
-        <div class="tz">
-          <div><span>Santiago</span><b id="tzScl">--:--</b></div>
-          <div><span>Barcelona</span><b id="tzBcn">--:--</b></div>
+      <div class="bar-cell">
+        <div class="chip weather flex" id="weather">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#F2B33D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="wIco"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <span class="temp" id="wTemp">--°</span>
+          <div class="wtxt">
+            <div class="desc" id="wDesc">Clima</div>
+            <div class="mm" id="wMm"></div>
+          </div>
+          <div class="tz">
+            <div><span>Santiago</span><b id="tzScl">--:--</b></div>
+            <div><span>Barcelona</span><b id="tzBcn">--:--</b></div>
+          </div>
         </div>
       </div>
-      <div class="chip focus flex go" id="focus">
-        <span class="ic" id="sIc"></span>
-        <div class="st">
-          <div class="st-l" id="sLbl">&nbsp;</div>
-          <div class="st-s" id="sSub">&nbsp;</div>
+      <div class="bar-cell focus-cell">
+        <div class="chip focus flex go" id="focus">
+          <span class="ic" id="sIc"></span>
+          <div class="st">
+            <div class="st-l" id="sLbl">&nbsp;</div>
+            <div class="st-s" id="sSub">&nbsp;</div>
+          </div>
         </div>
       </div>
     </div>
@@ -377,7 +412,7 @@
   </section>
 </div>
 
-<script src="events-data.js?v=2026-12-01.6" charset="utf-8"></script>
+<script src="events-data.js?v=2026-12-01.7" charset="utf-8"></script>
 <script>
 (function () {
   // ===== Configuración =====
@@ -626,19 +661,48 @@
       $("next").innerHTML = '<div class="nx"><div class="nm">Sin próximos en Haulmer</div></div>';
     }
 
-    // Solo slots libres (facil de leer): desde ahora hasta fin del dia
-    var free = [];
-    for (var k = 0; k < segs.length; k++) if (segs[k].k === "go") free.push(segs[k]);
-    var rows = "";
-    for (var f = 0; f < Math.min(5, free.length); f++) {
-      var g = free[f];
-      var mins = g.e - g.s;
-      var when = (f === 0 && g.s <= now) ? ("Ahora · hasta " + hhmm(g.e)) : (hhmm(g.s) + " - " + hhmm(g.e));
-      rows += '<div class="slot flex go">' +
-        '<span class="sd"></span>' +
-        '<span class="nm">' + when + "<small>" + dur(mins) + " libres</small></span></div>";
+    // Línea del día completo: verde libre / coral reunión / azul fuera
+    var day0 = toMin(DAY.start), day1 = toMin(DAY.end), span = Math.max(1, day1 - day0);
+    var cur = segs[0] || { k: "go", e: day1, ev: null };
+    var sum;
+    if (isNight(now) && cur.k === "go") sum = "Fuera de horario · descanso";
+    else if (cur.k === "stop") sum = "Ocupada hasta " + hhmm(cur.e);
+    else if (cur.k === "away") sum = "Vuelve a las " + hhmm(cur.e);
+    else sum = segs.length > 1 ? "Libre hasta " + hhmm(cur.e) : "Libre el resto del día";
+
+    var daySegs = segments(day0, day1);
+    var bar = "";
+    for (var k = 0; k < daySegs.length; k++) {
+      var g = daySegs[k];
+      var s = Math.max(g.s, day0), e = Math.min(g.e, day1);
+      if (e <= s) continue;
+      if (e <= now) {
+        bar += '<i class="' + g.k + ' past" style="left:' + ((s - day0) / span * 100) + "%;width:" + ((e - s) / span * 100) + '%"></i>';
+      } else if (s < now) {
+        bar += '<i class="' + g.k + ' past" style="left:' + ((s - day0) / span * 100) + "%;width:" + ((now - s) / span * 100) + '%"></i>';
+        bar += '<i class="' + g.k + '" style="left:' + ((now - day0) / span * 100) + "%;width:" + ((e - now) / span * 100) + '%"></i>';
+      } else {
+        bar += '<i class="' + g.k + '" style="left:' + ((s - day0) / span * 100) + "%;width:" + ((e - s) / span * 100) + '%"></i>';
+      }
     }
-    $("slots").innerHTML = rows || '<div class="slot flex go"><span class="sd"></span><span class="nm">Sin huecos libres<small>Resto del día ocupado</small></span></div>';
+    var needle = Math.max(0, Math.min(100, ((now - day0) / span) * 100));
+    var ticks = [8, 10, 12, 14, 16, 18, 20], tickHtml = "";
+    for (var t = 0; t < ticks.length; t++) {
+      var tm = ticks[t] * 60;
+      if (tm < day0 || tm > day1) continue;
+      tickHtml += '<span style="left:' + ((tm - day0) / span * 100) + '%">' + ticks[t] + "</span>";
+    }
+    $("slots").innerHTML =
+      '<div class="day">' +
+        '<div class="day-bar">' + bar + "<b style=\"left:" + needle + '%"></b></div>' +
+        '<div class="day-ticks">' + tickHtml + "</div>" +
+        '<div class="day-sum">' + esc(sum) + "</div>" +
+        '<div class="day-leg">' +
+          '<span><i class="lg-go"></i>Libre</span>' +
+          '<span><i class="lg-stop"></i>Reunión</span>' +
+          '<span><i class="lg-away"></i>Fuera</span>' +
+        "</div>" +
+      "</div>";
   }
 
   function renderCol(group, listId, countId, now) {
@@ -749,7 +813,7 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-12-01.6";
+  var BUILD = "2026-12-01.7";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
