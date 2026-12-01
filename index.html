@@ -37,9 +37,9 @@
   }
   .clock .sep { color: #8C8CFF; }
   .moon {
-    display: none; width: 0.62em; height: 0.62em; margin-left: 12px;
+    display: none; width: 0.58em; height: 0.58em; margin-left: 14px;
     font-size: 92px; -webkit-flex-shrink: 0; flex-shrink: 0;
-    color: #B4B4FF;
+    color: #C4C4FF;
   }
   .moon.on { display: block; }
   .moon svg { width: 100%; height: 100%; display: block; }
@@ -312,7 +312,7 @@
     <div class="clock-row flex">
       <div class="clock" id="clock">--<span class="sep">:</span>--</div>
       <div class="moon" id="moon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>
       </div>
@@ -749,7 +749,7 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-11-30.37";
+  var BUILD = "2026-11-30.38";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
