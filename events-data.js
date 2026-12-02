@@ -1,12 +1,11 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-02 13:37";
+window.TABLERO_UPDATED = "2026-12-02 13:39";
 window.TABLERO_BATTERY = { level: 86, charging: true };
 window.TABLERO_EVENTS = [
-  { day: 0, s: "09:00", e: "09:45", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 0, s: "09:00", e: "09:45", t: "Revisi\u00f3n abonos (payments)", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "09:45", e: "10:15", t: "Roger / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "09:45", e: "10:30", t: "\ud83d\udeb8 Luz Josefina", cal: "Topito", group: "personal", guests: 0, shared: true },
-  { day: 0, s: "10:30", e: "11:00", t: "Macarena / Andrea", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 0, s: "10:15", e: "11:00", t: "pilares estrat\u00e9gicos", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "10:30", e: "11:15", t: "\ud83d\udeb8 Facu", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "11:00", e: "13:00", t: "Sessions: Plan Estrat\u00e9gico 27\u2019", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "13:00", e: "14:00", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
@@ -17,11 +16,31 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "15:30", e: "16:00", t: "Poryecto Haulmer", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "15:30", e: "16:00", t: "Proyecto Embozadora", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:00", e: "16:30", t: "Sync de medio ciclo (marco)", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 0, s: "16:45", e: "18:30", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
+  { day: 0, s: "16:46", e: "18:31", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
   { day: 0, s: "18:30", e: "19:00", t: "Vibra jengibre", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "19:15", e: "21:00", t: "preparar bajada estrategica de producto, discuss", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 1, s: "08:30", e: "09:00", t: "commute", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "09:00", e: "09:40", t: "Design Ops v2", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 1, s: "09:00", e: "09:45", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 1, s: "09:00", e: "12:30", t: "\ud83d\udeb8 Aqualuna", cal: "Topito", group: "personal", guests: 0, shared: true },
+  { day: 1, s: "09:45", e: "10:30", t: "Dentista", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "10:30", e: "10:45", t: "commute", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "11:15", e: "12:00", t: "Cluster SaaS PDs Sync", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 1, s: "12:00", e: "12:45", t: "Weekly HW", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "12:00", e: "13:00", t: "Karina / Macarena", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 1, s: "13:00", e: "14:00", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 1, s: "14:15", e: "15:00", t: "Sync check-out | Chapter dise\u00f1o", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 1, s: "15:00", e: "15:15", t: "Rodrigo / Macarena", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 1, s: "15:15", e: "16:00", t: "Conversaci\u00f3n Pilares Estrat\u00e9gicos de Producto", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "16:00", e: "16:30", t: "Presupuesto Prod-Mngt/Design 2027", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 1, s: "16:30", e: "17:20", t: "[Deep dive] AndCo.", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "17:30", e: "18:29", t: "Psicologo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "17:30", e: "18:30", t: "Macarena araya Sesion", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "17:45", e: "18:30", t: "Dominga Guzm\u00e1n", cal: "Topito", group: "personal", guests: 0, shared: true },
+  { day: 1, s: "18:30", e: "19:15", t: "Sync DS Task force taxonomias", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 1, s: "19:15", e: "20:00", t: "SEO SEO SEO SEO SEO", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "20:30", e: "21:45", t: "armado de skills", cal: "Haulmer", group: "work", guests: 0 },
 ];
 window.TABLERO_ALLDAY = [
   { day: 12, t: "Bravecto", cal: "Mokisha", group: "personal", date: "2026-12-14" },
