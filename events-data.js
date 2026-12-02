@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-02 13:49";
+window.TABLERO_UPDATED = "2026-12-02 13:52";
 window.TABLERO_BATTERY = { level: 87, charging: true };
 window.TABLERO_EVENTS = [
   { day: 0, s: "09:00", e: "09:45", t: "Revisi\u00f3n abonos (payments)", cal: "Haulmer", group: "work", guests: 1 },
