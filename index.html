@@ -640,7 +640,7 @@
     stop: '<svg viewBox="0 0 24 24" fill="none" stroke="#EE6457" stroke-width="2.6" stroke-linecap="round"><path d="M6 12h12"/></svg>',
     away: '<svg viewBox="0 0 24 24" fill="none" stroke="#5B7C99" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>'
   };
-  var LBL = { go: "Puedes pasar", stop: "No interrumpir", away: "No estoy" };
+  var LBL = { go: "Pasa, Topito", stop: "Ahora no, amor", away: "Salí un ratito" };
 
   function renderStatus(now, segs) {
     var night = isNight(now);
@@ -649,11 +649,14 @@
     if (night && cur.k === "go") {
       sub = "Tiempo de descanso";
     } else if (cur.k === "stop") {
-      sub = (cur.ev ? cleanTitle(cur.ev.t) : "En reunión") + " · hasta " + hhmm(cur.e);
+      sub = "Termino a las " + hhmm(cur.e);
     } else if (cur.k === "away") {
-      sub = "Vuelve a las " + hhmm(cur.e);
+      sub = "Vuelvo a las " + hhmm(cur.e);
     } else {
-      sub = segs.length > 1 ? "Libre hasta las " + hhmm(cur.e) : "Libre el resto del día";
+      var gev = cur.ev;
+      if (gev && LUNCH_RE.test(gev.t)) sub = "Hora de comidita";
+      else if (gev && (gev.type === "focus" || FOCUS_RE.test(gev.t))) sub = "Concentrada, pero pasa igual";
+      else sub = segs.length > 1 ? "Libre hasta las " + hhmm(cur.e) : "Libre el resto del día";
     }
     $("focus").className = "chip focus flex " + cur.k;
     $("sIc").innerHTML = IC[cur.k];
@@ -957,7 +960,7 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-12-02.4";
+  var BUILD = "2026-12-02.5";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
