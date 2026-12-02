@@ -1,2 +1,2 @@
 // Generado por sync-bus-red.py. No editar a mano.
-window.TABLERO_BUS = {"ok": true, "stop": "PC715", "stopName": "CARLOS ANT\u00daNEZ / ESQ. AVENIDA LOS LEONES", "route": "517", "dest": "Pe\u00f1alol\u00e9n", "eta": "4\u20138 min", "eta2": null, "plate": "VHZW-61", "distKm": 1.03, "updated": "2026-12-02 09:01:27", "source": "red.cl/predictorPlus"};
+window.TABLERO_BUS = {"ok": false, "stop": "PC715", "stopName": "", "route": "517", "dest": "Pe\u00f1alol\u00e9n", "eta": null, "eta2": null, "plate": "", "distKm": null, "updated": "2026-12-02 09:02:44", "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>", "source": "red.cl/predictorPlus"};
