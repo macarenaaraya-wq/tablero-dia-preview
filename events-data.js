@@ -1,7 +1,7 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-03 12:54";
+window.TABLERO_UPDATED = "2026-12-03 13:04";
 window.TABLERO_GEN_DATE = "2026-12-03";
-window.TABLERO_BATTERY = { level: 92, charging: true };
+window.TABLERO_BATTERY = { level: 93, charging: true };
 window.TABLERO_EVENTS = [
   { day: 0, s: "08:45", e: "09:00", t: "commute", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "09:00", e: "09:40", t: "Design Ops v2", cal: "Haulmer", group: "work", guests: 1 },
@@ -23,12 +23,14 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "15:15", e: "16:00", t: "Conversaci\u00f3n Pilares Estrat\u00e9gicos de Producto", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:00", e: "16:30", t: "Presupuesto Prod-Mngt/Design 2027", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "16:30", e: "17:20", t: "[Deep dive] AndCo.", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "17:05", e: "17:30", t: "1:1 Mado <> Maca", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "17:30", e: "18:29", t: "Psicologo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "17:30", e: "18:30", t: "Macarena araya Sesion", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "17:45", e: "18:30", t: "Dominga Guzm\u00e1n", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "18:30", e: "19:15", t: "Sync DS Task force taxonomias", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "19:15", e: "20:00", t: "SEO SEO SEO SEO SEO", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "20:00", e: "21:00", t: "nuevo roles", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "20:05", e: "20:35", t: "1:1 Javi <> Maca", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "21:00", e: "22:15", t: "armado de skills", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "08:30", e: "09:00", t: "Check-out", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:00", e: "09:45", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
@@ -40,8 +42,6 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "11:45", e: "12:35", t: "Maca <> Kari", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "12:00", e: "12:50", t: "EMDR 3", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "12:45", e: "13:30", t: "Blocked - OOO", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 1, s: "13:35", e: "14:00", t: "1:1 Mado <> Maca", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 1, s: "14:05", e: "14:35", t: "1:1 Javi <> Maca", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "14:30", e: "15:15", t: "Paula / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "15:30", e: "15:45", t: "revisar cuenta de falabella", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "15:45", e: "17:30", t: "ooo", cal: "Haulmer", group: "work", guests: 0 },
