@@ -377,6 +377,7 @@
 </head>
 <body>
 <div class="batt-alert" id="battAlert">Carga la tablet · batería baja</div>
+<div id="staleBadge" style="display:none;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:999;background:#FEF3C7;color:#92400E;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;padding:8px 18px;border-radius:9999px;box-shadow:0 4px 14px rgba(0,0,0,.18);">Datos desactualizados</div>
 <div class="screen flex">
 
   <aside class="side flex">
@@ -475,32 +476,8 @@
   function isNight(now) {
     return now >= toMin(DAY.end) || now < toMin(DAY.start);
   }
-  var EVENTS = (window.TABLERO_EVENTS && window.TABLERO_EVENTS.length) ? window.TABLERO_EVENTS : [
-    { s: "09:45", e: "11:00", t: "Focus Time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
-    { s: "11:00", e: "12:00", t: "Sync Design Chapter", cal: "Haulmer", group: "work", guests: 1 },
-    { s: "11:45", e: "12:30", t: "\uD83D\uDEB8 Facu", cal: "Topito", group: "personal", shared: true },
-    { s: "11:45", e: "13:30", t: "assessments", cal: "Haulmer", group: "work", guests: 0 },
-    { s: "12:30", e: "13:00", t: "Discuss fotos", cal: "Haulmer", group: "work", guests: 2 },
-    { s: "13:00", e: "14:00", t: "\uD83E\uDD57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
-    { s: "14:00", e: "14:15", t: "\uD83E\uDD9A Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 6 },
-    { s: "14:30", e: "15:00", t: "Eduardo / Macarena", cal: "Haulmer", group: "work", guests: 1 },
-    { s: "15:00", e: "15:30", t: "Catalina / Macarena", cal: "Haulmer", group: "work", guests: 1 },
-    { s: "15:00", e: "15:45", t: "\uD83E\uDDE9 samanta ávila", cal: "Topito", group: "personal", shared: true },
-    { s: "15:30", e: "16:00", t: "María de los Ángeles / Macarena", cal: "Haulmer", group: "work", guests: 1 },
-    { s: "15:45", e: "16:30", t: "\uD83E\uDDE9 Helena Von Frey", cal: "Topito", group: "personal", shared: true },
-    { s: "16:00", e: "16:30", t: "Revisión skills | copilot PD para PRD", cal: "Haulmer", group: "work", guests: 1 },
-    { s: "16:30", e: "17:15", t: "\uD83E\uDDE9 Salvador González", cal: "Topito", group: "personal", shared: true },
-    { s: "16:45", e: "18:30", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
-    { s: "18:15", e: "19:00", t: "\uD83E\uDDE9 Vicente Leiva", cal: "Topito", group: "personal", shared: true },
-    { s: "19:00", e: "20:00", t: "Revisión de cierre de mes", cal: "Mokisha", group: "personal", guests: 0 },
-    // Día siguiente (day: 1). Se muestra cuando hoy queda casi vacío.
-    { day: 1, s: "09:00", e: "09:30", t: "Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 6 },
-    { day: 1, s: "10:00", e: "10:30", t: "1:1 PM", cal: "Haulmer", group: "work", guests: 1 },
-    { day: 1, s: "11:00", e: "12:00", t: "Focus Time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
-    { day: 1, s: "12:30", e: "13:00", t: "Sync diseño", cal: "Haulmer", group: "work", guests: 2 },
-    { day: 1, s: "15:00", e: "15:45", t: "\uD83E\uDDE9 Cita Topito", cal: "Topito", group: "personal", shared: true },
-    { day: 1, s: "16:00", e: "17:00", t: "Workshop AIRDS", cal: "Haulmer", group: "work", guests: 4 }
-  ];
+  // Sin datos reales no se inventa agenda: lista vacía y estado honesto.
+  var EVENTS = (window.TABLERO_EVENTS && window.TABLERO_EVENTS.length) ? window.TABLERO_EVENTS : [];
 
   var DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
   var MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
@@ -987,6 +964,26 @@
     x.send();
   }
 
+  // ===== Datos de otro día: avisar y forzar recarga con freno de 10 min =====
+  function todayKey() { var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function checkStale() {
+    var gen = window.TABLERO_GEN_DATE;
+    var badge = $("staleBadge");
+    if (!gen || gen === todayKey()) { if (badge) badge.style.display = "none"; return; }
+    if (badge) {
+      badge.style.display = "block";
+      badge.textContent = "Datos del " + gen + ". Esperando actualización de hoy.";
+    }
+    checkUpdate();
+    try {
+      var last = +(sessionStorage.getItem("staleReloadAt") || 0);
+      if (Date.now() - last > 10 * 60 * 1000) {
+        sessionStorage.setItem("staleReloadAt", "" + Date.now());
+        setTimeout(function () { location.replace(location.pathname + "?v=stale-" + Date.now()); }, 3000);
+      }
+    } catch (e) {}
+  }
+
   // Escala el lienzo de 1024 px al ancho real; el alto se adapta (barra del navegador incluida)
   function fit() {
     var w = window.innerWidth || document.documentElement.clientWidth;
@@ -1071,6 +1068,8 @@
   render();
   loadWeather();
   loadBus();
+  checkStale();
+  setInterval(checkStale, 60 * 1000);
   setInterval(checkUpdate, 2 * 60 * 1000);
   setInterval(function () { if (nowMin() !== lastKey) render(); }, 5000);
   setInterval(loadWeather, 30 * 60 * 1000);
