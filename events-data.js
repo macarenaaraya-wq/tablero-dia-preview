@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-03 04:11";
+window.TABLERO_UPDATED = "2026-12-03 06:58";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
   { day: 0, s: "09:00", e: "12:30", t: "\ud83d\udeb8 Aqualuna", cal: "Topito", group: "personal", guests: 0, shared: true },
