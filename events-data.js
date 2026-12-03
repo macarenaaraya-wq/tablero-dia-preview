@@ -1,7 +1,7 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-03 12:23";
+window.TABLERO_UPDATED = "2026-12-03 12:33";
 window.TABLERO_GEN_DATE = "2026-12-03";
-window.TABLERO_BATTERY = { level: 91, charging: true };
+window.TABLERO_BATTERY = { level: 92, charging: true };
 window.TABLERO_EVENTS = [
   { day: 0, s: "08:45", e: "09:00", t: "commute", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "09:00", e: "09:40", t: "Design Ops v2", cal: "Haulmer", group: "work", guests: 1 },
@@ -28,7 +28,8 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "17:45", e: "18:30", t: "Dominga Guzm\u00e1n", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "18:30", e: "19:15", t: "Sync DS Task force taxonomias", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "19:15", e: "20:00", t: "SEO SEO SEO SEO SEO", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "20:30", e: "21:45", t: "armado de skills", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "20:00", e: "21:00", t: "nuevo roles", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "21:00", e: "22:15", t: "armado de skills", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "08:30", e: "09:00", t: "Check-out", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:00", e: "09:45", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 1, s: "09:15", e: "09:45", t: "1:1 Edo / Maca", cal: "Haulmer", group: "work", guests: 1 },
