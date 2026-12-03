@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-03 13:14";
+window.TABLERO_UPDATED = "2026-12-03 13:24";
 window.TABLERO_GEN_DATE = "2026-12-03";
 window.TABLERO_BATTERY = { level: 93, charging: true };
 window.TABLERO_EVENTS = [
@@ -15,8 +15,8 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "11:30", e: "12:00", t: "Nodo Ingenier\u00eda", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "12:00", e: "12:45", t: "Weekly HW", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "12:15", e: "13:00", t: "Cluster SaaS PDs Sync", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 0, s: "13:00", e: "14:00", t: "Marcas", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "13:00", e: "14:00", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "13:45", e: "14:15", t: "Marcas", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "14:15", e: "15:00", t: "Sync check-out | Chapter dise\u00f1o", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "15:00", e: "15:15", t: "Rodrigo / Macarena", cal: "Haulmer", group: "work", guests: 1 },
@@ -42,7 +42,7 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "11:45", e: "12:35", t: "Maca <> Kari", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "12:00", e: "12:50", t: "EMDR 3", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "12:45", e: "13:30", t: "Blocked - OOO", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 1, s: "14:30", e: "15:15", t: "Paula / Macarena", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 1, s: "14:45", e: "15:30", t: "Paula / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "15:30", e: "15:45", t: "revisar cuenta de falabella", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "15:45", e: "17:30", t: "ooo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "16:30", e: "17:00", t: "Cita m\u00e9dica - Clinica Alemana", cal: "Mokisha", group: "personal", guests: 0 },
