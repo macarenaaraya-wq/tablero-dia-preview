@@ -1,6 +1,6 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-03 11:33";
-window.TABLERO_BATTERY = { level: 87, charging: true };
+window.TABLERO_UPDATED = "2026-12-03 11:43";
+window.TABLERO_BATTERY = { level: 88, charging: true };
 window.TABLERO_EVENTS = [
   { day: 0, s: "08:45", e: "09:00", t: "commute", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "09:00", e: "09:40", t: "Design Ops v2", cal: "Haulmer", group: "work", guests: 1 },
@@ -10,7 +10,7 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "10:15", e: "10:30", t: "Sherpa", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "10:30", e: "10:45", t: "commute", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "10:45", e: "11:15", t: "Sebasti\u00e1n / Macarena", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 0, s: "11:15", e: "11:30", t: "Isidora / Macarena", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 0, s: "11:15", e: "11:45", t: "Isidora / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "11:30", e: "12:00", t: "Nodo Ingenier\u00eda", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "12:00", e: "12:45", t: "Weekly HW", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "12:15", e: "13:00", t: "Cluster SaaS PDs Sync", cal: "Haulmer", group: "work", guests: 1 },
