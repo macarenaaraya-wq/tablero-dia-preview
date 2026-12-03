@@ -1,15 +1,16 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-03 09:34";
-window.TABLERO_BATTERY = null;
+window.TABLERO_UPDATED = "2026-12-03 10:52";
+window.TABLERO_BATTERY = { level: 81, charging: true };
 window.TABLERO_EVENTS = [
   { day: 0, s: "08:45", e: "09:00", t: "commute", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "09:00", e: "09:40", t: "Design Ops v2", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "09:00", e: "09:45", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 0, s: "09:00", e: "12:30", t: "\ud83d\udeb8 Aqualuna", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "09:45", e: "10:30", t: "Dentista", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "10:30", e: "10:45", t: "Sherpa", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "10:15", e: "10:30", t: "Sherpa", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "10:30", e: "10:45", t: "commute", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "10:45", e: "11:15", t: "Sebasti\u00e1n / Macarena", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 0, s: "11:15", e: "11:30", t: "Isidora / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "11:30", e: "12:00", t: "Nodo Ingenier\u00eda", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "12:00", e: "12:45", t: "Weekly HW", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "12:15", e: "13:00", t: "Cluster SaaS PDs Sync", cal: "Haulmer", group: "work", guests: 1 },
@@ -28,14 +29,12 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "19:15", e: "20:00", t: "SEO SEO SEO SEO SEO", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "20:30", e: "21:45", t: "armado de skills", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "08:30", e: "09:00", t: "Check-out", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 1, s: "09:00", e: "09:15", t: "Comunicado nuevos ingresos (si corresponde)", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:00", e: "09:45", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 1, s: "09:15", e: "09:45", t: "1:1 Edo / Maca", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 1, s: "10:00", e: "10:15", t: "Recordatorio Tech Talk", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "10:00", e: "10:45", t: "Marcas", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "10:30", e: "11:15", t: "Reuni\u00f3n Facundo Del R\u00edo", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "10:45", e: "11:45", t: "placeholder Design Session", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 1, s: "11:00", e: "11:45", t: "(Placeholder) Sesi\u00f3n de Design Critique", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "11:00", e: "11:45", t: "{Placeholder} Sesi\u00f3n de Design Critique", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "11:45", e: "12:35", t: "Maca <> Kari", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "12:00", e: "12:50", t: "EMDR 3", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "12:45", e: "13:30", t: "Blocked - OOO", cal: "Haulmer", group: "work", guests: 0 },
