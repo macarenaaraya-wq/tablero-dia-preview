@@ -1,7 +1,7 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-04 15:22";
+window.TABLERO_UPDATED = "2026-12-04 16:18";
 window.TABLERO_GEN_DATE = "2026-12-04";
-window.TABLERO_BATTERY = { level: 93, charging: true };
+window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
   { day: 0, s: "08:30", e: "09:00", t: "Check-out", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "09:00", e: "09:45", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
@@ -14,12 +14,11 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "12:45", e: "13:30", t: "Blocked - OOO", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "13:30", e: "14:00", t: "Isidora / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "14:00", e: "15:15", t: "Claudeo Skills", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "15:30", e: "15:45", t: "revisar cuenta de falabella", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:30", e: "17:00", t: "Cita m\u00e9dica - Clinica Alemana", cal: "Mokisha", group: "personal", guests: 0 },
-  { day: 0, s: "17:15", e: "17:45", t: "bandas", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "17:45", e: "18:00", t: "revisar cuenta de falabella", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "18:00", e: "19:00", t: "def nuevos roles", cal: "Haulmer", group: "work", guests: 0 },
 ];
 window.TABLERO_ALLDAY = [
+  { day: 0, t: "Casa", cal: "Haulmer", group: "work", date: "2026-12-04" },
   { day: 10, t: "Bravecto", cal: "Mokisha", group: "personal", date: "2026-12-14" },
 ];
 window.TABLERO_HOLIDAY = { t: "Inmaculada Concepci\u00f3n", date: "2026-12-08", days: 4 };
