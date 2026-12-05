@@ -369,6 +369,13 @@
   .now.dayoff .also { color: #8A6410; }
   .dayoff-card { margin: 4px 10px 8px; border-radius: 16px; padding: 18px 16px; text-align: center;
                  background: #FFF6D6; background: -webkit-linear-gradient(top, #FFF8DE 0%, #FFEDB5 100%); background: linear-gradient(to bottom, #FFF8DE 0%, #FFEDB5 100%); color: #6B4A00; }
+  .list.off { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
+  .dayoff-card.full { -webkit-flex: 1 1 auto; flex: 1 1 auto; min-height: 160px; margin: 0 10px 0;
+                      display: -webkit-box; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column;
+                      -webkit-justify-content: center; justify-content: center; }
+  .dayoff-card.full .big .emj { width: 64px; height: 64px; }
+  .dayoff-card.full .t { font-size: 38px; margin-top: 12px; }
+  .dayoff-card.full .s { font-size: 16px; margin-top: 6px; }
   .dayoff-card .big { font-size: 40px; line-height: 1; }
   .dayoff-card .big .emj { width: 44px; height: 44px; margin: 0; }
   .dayoff-card .t { font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 400; margin-top: 8px; }
@@ -492,7 +499,7 @@
   </section>
 </div>
 
-<script src="events-data.js?v=2026-12-05.5" charset="utf-8"></script>
+<script src="events-data.js?v=2026-12-05.6" charset="utf-8"></script>
 <script src="bus-data.js" charset="utf-8"></script>
 <script>
 (function () {
@@ -589,6 +596,9 @@
   function hasEmoji(t) { EMOJI_RE.lastIndex = 0; return EMOJI_RE.test(String(t)); }
   var SUN = "\uD83C\uDF04", PALM = "\uD83C\uDF34", SPARK = "\u2728";
   function funTitle(ev) { return emo((hasEmoji(ev.t) ? "" : SUN + " ") + ev.t); }
+  function plain(t) { EMOJI_RE.lastIndex = 0; return String(t).replace(EMOJI_RE, "").replace(/[\uFE0F\u200D]/g, "").replace(/^\s+|\s+$/g, ""); }
+  // Trabajo va sin emojis; las fun dates llevan su ícono; lo personal queda como viene
+  function title(ev) { return isFun(ev) ? funTitle(ev) : (ev.group === "work" ? esc(plain(ev.t)) : emo(ev.t)); }
 
   // Día libre: día de semana con Haulmer bloqueado entero (vacaciones, día administrativo, feriado...)
   //  ?dow=1 simula el día de la semana (0 = domingo) para probar
@@ -722,7 +732,7 @@
     }
     $("focus").className = "chip focus flex " + cur.k;
     $("sIc").innerHTML = IC[cur.k];
-    $("sLbl").textContent = night && cur.k === "go" ? "Descanso" : (cur.k === "away" && cur.ev && isFun(cur.ev) ? "De escapada" : LBL[cur.k]);
+    $("sLbl").textContent = night && cur.k === "go" ? "Descanso" : (cur.k === "away" && cur.ev && isFun(cur.ev) ? "Fun date" : LBL[cur.k]);
     $("sSub").textContent = sub;
   }
 
@@ -735,9 +745,9 @@
       var pct = Math.max(3, Math.min(100, Math.round((now - l.sm) / (l.em - l.sm) * 100)));
       html = '<div class="now ' + sideClass(l) + '">' +
         '<div class="top flex"><span>' + l.s + " – " + l.e + " · " + esc(l.cal) + "</span><span>quedan " + dur(l.em - now) + "</span></div>" +
-        '<div class="ttl">' + (isFun(l) ? funTitle(l) : emo(l.t)) + "</div>" +
+        '<div class="ttl">' + title(l) + "</div>" +
         '<div class="bar"><span style="width:' + pct + '%"></span></div>' +
-        (live.length > 1 ? '<div class="also">+ ' + emo((live[1].t)) + (live.length > 2 ? " y " + (live.length - 2) + " más" : "") + "</div>" : "") +
+        (live.length > 1 ? '<div class="also">+ ' + title(live[1]) + (live.length > 2 ? " y " + (live.length - 2) + " más" : "") + "</div>" : "") +
         "</div>";
     } else if (DAYOFF[0] && !isNight(now)) {
       html = '<div class="now dayoff">' +
@@ -771,7 +781,7 @@
       $("next").innerHTML = '<div class="nx ' + sideClass(nx) + (evDay(nx) === 0 && inN <= 15 ? " soon" : "") + '">' +
         '<div class="nx-top flex"><span class="tm">' + nx.s + '<small> – ' + nx.e + " · " + esc(nx.cal) + (evDay(nx) === 1 ? " · mañana" : "") + "</small></span>" +
         '<span class="in">' + whenLbl + "</span></div>" +
-        '<div class="nm">' + (isFun(nx) ? funTitle(nx) : emo(nx.t)) + "</div></div>";
+        '<div class="nm">' + title(nx) + "</div></div>";
     } else {
       $("next").innerHTML = '<div class="nx"><div class="nm">' + (DAYOFF[0] ? "Nada de Haulmer hoy" : "Sin próximos en Haulmer") + "</div></div>";
     }
@@ -814,7 +824,7 @@
     var todayAll = [];
     var nextAll = null;
     for (var a = 0; a < allday.length; a++) {
-      if ((allday[a].day || 0) === 0) todayAll.push(allday[a]);
+      if ((allday[a].day || 0) === 0) { if (!(DAYOFF[0] && allday[a].group === "work")) todayAll.push(allday[a]); }
       else if (!nextAll && (allday[a].day || 0) > 0) nextAll = allday[a];
     }
     var noteHtml = "";
@@ -884,8 +894,8 @@
     var fun = isFun(ev);
     return '<div class="ev flex ' + st + (fun ? " fun" : "") + '">' +
       '<div class="tm">' + ev.s + "<small>" + ev.e + "</small></div>" +
-      '<div class="nm"><div class="nm-t">' + (fun ? funTitle(ev) : emo(ev.t)) + "</div>" +
-      (fun ? '<span class="tag-fun">' + emo(SPARK) + "escapada en Mokisha</span>"
+      '<div class="nm"><div class="nm-t">' + title(ev) + "</div>" +
+      (fun ? '<span class="tag-fun">' + emo(SPARK) + "fun date</span>"
            : (isMokisha(ev) ? '<div class="nm-cal">Mokisha</div>' : "")) +
       "</div></div>";
   }
@@ -894,7 +904,7 @@
     var primary = primaryLiveFor(group, now);
     var offToday = group === "work" && DAYOFF[0];
     if (offToday) {
-      open += '<div class="dayoff-card"><div class="big">' + emo(PALM) + '</div><div class="t">Día libre</div>' +
+      open += '<div class="dayoff-card full"><div class="big">' + emo(PALM) + '</div><div class="t">Día libre</div>' +
         '<div class="s">' + esc(dayOffLine(DAYOFF[0])) + "</div></div>";
     }
     for (var i = 0; i < EVENTS.length; i++) {
@@ -928,6 +938,7 @@
     if (!lineDone && pend && !tmrShown) open = '<div class="nowline"></div>' + open;
     var el = $(listId);
     el.innerHTML = open || '<div class="empty">Nada más hoy</div>';
+    el.className = "list" + (offToday ? " off" : "");
     el.scrollTop = 0;
     $(countId).textContent = offToday && !pend ? "día libre" : (pend ? pend + (pend === 1 ? " pendiente" : " pendientes") : "al día");
   }
@@ -1053,7 +1064,7 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-12-05.5";
+  var BUILD = "2026-12-05.6";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
