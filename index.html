@@ -186,6 +186,10 @@
   .focus.away { background: #5B7C99; }
   .focus.away .ic:after { display: none; }
   .focus.stop { background: #EE6457; }
+  .focus.off { background: #FFD98A; color: #6B4A00; }
+  .focus.off .st-s { color: #8A6410; }
+  .focus.off .ic:after { display: none; }
+  .focus.off .ic .emj { position: absolute; left: 8px; top: 8px; width: 24px; height: 24px; margin: 0; }
   .focus .ic { width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; margin-right: 12px;
                -webkit-flex-shrink: 0; flex-shrink: 0; position: relative; }
   .focus .ic svg { position: absolute; left: 9px; top: 9px; width: 22px; height: 22px; }
@@ -362,10 +366,11 @@
                       border: 2px solid #4CC9D6; box-shadow: none; }
   .col .ev.fun.live .tm { color: #0F766E; }
 
-  /* Día libre (día de semana sin Haulmer): soleado, celebra el descanso */
+  /* Día sin Haulmer (feriado, fin de semana, día libre): soleado, celebra el descanso */
   .now.dayoff { background: #FFE9A8; background: -webkit-linear-gradient(135deg, #FFF3C4 0%, #FFD98A 100%); background: linear-gradient(135deg, #FFF3C4 0%, #FFD98A 100%); color: #6B4A00; }
   .now.dayoff .top { color: #9A6B00; }
-  .now.dayoff .ttl { font-family: "Outfit", sans-serif; font-size: 30px; font-weight: 400; }
+  .now.dayoff .ttl { font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 400; margin-top: 0; }
+  .now.dayoff .also { margin-top: 4px; }
   .now.dayoff .also { color: #8A6410; }
   .dayoff-card { margin: 4px 10px 8px; border-radius: 16px; padding: 18px 16px; text-align: center;
                  background: #FFF6D6; background: -webkit-linear-gradient(top, #FFF8DE 0%, #FFEDB5 100%); background: linear-gradient(to bottom, #FFF8DE 0%, #FFEDB5 100%); color: #6B4A00; }
@@ -499,7 +504,7 @@
   </section>
 </div>
 
-<script src="events-data.js?v=2026-12-05.6" charset="utf-8"></script>
+<script src="events-data.js?v=2026-12-05.7" charset="utf-8"></script>
 <script src="bus-data.js" charset="utf-8"></script>
 <script>
 (function () {
@@ -600,7 +605,7 @@
   // Trabajo va sin emojis; las fun dates llevan su ícono; lo personal queda como viene
   function title(ev) { return isFun(ev) ? funTitle(ev) : (ev.group === "work" ? esc(plain(ev.t)) : emo(ev.t)); }
 
-  // Día libre: día de semana con Haulmer bloqueado entero (vacaciones, día administrativo, feriado...)
+  // Día sin Haulmer: ver computeDayOff
   //  ?dow=1 simula el día de la semana (0 = domingo) para probar
   var simDow = /[?&]dow=(\d)/.exec(location.search);
   function weekday(day) {
@@ -609,29 +614,32 @@
   }
   var OFF_RE = /vacaci|d[ií]a libre|libre|ooo|out of office|fuera de (la )?oficina|administrativo|permiso|licencia|feriado|off\b/i;
   var DAYOFF = {};
+  // Día sin Haulmer: feriado, fin de semana o día libre (vacaciones, administrativo, bloqueo completo)
+  //  -> { kind: "holiday" | "weekend" | "off", title, line }
   function computeDayOff(day) {
-    var wd = weekday(day);
-    if (wd === 0 || wd === 6) return null;
-    var all = window.TABLERO_ALLDAY || [];
+    var wd = weekday(day), weekend = wd === 0 || wd === 6;
+    var h = window.TABLERO_HOLIDAY;
+    if (h && h.t != null && (h.days | 0) === day) return { kind: "holiday", title: "Feriado", line: cleanTitle(h.t) };
+    var all = window.TABLERO_ALLDAY || [], offT = null;
     for (var a = 0; a < all.length; a++) {
       var it = all[a];
       if ((it.day || 0) !== day) continue;
-      if ((it.group === "work" || /haulmer/i.test(String(it.cal || ""))) && (OFF_RE.test(it.t) || !(it.guests > 0))) return { t: it.t };
+      if ((it.group === "work" || /haulmer/i.test(String(it.cal || ""))) && (OFF_RE.test(it.t) || !(it.guests > 0))) { offT = it.t; break; }
     }
-    var block = null;
+    var block = null, meetings = 0;
     for (var i = 0; i < EVENTS.length; i++) {
       var ev = EVENTS[i];
       if (evDay(ev) !== day || ev.group !== "work") continue;
-      if ((ev.em - ev.sm) >= 420 && (!(ev.guests > 0) || OFF_RE.test(ev.t))) { block = ev; break; }
+      if (!block && (ev.em - ev.sm) >= 420 && (!(ev.guests > 0) || OFF_RE.test(ev.t))) block = ev;
+      else meetings++;
     }
-    if (block) { block.dayoff = true; return { t: block.t, ev: block }; }
-    var h = window.TABLERO_HOLIDAY;
-    if (h && h.t != null && (h.days | 0) === day) return { t: h.t, holiday: true };
+    if (block) { block.dayoff = true; if (!offT) offT = block.t; }
+    if (weekend) {
+      if (meetings && !offT) return null; // fin de semana con trabajo agendado: se muestra normal
+      return { kind: "weekend", title: "Fin de semana", line: offT ? cleanTitle(offT) : (wd === 6 ? "Sin Haulmer hasta el lunes" : "Haulmer vuelve mañana") };
+    }
+    if (offT) return { kind: "off", title: "Día libre", line: cleanTitle(offT) };
     return null;
-  }
-  function dayOffLine(d) {
-    var t = cleanTitle(d.t || "");
-    return d.holiday ? "Feriado · " + t : (t && !/^d[ií]a libre$/i.test(t) ? t : "Sin Haulmer hoy");
   }
   // Panel izquierdo (en curso / siguiente) y señal de puerta: Haulmer o Mokisha
   //  (el bloqueo de día libre no cuenta como reunión)
@@ -716,14 +724,20 @@
     var night = isNight(now);
     var cur = segs[0] || { k: "go", e: toMin(DAY.end), ev: null };
     var sub;
+    // Sin Haulmer (finde, feriado, día libre): "Pasa, Topito" sobra porque están juntas; se muestra el día
+    if (!night && DAYOFF[0] && cur.k === "go") {
+      $("focus").className = "chip focus flex off";
+      $("sIc").innerHTML = emo(PALM);
+      $("sLbl").textContent = DAYOFF[0].title;
+      $("sSub").textContent = DAYOFF[0].line;
+      return;
+    }
     if (night && cur.k === "go") {
       sub = "Tiempo de descanso";
     } else if (cur.k === "stop") {
       sub = "Termino a las " + hhmm(cur.e);
     } else if (cur.k === "away") {
       sub = (cur.ev && isFun(cur.ev) ? "Con la Topito · vuelvo a las " : "Vuelvo a las ") + hhmm(cur.e);
-    } else if (DAYOFF[0] && !cur.ev) {
-      sub = "Día libre, toda tuya";
     } else {
       var gev = cur.ev;
       if (gev && LUNCH_RE.test(gev.t)) sub = "Comidita con la Topito";
@@ -751,9 +765,8 @@
         "</div>";
     } else if (DAYOFF[0] && !isNight(now)) {
       html = '<div class="now dayoff">' +
-        '<div class="top flex"><span>Hoy</span><span>' + emo(PALM) + "</span></div>" +
-        '<div class="ttl">Día libre</div>' +
-        '<div class="also">' + esc(dayOffLine(DAYOFF[0])) + "</div></div>";
+        '<div class="ttl">' + esc(DAYOFF[0].title) + "</div>" +
+        '<div class="also">' + esc(DAYOFF[0].line) + "</div></div>";
     } else {
       var night = isNight(now);
       html = '<div class="now idle' + (night ? " rest" : "") + '">' +
@@ -798,7 +811,7 @@
       lbl = "Esta noche"; big = "Descanso"; sub = "Hasta mañana";
     } else if (cur.k === "go") {
       big = segs.length > 1 ? "Ahora – " + hhmm(cur.e) : "Ahora · todo el día";
-      sub = segs.length > 1 ? dur(cur.e - now) + " más" : (DAYOFF[0] ? "Es tu día libre" : "Sin más reuniones");
+      sub = segs.length > 1 ? dur(cur.e - now) + " más" : (DAYOFF[0] ? "Sin Haulmer hoy" : "Sin más reuniones");
     } else {
       var fi = -1, before = [];
       for (var si = 0; si < segs.length; si++) {
@@ -904,8 +917,8 @@
     var primary = primaryLiveFor(group, now);
     var offToday = group === "work" && DAYOFF[0];
     if (offToday) {
-      open += '<div class="dayoff-card full"><div class="big">' + emo(PALM) + '</div><div class="t">Día libre</div>' +
-        '<div class="s">' + esc(dayOffLine(DAYOFF[0])) + "</div></div>";
+      open += '<div class="dayoff-card full"><div class="big">' + emo(PALM) + '</div><div class="t">' + esc(DAYOFF[0].title) + "</div>" +
+        '<div class="s">' + esc(DAYOFF[0].line) + "</div></div>";
     }
     for (var i = 0; i < EVENTS.length; i++) {
       var ev = EVENTS[i];
@@ -930,17 +943,17 @@
       }
     }
     // Mañana es día libre: se avisa en Haulmer aunque no haya eventos
-    if (group === "work" && loadTmr && DAYOFF[1]) {
+    if (group === "work" && loadTmr && DAYOFF[1] && DAYOFF[1].kind !== "weekend") {
       if (!tmrShown) { open += '<div class="day-head">' + esc(tomorrowLabel()) + "</div>"; tmrShown = true; }
-      open += '<div class="dayoff-card" style="padding:12px 14px"><div class="t" style="margin-top:0;font-size:22px">' + emo(PALM) + ' Día libre</div>' +
-        '<div class="s">' + esc(dayOffLine(DAYOFF[1])) + "</div></div>";
+      open += '<div class="dayoff-card" style="padding:12px 14px"><div class="t" style="margin-top:0;font-size:22px">' + emo(PALM) + " " + esc(DAYOFF[1].title) + "</div>" +
+        '<div class="s">' + esc(DAYOFF[1].line) + "</div></div>";
     }
     if (!lineDone && pend && !tmrShown) open = '<div class="nowline"></div>' + open;
     var el = $(listId);
     el.innerHTML = open || '<div class="empty">Nada más hoy</div>';
     el.className = "list" + (offToday ? " off" : "");
     el.scrollTop = 0;
-    $(countId).textContent = offToday && !pend ? "día libre" : (pend ? pend + (pend === 1 ? " pendiente" : " pendientes") : "al día");
+    $(countId).textContent = offToday && !pend ? DAYOFF[0].title.toLowerCase() : (pend ? pend + (pend === 1 ? " pendiente" : " pendientes") : "al día");
   }
 
   // ===== Clima (Open-Meteo, sin clave) =====
@@ -1064,7 +1077,7 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-12-05.6";
+  var BUILD = "2026-12-05.7";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
