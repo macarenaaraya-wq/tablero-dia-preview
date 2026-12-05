@@ -251,7 +251,7 @@
   .empty { font-size: 15px; color: #9A9CA3; padding: 14px 10px; }
   .past-head, .day-head { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #B3B5BB;
                padding: 14px 10px 6px; margin-top: 6px; border-top: 1px dashed #ECEAE5; }
-  .day-head { color: #6B6BFF; border-top-color: #D1D1F5; }
+  .day-head { color: #A7A9B0; border-top-color: #ECEAE5; }
 
   .work .col-name i { background: #8C8CFF; }
   .personal .col-name i { background: #FFA48C; }
@@ -504,7 +504,7 @@
   </section>
 </div>
 
-<script src="events-data.js?v=2026-12-05.8" charset="utf-8"></script>
+<script src="events-data.js?v=2026-12-05.9" charset="utf-8"></script>
 <script src="bus-data.js" charset="utf-8"></script>
 <script>
 (function () {
@@ -1079,7 +1079,7 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-12-05.8";
+  var BUILD = "2026-12-05.9";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
