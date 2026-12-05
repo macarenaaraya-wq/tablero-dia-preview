@@ -342,6 +342,39 @@
   .nx.mokisha .tm { color: #0F766E; }
   .nx.mokisha .in { background: #CCFBF1; color: #0F766E; }
 
+  /* Escapadas (Mokisha): cielo turquesa con sol, para que se note que es panorama y no pendiente */
+  .now.fun { background: #22B8B0; background: -webkit-linear-gradient(135deg, #1FA8A0 0%, #4CC9D6 60%, #8FDDEB 100%); background: linear-gradient(135deg, #1FA8A0 0%, #4CC9D6 60%, #8FDDEB 100%); color: #FFFFFF; }
+  .now.fun .top { color: rgba(255,255,255,0.9); }
+  .now.fun .bar { background: rgba(255,255,255,0.35); }
+  .now.fun .bar span { background: #FFE066; }
+  .tag-fun { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; border-radius: 9999px;
+             padding: 3px 9px; background: #FFE066; color: #7A5200; white-space: nowrap; }
+  .tag-fun .emj { margin-right: 0.2em; }
+  .nx.fun { border-color: #4CC9D6; box-shadow: inset 6px 0 0 #1FA8A0; background: #F2FBFC; background: -webkit-linear-gradient(left, #EAF9FA 0%, #FFFBEA 100%); background: linear-gradient(to right, #EAF9FA 0%, #FFFBEA 100%); }
+  .nx.fun .tm { color: #0F766E; }
+  .nx.fun .in { background: #FFE066; color: #7A5200; font-weight: 700; }
+  .ev.fun { background: #EAF9FA; background: -webkit-linear-gradient(left, #E3F7F8 0%, #FFF8DC 100%); background: linear-gradient(to right, #E3F7F8 0%, #FFF8DC 100%);
+            border: 1.5px solid #BFEAEE; padding: 9px 10px; }
+  .ev.fun .tm { color: #0F766E; }
+  .ev.fun .nm-t { font-weight: 600; color: #0F5E58; }
+  .ev.fun .tag-fun { margin-top: 4px; font-size: 11px; padding: 2px 8px; }
+  .col .ev.fun.live { background: #D3F3F5; background: -webkit-linear-gradient(left, #CDF1F4 0%, #FFF1B8 100%); background: linear-gradient(to right, #CDF1F4 0%, #FFF1B8 100%);
+                      border: 2px solid #4CC9D6; box-shadow: none; }
+  .col .ev.fun.live .tm { color: #0F766E; }
+
+  /* Día libre (día de semana sin Haulmer): soleado, celebra el descanso */
+  .now.dayoff { background: #FFE9A8; background: -webkit-linear-gradient(135deg, #FFF3C4 0%, #FFD98A 100%); background: linear-gradient(135deg, #FFF3C4 0%, #FFD98A 100%); color: #6B4A00; }
+  .now.dayoff .top { color: #9A6B00; }
+  .now.dayoff .ttl { font-family: "Outfit", sans-serif; font-size: 30px; font-weight: 400; }
+  .now.dayoff .also { color: #8A6410; }
+  .dayoff-card { margin: 4px 10px 8px; border-radius: 16px; padding: 18px 16px; text-align: center;
+                 background: #FFF6D6; background: -webkit-linear-gradient(top, #FFF8DE 0%, #FFEDB5 100%); background: linear-gradient(to bottom, #FFF8DE 0%, #FFEDB5 100%); color: #6B4A00; }
+  .dayoff-card .big { font-size: 40px; line-height: 1; }
+  .dayoff-card .big .emj { width: 44px; height: 44px; margin: 0; }
+  .dayoff-card .t { font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 400; margin-top: 8px; }
+  .dayoff-card .s { font-size: 14px; color: #8A6410; margin-top: 4px; }
+  .day-head .tag-off { display: inline-block; margin-left: 8px; font-size: 11px; letter-spacing: 0.04em; border-radius: 9999px; padding: 2px 8px; background: #FFE9A8; color: #7A5200; }
+
   .emj { width: 1.1em; height: 1.1em; vertical-align: -0.18em; margin-right: 0.3em; }
   .batt-alert {
     display: none; position: fixed; left: 12px; right: 12px; top: 10px; z-index: 50;
@@ -459,7 +492,7 @@
   </section>
 </div>
 
-<script src="events-data.js?v=2026-12-05.2" charset="utf-8"></script>
+<script src="events-data.js?v=2026-12-05.3" charset="utf-8"></script>
 <script src="bus-data.js" charset="utf-8"></script>
 <script>
 (function () {
@@ -524,6 +557,7 @@
     EVENTS[i].em = toMin(EVENTS[i].e);
   }
 
+  // (día libre se calcula más abajo, cuando ya existen las funciones)
   // ?hora=13:05 simula otra hora
   var sim = /[?&]hora=(\d{1,2}):(\d{2})/.exec(location.search);
   function nowMin() { if (sim) return (+sim[1]) * 60 + (+sim[2]); var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
@@ -545,9 +579,54 @@
   function absStart(ev) { return evDay(ev) * 1440 + ev.sm; }
 
   function isMokisha(ev) { return /mokisha/i.test(String(ev.cal || "")); }
+  // Escapadas: panoramas de Mokisha (largos o con pinta de viaje), no trámites
+  var TRIP_RE = /viaje|escapada|paseo|playa|playita|camping|ruta|road ?trip|caba[nñ]a|termas|cerro|lago|valle|costa|& /i;
+  var CHORE_RE = /vet|vacuna|bravecto|desparasit|ba[nñ]o|peluquer|control|revisi[oó]n|mantenci[oó]n|taller|seguro|permiso/i;
+  function isFun(ev) {
+    if (!isMokisha(ev) || CHORE_RE.test(ev.t)) return false;
+    return (ev.em - ev.sm) >= 180 || TRIP_RE.test(ev.t);
+  }
+  function hasEmoji(t) { EMOJI_RE.lastIndex = 0; return EMOJI_RE.test(String(t)); }
+  var SUN = "\uD83C\uDF04", PALM = "\uD83C\uDF34", SPARK = "\u2728";
+  function funTitle(ev) { return emo((hasEmoji(ev.t) ? "" : SUN + " ") + ev.t); }
+
+  // Día libre: día de semana con Haulmer bloqueado entero (vacaciones, día administrativo, feriado...)
+  //  ?dow=1 simula el día de la semana (0 = domingo) para probar
+  var simDow = /[?&]dow=(\d)/.exec(location.search);
+  function weekday(day) {
+    var d = new Date(); d.setDate(d.getDate() + day);
+    return simDow ? ((+simDow[1]) + day) % 7 : d.getDay();
+  }
+  var OFF_RE = /vacaci|d[ií]a libre|libre|ooo|out of office|fuera de (la )?oficina|administrativo|permiso|licencia|feriado|off\b/i;
+  var DAYOFF = {};
+  function computeDayOff(day) {
+    var wd = weekday(day);
+    if (wd === 0 || wd === 6) return null;
+    var all = window.TABLERO_ALLDAY || [];
+    for (var a = 0; a < all.length; a++) {
+      var it = all[a];
+      if ((it.day || 0) !== day) continue;
+      if ((it.group === "work" || /haulmer/i.test(String(it.cal || ""))) && (OFF_RE.test(it.t) || !(it.guests > 0))) return { t: it.t };
+    }
+    var block = null;
+    for (var i = 0; i < EVENTS.length; i++) {
+      var ev = EVENTS[i];
+      if (evDay(ev) !== day || ev.group !== "work") continue;
+      if ((ev.em - ev.sm) >= 420 && (!(ev.guests > 0) || OFF_RE.test(ev.t))) { block = ev; break; }
+    }
+    if (block) { block.dayoff = true; return { t: block.t, ev: block }; }
+    var h = window.TABLERO_HOLIDAY;
+    if (h && h.t != null && (h.days | 0) === day) return { t: h.t, holiday: true };
+    return null;
+  }
+  function dayOffLine(d) {
+    var t = cleanTitle(d.t || "");
+    return d.holiday ? "Feriado · " + t : (t && !/^d[ií]a libre$/i.test(t) ? t : "Sin Haulmer hoy");
+  }
   // Panel izquierdo (en curso / siguiente) y señal de puerta: Haulmer o Mokisha
-  function sideOk(ev) { return ev.group === "work" || isMokisha(ev); }
-  function sideClass(ev) { return isMokisha(ev) ? "mokisha" : "work"; }
+  //  (el bloqueo de día libre no cuenta como reunión)
+  function sideOk(ev) { return !ev.dayoff && (ev.group === "work" || isMokisha(ev)); }
+  function sideClass(ev) { return isFun(ev) ? "mokisha fun" : (isMokisha(ev) ? "mokisha" : "work"); }
   function liveAt(now) {
     var r = [];
     for (var i = 0; i < EVENTS.length; i++) {
@@ -567,7 +646,7 @@
   //  stop = reunión con otras personas · away = no estoy · go = focus, almuerzo o algo solo conmigo
   function kind(ev) {
     if (!sideOk(ev)) return null; // personal (Topito, etc.) solo se ve en su columna
-    if (ev.type === "away") return "away";
+    if (ev.type === "away" || isFun(ev)) return "away";
     if (ev.type === "focus" || FOCUS_RE.test(ev.t)) return "go";
     if (LUNCH_RE.test(ev.t)) return "go";
     return ev.guests > 0 ? "stop" : "go";
@@ -632,7 +711,9 @@
     } else if (cur.k === "stop") {
       sub = "Termino a las " + hhmm(cur.e);
     } else if (cur.k === "away") {
-      sub = "Vuelvo a las " + hhmm(cur.e);
+      sub = (cur.ev && isFun(cur.ev) ? "Con la Topito · vuelvo a las " : "Vuelvo a las ") + hhmm(cur.e);
+    } else if (DAYOFF[0] && !cur.ev) {
+      sub = "Día libre, toda tuya";
     } else {
       var gev = cur.ev;
       if (gev && LUNCH_RE.test(gev.t)) sub = "Comidita con la Topito";
@@ -641,7 +722,7 @@
     }
     $("focus").className = "chip focus flex " + cur.k;
     $("sIc").innerHTML = IC[cur.k];
-    $("sLbl").textContent = night && cur.k === "go" ? "Descanso" : LBL[cur.k];
+    $("sLbl").textContent = night && cur.k === "go" ? "Descanso" : (cur.k === "away" && cur.ev && isFun(cur.ev) ? "De escapada" : LBL[cur.k]);
     $("sSub").textContent = sub;
   }
 
@@ -654,10 +735,15 @@
       var pct = Math.max(3, Math.min(100, Math.round((now - l.sm) / (l.em - l.sm) * 100)));
       html = '<div class="now ' + sideClass(l) + '">' +
         '<div class="top flex"><span>' + l.s + " – " + l.e + " · " + esc(l.cal) + "</span><span>quedan " + dur(l.em - now) + "</span></div>" +
-        '<div class="ttl">' + emo((l.t)) + "</div>" +
+        '<div class="ttl">' + (isFun(l) ? funTitle(l) : emo(l.t)) + "</div>" +
         '<div class="bar"><span style="width:' + pct + '%"></span></div>' +
         (live.length > 1 ? '<div class="also">+ ' + emo((live[1].t)) + (live.length > 2 ? " y " + (live.length - 2) + " más" : "") + "</div>" : "") +
         "</div>";
+    } else if (DAYOFF[0] && !isNight(now)) {
+      html = '<div class="now dayoff">' +
+        '<div class="top flex"><span>Hoy</span><span>' + emo(PALM) + "</span></div>" +
+        '<div class="ttl">Día libre</div>' +
+        '<div class="also">' + esc(dayOffLine(DAYOFF[0])) + "</div></div>";
     } else {
       var night = isNight(now);
       html = '<div class="now idle' + (night ? " rest" : "") + '">' +
@@ -681,12 +767,13 @@
     if (nx) {
       var inN = evDay(nx) === 0 ? (nx.sm - now) : ((1440 - now) + nx.sm);
       var whenLbl = evDay(nx) === 0 ? ("en " + dur(inN)) : "mañana";
+      if (isFun(nx)) whenLbl = evDay(nx) === 0 ? ("¡en " + dur(inN) + "!") : "¡mañana!";
       $("next").innerHTML = '<div class="nx ' + sideClass(nx) + (evDay(nx) === 0 && inN <= 15 ? " soon" : "") + '">' +
         '<div class="nx-top flex"><span class="tm">' + nx.s + '<small> – ' + nx.e + " · " + esc(nx.cal) + (evDay(nx) === 1 ? " · mañana" : "") + "</small></span>" +
         '<span class="in">' + whenLbl + "</span></div>" +
-        '<div class="nm">' + emo((nx.t)) + "</div></div>";
+        '<div class="nm">' + (isFun(nx) ? funTitle(nx) : emo(nx.t)) + "</div></div>";
     } else {
-      $("next").innerHTML = '<div class="nx"><div class="nm">Sin próximos en Haulmer</div></div>';
+      $("next").innerHTML = '<div class="nx"><div class="nm">' + (DAYOFF[0] ? "Nada de Haulmer hoy" : "Sin próximos en Haulmer") + "</div></div>";
     }
 
     // 1) Próximo cambio (glance) + 2) all-day hoy / próximo all-day / feriado
@@ -701,7 +788,7 @@
       lbl = "Esta noche"; big = "Descanso"; sub = "Hasta mañana";
     } else if (cur.k === "go") {
       big = segs.length > 1 ? "Ahora – " + hhmm(cur.e) : "Ahora · todo el día";
-      sub = segs.length > 1 ? dur(cur.e - now) + " más" : "Sin más reuniones";
+      sub = segs.length > 1 ? dur(cur.e - now) + " más" : (DAYOFF[0] ? "Es tu día libre" : "Sin más reuniones");
     } else {
       var fi = -1, before = [];
       for (var si = 0; si < segs.length; si++) {
@@ -793,12 +880,26 @@
     return best;
   }
 
+  function evRow(ev, st) {
+    var fun = isFun(ev);
+    return '<div class="ev flex ' + st + (fun ? " fun" : "") + '">' +
+      '<div class="tm">' + ev.s + "<small>" + ev.e + "</small></div>" +
+      '<div class="nm"><div class="nm-t">' + (fun ? funTitle(ev) : emo(ev.t)) + "</div>" +
+      (fun ? '<span class="tag-fun">' + emo(SPARK) + "escapada en Mokisha</span>"
+           : (isMokisha(ev) ? '<div class="nm-cal">Mokisha</div>' : "")) +
+      "</div></div>";
+  }
   function renderCol(group, listId, countId, now) {
     var open = "", pend = 0, lineDone = false, loadTmr = showTomorrow(now), tmrShown = false;
     var primary = primaryLiveFor(group, now);
+    var offToday = group === "work" && DAYOFF[0];
+    if (offToday) {
+      open += '<div class="dayoff-card"><div class="big">' + emo(PALM) + '</div><div class="t">Día libre</div>' +
+        '<div class="s">' + esc(dayOffLine(DAYOFF[0])) + "</div></div>";
+    }
     for (var i = 0; i < EVENTS.length; i++) {
       var ev = EVENTS[i];
-      if (ev.group !== group) continue;
+      if (ev.group !== group || ev.dayoff) continue;
       if (evDay(ev) === 0) {
         if (ev.em <= now) continue; // sin "ya paso"
         if (!lineDone && ev.sm > now) {
@@ -807,30 +908,28 @@
         }
         // Solo el evento vivo prioritario se destaca; el resto solapado no va en azul
         var st = (primary && ev === primary) ? "live" : "up";
-        open += '<div class="ev flex ' + st + '">' +
-          '<div class="tm">' + ev.s + "<small>" + ev.e + "</small></div>" +
-          '<div class="nm"><div class="nm-t">' + emo((ev.t)) + "</div>" +
-          (isMokisha(ev) ? '<div class="nm-cal">Mokisha</div>' : "") +
-          "</div></div>";
+        open += evRow(ev, st);
         pend++;
       } else if (loadTmr && evDay(ev) === 1) {
         if (!tmrShown) {
           open += '<div class="day-head">' + esc(tomorrowLabel()) + "</div>";
           tmrShown = true;
         }
-        open += '<div class="ev flex up">' +
-          '<div class="tm">' + ev.s + "<small>" + ev.e + "</small></div>" +
-          '<div class="nm"><div class="nm-t">' + emo((ev.t)) + "</div>" +
-          (isMokisha(ev) ? '<div class="nm-cal">Mokisha</div>' : "") +
-          "</div></div>";
+        open += evRow(ev, "up");
         pend++;
       }
+    }
+    // Mañana es día libre: se avisa en Haulmer aunque no haya eventos
+    if (group === "work" && loadTmr && DAYOFF[1]) {
+      if (!tmrShown) { open += '<div class="day-head">' + esc(tomorrowLabel()) + "</div>"; tmrShown = true; }
+      open += '<div class="dayoff-card" style="padding:12px 14px"><div class="t" style="margin-top:0;font-size:22px">' + emo(PALM) + ' Día libre</div>' +
+        '<div class="s">' + esc(dayOffLine(DAYOFF[1])) + "</div></div>";
     }
     if (!lineDone && pend && !tmrShown) open = '<div class="nowline"></div>' + open;
     var el = $(listId);
     el.innerHTML = open || '<div class="empty">Nada más hoy</div>';
     el.scrollTop = 0;
-    $(countId).textContent = pend ? pend + (pend === 1 ? " pendiente" : " pendientes") : "al día";
+    $(countId).textContent = offToday && !pend ? "día libre" : (pend ? pend + (pend === 1 ? " pendiente" : " pendientes") : "al día");
   }
 
   // ===== Clima (Open-Meteo, sin clave) =====
@@ -942,6 +1041,8 @@
     var moon = $("moon");
     if (moon) moon.className = "moon" + (isNight(now) ? " on" : "");
     $("date").innerHTML = "<b>" + DIAS[d.getDay()] + "</b> " + d.getDate() + " " + MESES[d.getMonth()];
+    for (var di = 0; di < EVENTS.length; di++) EVENTS[di].dayoff = false;
+    DAYOFF = { 0: computeDayOff(0), 1: computeDayOff(1) };
     var segs = segments(now, Math.max(toMin(DAY.end), now + 1));
     renderStatus(now, segs);
     renderZones(now);
@@ -952,7 +1053,7 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-12-05.2";
+  var BUILD = "2026-12-05.3";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
