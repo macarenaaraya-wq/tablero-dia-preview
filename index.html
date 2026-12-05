@@ -251,6 +251,11 @@
   .empty { font-size: 15px; color: #9A9CA3; padding: 14px 10px; }
   .past-head, .day-head { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #B3B5BB;
                padding: 14px 10px 6px; margin-top: 6px; border-top: 1px dashed #ECEAE5; }
+  /* ===== Modo fin de semana: Haulmer apagado y solo lo que importa ===== */
+  .weekend .col.work .col-head { background: #EEEFF2; }
+  .weekend .col.work .col-name, .weekend .col.work .col-count { color: #A7A9B0; }
+  .weekend .col.work .col-name i { background: #C9CBD1; }
+  .weekend .col.work { background: #F7F7F8; }
   .day-head { color: #A7A9B0; border-top-color: #ECEAE5; }
 
   .work .col-name i { background: #8C8CFF; }
@@ -441,10 +446,10 @@
       </div>
     </div>
 
-    <div class="label">En curso</div>
+    <div class="label" id="nowLabel">En curso</div>
     <div id="now"></div>
 
-    <div class="label">Siguiente</div>
+    <div class="label" id="nextLabel">Siguiente</div>
     <div id="next"></div>
 
     <div class="label" id="slotsLabel">Próximo cambio</div>
@@ -504,7 +509,7 @@
   </section>
 </div>
 
-<script src="events-data.js?v=2026-12-05.9" charset="utf-8"></script>
+<script src="events-data.js?v=2026-12-05.10" charset="utf-8"></script>
 <script src="bus-data.js" charset="utf-8"></script>
 <script>
 (function () {
@@ -752,7 +757,10 @@
     $("sSub").style.display = "";
   }
 
+  function isWeekendMode() { return !!(DAYOFF[0] && DAYOFF[0].kind === "weekend"); }
+  function show(id, on) { $(id).style.display = on ? "" : "none"; }
   function renderSide(now, segs) {
+    var wk = isWeekendMode();
     // En curso: solo Haulmer (o Mokisha)
     var live = liveAt(now);
     var html;
@@ -776,12 +784,15 @@
         '<div class="ttl">' + (night ? "Tiempo de descanso" : "Tiempo libre") + "</div></div>";
     }
     $("now").innerHTML = html;
+    // Finde: "En curso" solo aparece si de verdad hay algo en curso (una fun date, por ejemplo)
+    show("nowLabel", !(wk && !live.length)); show("now", !(wk && !live.length));
 
     // Siguiente: próximo Haulmer o Mokisha (hoy; si el día se acaba, mañana)
     var nx = null, loadTmr = showTomorrow(now);
     for (var q = 0; q < EVENTS.length; q++) {
       var cand = EVENTS[q];
       if (!sideOk(cand)) continue;
+      if (wk && cand.group === "work") continue; // finde: nada de Haulmer
       if (evDay(cand) === 0) {
         if (cand.sm <= now) continue;
       } else if (!(loadTmr && evDay(cand) === 1)) {
@@ -800,6 +811,7 @@
     } else {
       $("next").innerHTML = '<div class="nx"><div class="nm">' + (DAYOFF[0] ? "Nada pendiente hoy" : "Sin próximos en Haulmer") + "</div></div>";
     }
+    show("nextLabel", !(wk && !nx)); show("next", !(wk && !nx));
 
     // 1) Próximo cambio (glance) + 2) all-day hoy / próximo all-day / feriado
     var day1 = toMin(DAY.end);
@@ -872,6 +884,9 @@
       }
     }
 
+    // Finde: el "próximo rato libre" no aplica (no hay reuniones); queda solo el aviso de feriado/all-day
+    show("slotsLabel", !wk);
+    if (wk) { $("slots").innerHTML = noteHtml; return; }
     $("slots").innerHTML =
       '<div class="' + glanceCls + '">' +
         '<div class="change">' +
@@ -918,6 +933,10 @@
     var open = "", pend = 0, lineDone = false, loadTmr = showTomorrow(now), tmrShown = false;
     var primary = primaryLiveFor(group, now);
     var offToday = group === "work" && DAYOFF[0];
+    // Finde: columna apagada, sin tarjeta (el letrero de arriba ya dice "Fin de semana");
+    //  el domingo en la tarde igual asoma lo del lunes
+    var wkCol = offToday && DAYOFF[0].kind === "weekend";
+    if (wkCol) offToday = false;
     if (offToday) {
       open += '<div class="dayoff-card full"><div class="big">' + emo(PALM) + '</div><div class="t">' + esc(DAYOFF[0].title) + "</div>" +
         (DAYOFF[0].line ? '<div class="s">' + esc(DAYOFF[0].line) + "</div>" : "") + "</div>";
@@ -935,7 +954,7 @@
         var st = (primary && ev === primary) ? "live" : "up";
         open += evRow(ev, st);
         pend++;
-      } else if (loadTmr && evDay(ev) === 1) {
+      } else if (loadTmr && evDay(ev) === 1 && !wkCol) {
         if (!tmrShown) {
           open += '<div class="day-head">' + esc(tomorrowLabel()) + "</div>";
           tmrShown = true;
@@ -952,10 +971,10 @@
     }
     if (!lineDone && pend && !tmrShown) open = '<div class="nowline"></div>' + open;
     var el = $(listId);
-    el.innerHTML = open || '<div class="empty">Nada más hoy</div>';
+    el.innerHTML = open || (wkCol ? "" : '<div class="empty">Nada más hoy</div>');
     el.className = "list" + (offToday ? " off" : "");
     el.scrollTop = 0;
-    $(countId).textContent = offToday && !pend ? DAYOFF[0].title.toLowerCase() : (pend ? pend + (pend === 1 ? " pendiente" : " pendientes") : "al día");
+    $(countId).textContent = wkCol && !pend ? "" : offToday && !pend ? DAYOFF[0].title.toLowerCase() : (pend ? pend + (pend === 1 ? " pendiente" : " pendientes") : "al día");
   }
 
   // ===== Clima (Open-Meteo, sin clave) =====
@@ -1070,6 +1089,7 @@
     for (var di = 0; di < EVENTS.length; di++) EVENTS[di].dayoff = false;
     DAYOFF = { 0: computeDayOff(0), 1: computeDayOff(1) };
     var segs = segments(now, Math.max(toMin(DAY.end), now + 1));
+    document.body.className = (DAYOFF[0] && DAYOFF[0].kind === "weekend") ? "weekend" : "";
     renderStatus(now, segs);
     renderZones(now);
     renderSide(now, segs);
@@ -1079,7 +1099,7 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-12-05.9";
+  var BUILD = "2026-12-05.10";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
