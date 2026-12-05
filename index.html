@@ -217,15 +217,19 @@
   .ev { -webkit-align-items: center; align-items: center; padding: 8px 10px; border-bottom: 0; border-radius: 12px; margin-bottom: 3px; }
   .ev .tm { width: 62px; -webkit-flex-shrink: 0; flex-shrink: 0; font-family: "Outfit", sans-serif; font-size: 19px; font-weight: 300; line-height: 1; }
   .ev .tm small { display: block; font-family: "Manrope", sans-serif; font-size: 12px; font-weight: 400; color: #B3B5BB; margin-top: 2px; }
-  .ev .nm { font-size: 16px; font-weight: 400; line-height: 1.25; min-width: 0; -webkit-flex: 1; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ev .cal { font-size: 12px; color: #B3B5BB; margin-left: 6px; white-space: nowrap; }
+  .ev .nm { min-width: 0; -webkit-flex: 1; flex: 1; }
+  .ev .nm-t { font-size: 16px; font-weight: 400; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ev .nm-cal {
+    font-family: "Outfit", sans-serif; font-size: 19px; font-weight: 300; line-height: 1;
+    margin-top: 2px; color: #8A8D96;
+  }
+  .ev.live .nm-t { font-weight: 600; }
   .ev.done { opacity: 0.4; }
   .ev.done .nm { color: #8A8D96; }
   .work .ev.live { background: #E0E1FF; }
   .personal .ev.live { background: #FFE4D9; }
   .work .ev.live .tm { color: #6B6BFF; }
   .personal .ev.live .tm { color: #F08467; }
-  .ev.live .nm { font-weight: 600; }
   /* Linea de "ahora" (estilo calendario): roja y visible */
   .nowline {
     height: 3px; border-radius: 2px; margin: 2px 4px 10px; position: relative;
@@ -805,8 +809,9 @@
         var st = (primary && ev === primary) ? "live" : "up";
         open += '<div class="ev flex ' + st + '">' +
           '<div class="tm">' + ev.s + "<small>" + ev.e + "</small></div>" +
-          '<div class="nm">' + emo((ev.t)) + "</div>" +
-          "</div>";
+          '<div class="nm"><div class="nm-t">' + emo((ev.t)) + "</div>" +
+          (isMokisha(ev) ? '<div class="nm-cal">Mokisha</div>' : "") +
+          "</div></div>";
         pend++;
       } else if (loadTmr && evDay(ev) === 1) {
         if (!tmrShown) {
@@ -815,8 +820,9 @@
         }
         open += '<div class="ev flex up">' +
           '<div class="tm">' + ev.s + "<small>" + ev.e + "</small></div>" +
-          '<div class="nm">' + emo((ev.t)) + "</div>" +
-          "</div>";
+          '<div class="nm"><div class="nm-t">' + emo((ev.t)) + "</div>" +
+          (isMokisha(ev) ? '<div class="nm-cal">Mokisha</div>' : "") +
+          "</div></div>";
         pend++;
       }
     }
