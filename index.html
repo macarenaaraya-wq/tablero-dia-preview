@@ -509,7 +509,7 @@
   </section>
 </div>
 
-<script src="events-data.js?v=2026-12-05.10" charset="utf-8"></script>
+<script src="events-data.js?v=2026-12-05.11" charset="utf-8"></script>
 <script src="bus-data.js" charset="utf-8"></script>
 <script>
 (function () {
@@ -757,7 +757,8 @@
     $("sSub").style.display = "";
   }
 
-  function isWeekendMode() { return !!(DAYOFF[0] && DAYOFF[0].kind === "weekend"); }
+  // Modo descanso (finde, feriado o día libre): Haulmer apagado y solo lo que importa
+  function isWeekendMode() { return !!DAYOFF[0]; }
   function show(id, on) { $(id).style.display = on ? "" : "none"; }
   function renderSide(now, segs) {
     var wk = isWeekendMode();
@@ -852,7 +853,7 @@
     var nextAll = null;
     for (var a = 0; a < allday.length; a++) {
       if ((allday[a].day || 0) === 0) { if (!(DAYOFF[0] && allday[a].group === "work")) todayAll.push(allday[a]); }
-      else if (!nextAll && (allday[a].day || 0) > 0) nextAll = allday[a];
+      else if (!nextAll && (allday[a].day || 0) > 0 && !(DAYOFF[0] && allday[a].group === "work")) nextAll = allday[a];
     }
     var noteHtml = "";
     if (todayAll.length) {
@@ -874,7 +875,7 @@
             '<div class="nk">Próximo all-day</div>' +
             '<div class="nb">' + esc(whenAll + " · " + cleanTitle(nextAll.t)) + "</div>" +
           "</div>";
-      } else if (holiday && holiday.t != null) {
+      } else if (holiday && holiday.t != null && !(DAYOFF[0] && DAYOFF[0].kind === "holiday")) {
         var hWhen = hd === 0 ? "Hoy" : (hd === 1 ? "Mañana" : ("Faltan " + hd + " días"));
         noteHtml =
           '<div class="note">' +
@@ -935,7 +936,7 @@
     var offToday = group === "work" && DAYOFF[0];
     // Finde: columna apagada, sin tarjeta (el letrero de arriba ya dice "Fin de semana");
     //  el domingo en la tarde igual asoma lo del lunes
-    var wkCol = offToday && DAYOFF[0].kind === "weekend";
+    var wkCol = !!offToday;
     if (wkCol) offToday = false;
     if (offToday) {
       open += '<div class="dayoff-card full"><div class="big">' + emo(PALM) + '</div><div class="t">' + esc(DAYOFF[0].title) + "</div>" +
@@ -964,7 +965,7 @@
       }
     }
     // Mañana es día libre: se avisa en Haulmer aunque no haya eventos
-    if (group === "work" && loadTmr && DAYOFF[1] && DAYOFF[1].kind !== "weekend") {
+    if (group === "work" && loadTmr && DAYOFF[1] && DAYOFF[1].kind !== "weekend" && !wkCol) {
       if (!tmrShown) { open += '<div class="day-head">' + esc(tomorrowLabel()) + "</div>"; tmrShown = true; }
       open += '<div class="dayoff-card" style="padding:12px 14px"><div class="t" style="margin-top:0;font-size:22px">' + emo(PALM) + " " + esc(DAYOFF[1].title) + "</div>" +
         '<div class="s">' + esc(DAYOFF[1].line) + "</div></div>";
@@ -1089,7 +1090,7 @@
     for (var di = 0; di < EVENTS.length; di++) EVENTS[di].dayoff = false;
     DAYOFF = { 0: computeDayOff(0), 1: computeDayOff(1) };
     var segs = segments(now, Math.max(toMin(DAY.end), now + 1));
-    document.body.className = (DAYOFF[0] && DAYOFF[0].kind === "weekend") ? "weekend" : "";
+    document.body.className = DAYOFF[0] ? "weekend" : "";
     renderStatus(now, segs);
     renderZones(now);
     renderSide(now, segs);
@@ -1099,7 +1100,7 @@
   }
 
   // ===== Auto-actualización: si se publica una versión nueva, la pantalla se recarga sola =====
-  var BUILD = "2026-12-05.10";
+  var BUILD = "2026-12-05.11";
   function checkUpdate() {
     var x = new XMLHttpRequest();
     x.open("GET", location.pathname + "?nc=" + Date.now(), true);
