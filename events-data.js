@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-09 15:45";
+window.TABLERO_UPDATED = "2026-12-09 15:55";
 window.TABLERO_GEN_DATE = "2026-12-09";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -24,6 +24,7 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "16:15", e: "16:35", t: "Calidad en dise\u00f1o (Catalina Gonzalez Sanchez)", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:30", e: "17:15", t: "\ud83e\udde9 Vicente Leiva", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "16:30", e: "17:15", t: "\ud83e\udde9 lorenzo paz", cal: "Topito", group: "personal", guests: 0, shared: true },
+  { day: 0, s: "16:45", e: "17:45", t: "mejoras skill", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "17:45", e: "18:00", t: "Elias / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "18:45", e: "19:15", t: "Sync Task force DS", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "19:15", e: "19:45", t: "Bandas", cal: "Haulmer", group: "work", guests: 0 },
