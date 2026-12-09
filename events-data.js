@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-09 13:44";
+window.TABLERO_UPDATED = "2026-12-09 13:54";
 window.TABLERO_GEN_DATE = "2026-12-09";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -12,7 +12,7 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "11:45", e: "12:30", t: "Cluster Payments FI PDs Sync", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "12:00", e: "12:30", t: "Macarena / Andrea", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "12:30", e: "12:45", t: "Poner a calentar el almuerzo", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "12:30", e: "13:15", t: "Sync Design Chapter", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 0, s: "12:30", e: "14:00", t: "Sync Design Chapter", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "13:15", e: "14:15", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "14:15", e: "15:00", t: "Sync acting-triada growth (adquisici\u00f3n)", cal: "Haulmer", group: "work", guests: 1 },
