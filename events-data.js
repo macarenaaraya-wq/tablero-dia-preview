@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-09 17:37";
+window.TABLERO_UPDATED = "2026-12-09 17:47";
 window.TABLERO_GEN_DATE = "2026-12-09";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -34,9 +34,10 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "09:00", e: "09:45", t: "Touch point AndCo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:45", e: "10:30", t: "Cluster SaaS PDs Sync", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "10:00", e: "10:45", t: "Luz", cal: "Topito", group: "personal", guests: 0, shared: true },
+  { day: 1, s: "10:45", e: "11:00", t: "commute", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "10:45", e: "11:30", t: "Facu", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "11:00", e: "12:00", t: "Periodoncista", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 1, s: "11:30", e: "12:00", t: "Sync mitad de ciclo (cata)", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 1, s: "11:45", e: "12:00", t: "commute", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "12:00", e: "12:45", t: "Alineamiento interno", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "12:00", e: "12:45", t: "Weekly HW", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "12:45", e: "13:45", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
@@ -44,7 +45,7 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "14:30", e: "15:00", t: "Sync mitad de ciclo (seba a)", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "15:00", e: "15:50", t: "[Deep dive]: Gastro, Retail & Workspace", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 1, s: "16:00", e: "16:15", t: "Rodrigo / Macarena", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 1, s: "16:00", e: "16:30", t: "Sync mitad de ciclo (cata)", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "16:30", e: "17:00", t: "SEO SEO SEO SEO SEO", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "17:00", e: "17:30", t: "Camilo / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "17:30", e: "18:30", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
