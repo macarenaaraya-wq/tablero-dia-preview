@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-09 10:41";
+window.TABLERO_UPDATED = "2026-12-09 10:52";
 window.TABLERO_GEN_DATE = "2026-12-09";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -27,7 +27,10 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "16:46", e: "18:31", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
   { day: 0, s: "18:45", e: "19:15", t: "Sync Task force DS", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "19:15", e: "19:45", t: "Bandas", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "19:15", e: "19:45", t: "bandas", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "20:00", e: "21:00", t: "bloqueo andco", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "21:00", e: "22:00", t: "def nuevos roles", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "22:00", e: "23:00", t: "explicitar falencias de los PD en general", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:00", e: "09:45", t: "Touch point AndCo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:45", e: "10:30", t: "Cluster SaaS PDs Sync", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "11:00", e: "12:00", t: "Periodoncista", cal: "Haulmer", group: "work", guests: 0 },
