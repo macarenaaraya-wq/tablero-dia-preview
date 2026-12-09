@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-09 20:39";
+window.TABLERO_UPDATED = "2026-12-09 20:49";
 window.TABLERO_GEN_DATE = "2026-12-09";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -27,13 +27,11 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "16:45", e: "17:45", t: "mejoras skill", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "17:45", e: "18:00", t: "Elias / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "18:00", e: "18:30", t: "Sync Task force DS", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 0, s: "19:00", e: "20:00", t: "bandas", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "20:00", e: "21:00", t: "bloqueo andco", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "21:00", e: "22:00", t: "def nuevos roles", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "22:00", e: "23:00", t: "explicitar falencias de los PD en general", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "19:00", e: "20:30", t: "correciones skill", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:00", e: "09:45", t: "Touch point AndCo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:45", e: "10:30", t: "Cluster SaaS PDs Sync", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "10:00", e: "10:45", t: "Luz", cal: "Topito", group: "personal", guests: 0, shared: true },
+  { day: 1, s: "10:30", e: "10:45", t: "obj- enablemnt", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "10:45", e: "11:00", t: "commute", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "10:45", e: "11:30", t: "Facu", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "11:00", e: "12:00", t: "Periodoncista", cal: "Haulmer", group: "work", guests: 0 },
@@ -52,6 +50,9 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "17:30", e: "18:30", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 1, s: "17:45", e: "18:30", t: "Dominga Guzm\u00e1n", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "18:35", e: "18:55", t: "Calidad en dise\u00f1o (Javiera Vargas Bravo)", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "19:00", e: "20:00", t: "bandas", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "21:00", e: "22:00", t: "def nuevos roles", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "22:00", e: "23:00", t: "explicitar falencias de los PD en general", cal: "Haulmer", group: "work", guests: 0 },
 ];
 window.TABLERO_ALLDAY = [
   { day: 5, t: "Bravecto", cal: "Mokisha", group: "personal", date: "2026-12-14" },
