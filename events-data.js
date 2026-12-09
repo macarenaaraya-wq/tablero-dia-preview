@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-09 09:41";
+window.TABLERO_UPDATED = "2026-12-09 09:51";
 window.TABLERO_GEN_DATE = "2026-12-09";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -7,7 +7,7 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "09:00", e: "09:45", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 0, s: "09:00", e: "10:00", t: "Marcas", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "09:00", e: "12:30", t: "\ud83d\udeb8 Aqualuna", cal: "Topito", group: "personal", guests: 0, shared: true },
-  { day: 0, s: "10:00", e: "10:45", t: "Roger / Macarena \u00b7 Sesi\u00f3n de trabajo assessment", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 0, s: "10:10", e: "10:45", t: "Roger / Macarena \u00b7 Sesi\u00f3n de trabajo assessment", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "11:00", e: "11:45", t: "Roadmap AndCo - hitos/lanzamiento", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "11:45", e: "12:30", t: "Cluster Payments FI PDs Sync", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "12:00", e: "12:30", t: "Macarena / Andrea", cal: "Haulmer", group: "work", guests: 1 },
