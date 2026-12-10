@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-10 17:58";
+window.TABLERO_UPDATED = "2026-12-10 18:08";
 window.TABLERO_GEN_DATE = "2026-12-10";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -23,6 +23,7 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "17:00", e: "17:30", t: "Niveles calibraciones PD", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "17:30", e: "18:00", t: "Macarena / Paula", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "17:45", e: "18:30", t: "Dominga Guzm\u00e1n", cal: "Topito", group: "personal", guests: 0, shared: true },
+  { day: 0, s: "18:00", e: "18:30", t: "pulido de nuevas habilidades de PD", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "18:35", e: "18:55", t: "Calidad en dise\u00f1o (Javiera Vargas Bravo)", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "19:30", e: "20:30", t: "bandas", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "20:45", e: "21:45", t: "def nuevos roles", cal: "Haulmer", group: "work", guests: 0 },
