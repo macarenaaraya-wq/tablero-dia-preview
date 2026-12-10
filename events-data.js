@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-10 15:06";
+window.TABLERO_UPDATED = "2026-12-10 15:16";
 window.TABLERO_GEN_DATE = "2026-12-10";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -20,7 +20,6 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "16:00", e: "16:30", t: "Sync mitad de ciclo (cata)", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "16:30", e: "17:00", t: "SEO SEO SEO SEO SEO", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "17:00", e: "17:30", t: "Camilo / Macarena", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 0, s: "17:30", e: "18:30", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 0, s: "17:45", e: "18:30", t: "Dominga Guzm\u00e1n", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "18:35", e: "18:55", t: "Calidad en dise\u00f1o (Javiera Vargas Bravo)", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "19:00", e: "19:30", t: "Macarena / Paula", cal: "Haulmer", group: "work", guests: 1 },
