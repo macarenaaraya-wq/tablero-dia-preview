@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-10 09:00";
+window.TABLERO_UPDATED = "2026-12-10 09:10";
 window.TABLERO_GEN_DATE = "2026-12-10";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -25,8 +25,8 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "17:30", e: "18:30", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 0, s: "17:45", e: "18:30", t: "Dominga Guzm\u00e1n", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "18:35", e: "18:55", t: "Calidad en dise\u00f1o (Javiera Vargas Bravo)", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "19:00", e: "20:00", t: "bandas", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "21:00", e: "22:00", t: "def nuevos roles", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "19:30", e: "20:30", t: "bandas", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "20:45", e: "21:45", t: "def nuevos roles", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "22:00", e: "23:00", t: "explicitar falencias de los PD en general", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:00", e: "09:45", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 1, s: "10:45", e: "11:45", t: "Design sessions", cal: "Haulmer", group: "work", guests: 0 },
