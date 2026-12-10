@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-10 15:16";
+window.TABLERO_UPDATED = "2026-12-10 15:26";
 window.TABLERO_GEN_DATE = "2026-12-10";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -26,11 +26,11 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "19:30", e: "20:30", t: "bandas", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "20:45", e: "21:45", t: "def nuevos roles", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "22:00", e: "23:00", t: "explicitar falencias de los PD en general", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 1, s: "09:00", e: "09:45", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
+  { day: 1, s: "08:45", e: "09:30", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
+  { day: 1, s: "09:30", e: "10:00", t: "Maca <> Kari", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "10:45", e: "11:45", t: "Design sessions", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 1, s: "11:45", e: "12:35", t: "Maca <> Kari", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "12:00", e: "12:50", t: "EMDR", cal: "Topito", group: "personal", guests: 0, shared: true },
-  { day: 1, s: "12:45", e: "13:30", t: "Blocked - OOO", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "12:00", e: "13:30", t: "Blocked - OOO", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "13:30", e: "14:15", t: "Check point - AndCo.", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "14:30", e: "15:00", t: "Commute", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "15:00", e: "15:45", t: "Tto mam\u00e1", cal: "Haulmer", group: "work", guests: 0 },
