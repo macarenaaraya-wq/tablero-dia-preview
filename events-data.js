@@ -1,11 +1,12 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-11 10:06";
+window.TABLERO_UPDATED = "2026-12-11 10:16";
 window.TABLERO_GEN_DATE = "2026-12-11";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
   { day: 0, s: "08:45", e: "09:30", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 0, s: "09:30", e: "10:00", t: "Maca <> Kari", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "10:00", e: "10:45", t: "Check point - AndCo.", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "10:30", e: "10:45", t: "cerrar design session", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "10:45", e: "11:45", t: "Design sessions", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "12:00", e: "12:50", t: "EMDR", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "12:15", e: "12:30", t: "commute", cal: "Haulmer", group: "work", guests: 0 },
