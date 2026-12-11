@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-11 14:23";
+window.TABLERO_UPDATED = "2026-12-11 17:20";
 window.TABLERO_GEN_DATE = "2026-12-11";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -15,7 +15,7 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "15:00", e: "15:45", t: "Tto mam\u00e1", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "15:45", e: "16:15", t: "Commute", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:15", e: "18:00", t: "Tiempo de concentraci\u00f3n", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "17:15", e: "18:15", t: "Belenus", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "16:50", e: "17:00", t: "Belenus", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "13:15", e: "13:20", t: "Milpro", cal: "Mokisha", group: "personal", guests: 0 },
 ];
 window.TABLERO_ALLDAY = [
