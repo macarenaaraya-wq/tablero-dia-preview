@@ -1,2 +1,2 @@
 // Generado por sync-bus-red.py. No editar a mano.
-window.TABLERO_BUS = {"ok": true, "stop": "PC715", "stopName": "CARLOS ANT\u00daNEZ / ESQ. AVENIDA LOS LEONES", "route": "517", "dest": "Pe\u00f1alol\u00e9n", "eta": "17\u201321 min", "eta2": "+42 min", "plate": "VJJW-68", "distKm": 4.64, "updated": "2026-12-13 11:35:42", "source": "red.cl/predictorPlus"};
+window.TABLERO_BUS = {"ok": true, "stop": "PC715", "stopName": "CARLOS ANT\u00daNEZ / ESQ. AVENIDA LOS LEONES", "route": "517", "dest": "Pe\u00f1alol\u00e9n", "eta": "10\u201314 min", "eta2": null, "plate": "VHZX-21", "distKm": 2.9, "updated": "2026-12-13 12:01:31", "source": "red.cl/predictorPlus"};
