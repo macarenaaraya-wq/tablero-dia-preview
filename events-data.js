@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-14 15:45";
+window.TABLERO_UPDATED = "2026-12-14 15:55";
 window.TABLERO_GEN_DATE = "2026-12-14";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -21,6 +21,7 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "17:15", e: "18:00", t: "\ud83e\udde9 Vicente Urz\u00faa", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "18:45", e: "19:00", t: "documentacion piloto punches", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "19:00", e: "19:45", t: "Pairing Andco texturas", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "20:00", e: "20:45", t: "revision status marcas", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "09:00", e: "12:30", t: "\ud83d\udeb8 Aqualuna", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "09:15", e: "09:45", t: "Sync status DS auditoria", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "09:45", e: "10:30", t: "Cluster Payments FI PDs Sync", cal: "Haulmer", group: "work", guests: 1 },
