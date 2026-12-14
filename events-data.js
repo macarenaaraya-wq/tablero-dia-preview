@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-14 19:47";
+window.TABLERO_UPDATED = "2026-12-14 19:57";
 window.TABLERO_GEN_DATE = "2026-12-14";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -20,9 +20,8 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "17:15", e: "18:00", t: "\ud83e\udde9 Vicente Leiva", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "17:15", e: "18:00", t: "\ud83e\udde9 Vicente Urz\u00faa", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "18:45", e: "19:45", t: "Tiempo de concentraci\u00f3n", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "19:00", e: "19:45", t: "Pairing Andco texturas", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "19:45", e: "20:00", t: "documentacion piloto punches", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "20:00", e: "20:45", t: "revision status marcas", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 0, s: "21:00", e: "21:45", t: "revision status marcas", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 0, s: "21:45", e: "22:00", t: "documentacion piloto punches", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:00", e: "12:30", t: "\ud83d\udeb8 Aqualuna", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "09:15", e: "09:45", t: "Sync status DS auditoria", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "09:45", e: "10:30", t: "Cluster Payments FI PDs Sync", cal: "Haulmer", group: "work", guests: 1 },
@@ -42,7 +41,8 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "17:00", e: "17:45", t: "Conversaci\u00f3n Pilares Estrat\u00e9gicos de Producto", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "17:45", e: "18:30", t: "Revisi\u00f3n de skills PMs", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "18:30", e: "18:50", t: "Calidad en dise\u00f1o (Javi Vargas Bravo)", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 1, s: "19:15", e: "20:30", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
+  { day: 1, s: "19:00", e: "19:45", t: "Pairing Andco texturas", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "20:00", e: "21:15", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
 ];
 window.TABLERO_ALLDAY = [
   { day: 0, t: "Bravecto", cal: "Mokisha", group: "personal", date: "2026-12-14" },
