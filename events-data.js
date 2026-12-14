@@ -1,13 +1,13 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-14 10:27";
+window.TABLERO_UPDATED = "2026-12-14 10:37";
 window.TABLERO_GEN_DATE = "2026-12-14";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
   { day: 0, s: "08:45", e: "10:00", t: "Focus Time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 0, s: "10:00", e: "10:45", t: "Sync Design Chapter", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "10:45", e: "11:30", t: "\ud83d\udeb8Facu", cal: "Topito", group: "personal", guests: 0, shared: true },
-  { day: 0, s: "10:45", e: "11:50", t: "Check artefactos design copilot / tono y voz / diagramas de flujo", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 0, s: "12:00", e: "12:15", t: "Objetivos buk", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "11:00", e: "12:05", t: "Check artefactos design copilot / tono y voz / diagramas de flujo", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 0, s: "12:10", e: "12:25", t: "Objetivos buk", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "12:30", e: "13:00", t: "Macarena / Camilo", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "13:00", e: "14:00", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
@@ -29,7 +29,7 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "14:30", e: "15:00", t: "Sync mitad de ciclo (Roger)", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "15:00", e: "15:45", t: "amaranta", cal: "Topito", group: "personal", guests: 0, shared: true },
-  { day: 1, s: "15:00", e: "16:30", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
+  { day: 1, s: "15:00", e: "16:15", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 1, s: "15:45", e: "16:30", t: "\ud83e\udde9 leonardo hidalgo", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "16:25", e: "17:00", t: "Design Ops", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "16:30", e: "17:15", t: "\ud83e\udde9 salvador gonz\u00e1lez", cal: "Topito", group: "personal", guests: 0, shared: true },
