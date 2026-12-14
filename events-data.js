@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-14 12:08";
+window.TABLERO_UPDATED = "2026-12-14 12:18";
 window.TABLERO_GEN_DATE = "2026-12-14";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -7,7 +7,6 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "10:00", e: "11:00", t: "Sync Design Chapter", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "10:45", e: "11:30", t: "\ud83d\udeb8Facu", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "11:15", e: "12:00", t: "Check artefactos design copilot / tono y voz / diagramas de flujo", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 0, s: "12:10", e: "12:25", t: "Objetivos buk", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "12:30", e: "13:00", t: "Macarena / Camilo", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "13:00", e: "14:00", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
@@ -15,6 +14,7 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "15:00", e: "15:45", t: "\ud83e\udde9 tom\u00e1s valenzuela", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "15:15", e: "16:00", t: "Entrevista Diego Diaz - Product Manager", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "15:45", e: "16:30", t: "\ud83e\udde9 Helena Von Frey", cal: "Topito", group: "personal", guests: 0, shared: true },
+  { day: 0, s: "16:10", e: "16:25", t: "Objetivos buk", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:30", e: "17:15", t: "\ud83e\udde9 Salvador Gonz\u00e1lez", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "16:45", e: "18:30", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
   { day: 0, s: "17:15", e: "18:00", t: "\ud83e\udde9 Vicente Leiva", cal: "Topito", group: "personal", guests: 0, shared: true },
