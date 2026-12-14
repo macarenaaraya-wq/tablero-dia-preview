@@ -1,13 +1,13 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-14 10:47";
+window.TABLERO_UPDATED = "2026-12-14 10:57";
 window.TABLERO_GEN_DATE = "2026-12-14";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
   { day: 0, s: "08:45", e: "10:00", t: "Focus Time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 0, s: "10:00", e: "11:00", t: "Sync Design Chapter", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "10:45", e: "11:30", t: "\ud83d\udeb8Facu", cal: "Topito", group: "personal", guests: 0, shared: true },
-  { day: 0, s: "11:00", e: "11:45", t: "Check artefactos design copilot / tono y voz / diagramas de flujo", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 0, s: "11:55", e: "12:10", t: "Objetivos buk", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "11:15", e: "12:00", t: "Check artefactos design copilot / tono y voz / diagramas de flujo", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 0, s: "12:10", e: "12:25", t: "Objetivos buk", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "12:30", e: "13:00", t: "Macarena / Camilo", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "13:00", e: "14:00", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
@@ -19,8 +19,11 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "16:45", e: "18:30", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
   { day: 0, s: "17:15", e: "18:00", t: "\ud83e\udde9 Vicente Leiva", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "17:15", e: "18:00", t: "\ud83e\udde9 Vicente Urz\u00faa", cal: "Topito", group: "personal", guests: 0, shared: true },
+  { day: 0, s: "18:45", e: "19:00", t: "documentacion piloto punches", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "19:00", e: "19:45", t: "Pairing Andco texturas", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:00", e: "09:45", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 1, s: "09:00", e: "12:30", t: "\ud83d\udeb8 Aqualuna", cal: "Topito", group: "personal", guests: 0, shared: true },
+  { day: 1, s: "09:15", e: "09:45", t: "Sync status DS auditoria", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "09:45", e: "10:30", t: "Cluster Payments FI PDs Sync", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "11:00", e: "12:00", t: "Priorizaci\u00f3n de proyectos web \u2013 Adquisici\u00f3n", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "12:00", e: "12:45", t: "Check nuevo WoW: Brand Mktg <> Creative", cal: "Haulmer", group: "work", guests: 1 },
