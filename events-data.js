@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-14 18:47";
+window.TABLERO_UPDATED = "2026-12-14 18:57";
 window.TABLERO_GEN_DATE = "2026-12-14";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -32,16 +32,17 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "12:00", e: "13:00", t: "Optimizaci\u00f3n del Carrito y Flujo de Compra", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "13:00", e: "14:00", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 1, s: "14:00", e: "14:30", t: "no disponible", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "14:30", e: "15:00", t: "Sync mitad de ciclo (Roger)", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "15:00", e: "15:45", t: "amaranta", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "15:00", e: "16:00", t: "Rollout Sync", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 1, s: "15:00", e: "16:15", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 1, s: "15:45", e: "16:30", t: "\ud83e\udde9 leonardo hidalgo", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "16:25", e: "17:00", t: "Design Ops", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "16:30", e: "17:15", t: "\ud83e\udde9 salvador gonz\u00e1lez", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "17:00", e: "17:45", t: "Conversaci\u00f3n Pilares Estrat\u00e9gicos de Producto", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "17:45", e: "18:30", t: "Revisi\u00f3n de skills PMs", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "18:30", e: "18:50", t: "Calidad en dise\u00f1o (Javi Vargas Bravo)", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "19:15", e: "20:30", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
 ];
 window.TABLERO_ALLDAY = [
   { day: 0, t: "Bravecto", cal: "Mokisha", group: "personal", date: "2026-12-14" },
