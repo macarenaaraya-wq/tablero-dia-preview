@@ -1,13 +1,13 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-14 10:37";
+window.TABLERO_UPDATED = "2026-12-14 10:47";
 window.TABLERO_GEN_DATE = "2026-12-14";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
   { day: 0, s: "08:45", e: "10:00", t: "Focus Time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
-  { day: 0, s: "10:00", e: "10:45", t: "Sync Design Chapter", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 0, s: "10:00", e: "11:00", t: "Sync Design Chapter", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "10:45", e: "11:30", t: "\ud83d\udeb8Facu", cal: "Topito", group: "personal", guests: 0, shared: true },
-  { day: 0, s: "11:00", e: "12:05", t: "Check artefactos design copilot / tono y voz / diagramas de flujo", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 0, s: "12:10", e: "12:25", t: "Objetivos buk", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "11:00", e: "11:45", t: "Check artefactos design copilot / tono y voz / diagramas de flujo", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 0, s: "11:55", e: "12:10", t: "Objetivos buk", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "12:30", e: "13:00", t: "Macarena / Camilo", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "13:00", e: "14:00", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
