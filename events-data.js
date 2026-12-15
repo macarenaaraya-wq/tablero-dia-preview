@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-15 19:05";
+window.TABLERO_UPDATED = "2026-12-15 19:16";
 window.TABLERO_GEN_DATE = "2026-12-15";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -20,7 +20,7 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "16:30", e: "17:15", t: "\ud83e\udde9 salvador gonz\u00e1lez", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "17:20", e: "18:00", t: "Pairing Andco texturas", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "17:45", e: "18:30", t: "Revisi\u00f3n de skills PMs", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 0, s: "18:15", e: "19:00", t: "revision status marcas", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 0, s: "18:15", e: "19:15", t: "revision status marcas", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "09:00", e: "10:00", t: "Deck andco Brand UI", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:00", e: "10:00", t: "Tiempo de concentraci\u00f3n", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:45", e: "10:30", t: "\ud83d\udeb8 Luz Josefina", cal: "Topito", group: "personal", guests: 0, shared: true },
