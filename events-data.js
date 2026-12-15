@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-15 12:04";
+window.TABLERO_UPDATED = "2026-12-15 12:14";
 window.TABLERO_GEN_DATE = "2026-12-15";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -26,7 +26,7 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "21:30", e: "21:45", t: "documentacion piloto punches", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "21:45", e: "22:15", t: "ajustes presentacion ing", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "22:15", e: "23:00", t: "revision status marcas", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 1, s: "09:00", e: "10:00", t: "Libreria core design", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "09:00", e: "10:00", t: "Deck andco Brand UI", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:00", e: "10:00", t: "Tiempo de concentraci\u00f3n", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:45", e: "10:30", t: "\ud83d\udeb8 Luz Josefina", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "10:00", e: "10:45", t: "(Placeholder) Continuaci\u00f3n Marcas", cal: "Haulmer", group: "work", guests: 0 },
@@ -41,6 +41,7 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "15:30", e: "16:00", t: "Sync / 3 / Pruebas de Assets 3D", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "15:45", e: "16:30", t: "sesi\u00f3n TO oliver/constanza", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "16:46", e: "18:31", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
+  { day: 1, s: "19:00", e: "20:00", t: "Libreria core design", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "21:45", e: "22:00", t: "Jab\u00f3n pot\u00e1sico manto de Eva", cal: "Mokisha", group: "personal", guests: 0 },
 ];
 window.TABLERO_ALLDAY = [
