@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-15 11:44";
+window.TABLERO_UPDATED = "2026-12-15 11:54";
 window.TABLERO_GEN_DATE = "2026-12-15";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -14,7 +14,6 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "14:30", e: "15:00", t: "Sync mitad de ciclo (Roger)", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "15:00", e: "15:45", t: "amaranta", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "15:00", e: "16:00", t: "Rollout Sync", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 0, s: "15:15", e: "16:00", t: "Licitaci\u00f3n Fotos Tuu", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "15:45", e: "16:30", t: "\ud83e\udde9 leonardo hidalgo", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "16:10", e: "16:25", t: "Objetivos buk", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:25", e: "17:00", t: "Design Ops", cal: "Haulmer", group: "work", guests: 1 },
@@ -38,7 +37,7 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "13:00", e: "14:00", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "14:15", e: "15:00", t: "Sync acting-triada growth (adquisici\u00f3n)", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 1, s: "15:00", e: "15:30", t: "Marco / Macarena", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 1, s: "15:00", e: "15:30", t: "Licitaci\u00f3n Fotos Tuu", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "15:30", e: "16:00", t: "Sync / 3 / Pruebas de Assets 3D", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "15:45", e: "16:30", t: "sesi\u00f3n TO oliver/constanza", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "16:46", e: "18:31", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
