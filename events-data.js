@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-15 17:04";
+window.TABLERO_UPDATED = "2026-12-15 17:14";
 window.TABLERO_GEN_DATE = "2026-12-15";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -18,7 +18,7 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "16:10", e: "16:25", t: "Objetivos buk", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:25", e: "17:00", t: "Design Ops", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "16:30", e: "17:15", t: "\ud83e\udde9 salvador gonz\u00e1lez", cal: "Topito", group: "personal", guests: 0, shared: true },
-  { day: 0, s: "17:15", e: "18:00", t: "Pairing Andco texturas", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "17:20", e: "18:00", t: "Pairing Andco texturas", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "17:45", e: "18:30", t: "Revisi\u00f3n de skills PMs", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "18:30", e: "18:50", t: "Calidad en dise\u00f1o (Javi Vargas Bravo)", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "19:30", e: "20:15", t: "revision status marcas", cal: "Haulmer", group: "work", guests: 1 },
