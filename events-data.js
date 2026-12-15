@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-15 18:15";
+window.TABLERO_UPDATED = "2026-12-15 18:25";
 window.TABLERO_GEN_DATE = "2026-12-15";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -25,7 +25,7 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "09:00", e: "10:00", t: "Deck andco Brand UI", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:00", e: "10:00", t: "Tiempo de concentraci\u00f3n", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:45", e: "10:30", t: "\ud83d\udeb8 Luz Josefina", cal: "Topito", group: "personal", guests: 0, shared: true },
-  { day: 1, s: "10:00", e: "10:45", t: "(Placeholder) Continuaci\u00f3n Marcas", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "10:00", e: "10:45", t: "Steering Committee: Marcas", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "10:30", e: "11:00", t: "[Tentativo 1] - Preauth & Captura", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "11:00", e: "11:45", t: "Check nuevo WoW: Brand Mktg <> Creative", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "12:15", e: "13:00", t: "Sync mitad de ciclo (Cata) (toma 2)", cal: "Haulmer", group: "work", guests: 1 },
