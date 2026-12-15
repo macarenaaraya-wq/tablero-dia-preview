@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-15 09:12";
+window.TABLERO_UPDATED = "2026-12-15 09:22";
 window.TABLERO_GEN_DATE = "2026-12-15";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -17,6 +17,7 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "15:00", e: "15:45", t: "amaranta", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "15:00", e: "16:00", t: "Rollout Sync", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "15:45", e: "16:30", t: "\ud83e\udde9 leonardo hidalgo", cal: "Topito", group: "personal", guests: 0, shared: true },
+  { day: 0, s: "16:10", e: "16:25", t: "Objetivos buk", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:25", e: "17:00", t: "Design Ops", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "16:30", e: "17:15", t: "\ud83e\udde9 salvador gonz\u00e1lez", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "17:00", e: "17:45", t: "Conversaci\u00f3n Pilares Estrat\u00e9gicos de Producto", cal: "Haulmer", group: "work", guests: 0 },
@@ -24,6 +25,9 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "18:30", e: "18:50", t: "Calidad en dise\u00f1o (Javi Vargas Bravo)", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "19:00", e: "19:45", t: "Pairing Andco texturas", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "20:00", e: "21:15", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
+  { day: 0, s: "21:30", e: "21:45", t: "documentacion piloto punches", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "21:45", e: "22:15", t: "ajustes presentacion ing", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "22:15", e: "23:00", t: "revision status marcas", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "09:00", e: "10:00", t: "Libreria core design", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:00", e: "10:00", t: "Tiempo de concentraci\u00f3n", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:45", e: "10:30", t: "\ud83d\udeb8 Luz Josefina", cal: "Topito", group: "personal", guests: 0, shared: true },
