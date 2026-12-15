@@ -1,12 +1,11 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-15 10:23";
+window.TABLERO_UPDATED = "2026-12-15 10:33";
 window.TABLERO_GEN_DATE = "2026-12-15";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
   { day: 0, s: "09:00", e: "12:30", t: "\ud83d\udeb8 Aqualuna", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "09:15", e: "09:45", t: "Sync status DS auditoria", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "09:45", e: "10:30", t: "Cluster Payments FI PDs Sync", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 0, s: "10:30", e: "11:30", t: "ajustes skill copilot - decks", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "11:00", e: "12:00", t: "Priorizaci\u00f3n de proyectos web \u2013 Adquisici\u00f3n", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "12:00", e: "12:45", t: "Check nuevo WoW: Brand Mktg <> Creative", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "12:00", e: "13:00", t: "Optimizaci\u00f3n del Carrito y Flujo de Compra", cal: "Haulmer", group: "work", guests: 0 },
@@ -24,7 +23,7 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "17:45", e: "18:30", t: "Revisi\u00f3n de skills PMs", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "18:30", e: "18:50", t: "Calidad en dise\u00f1o (Javi Vargas Bravo)", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "19:00", e: "19:45", t: "Pairing Andco texturas", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "20:00", e: "21:15", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
+  { day: 0, s: "20:00", e: "21:00", t: "ajustes skill copilot - decks", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "21:30", e: "21:45", t: "documentacion piloto punches", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "21:45", e: "22:15", t: "ajustes presentacion ing", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "22:15", e: "23:00", t: "revision status marcas", cal: "Haulmer", group: "work", guests: 1 },
