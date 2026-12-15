@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-15 18:55";
+window.TABLERO_UPDATED = "2026-12-15 19:05";
 window.TABLERO_GEN_DATE = "2026-12-15";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -26,8 +26,9 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "09:45", e: "10:30", t: "\ud83d\udeb8 Luz Josefina", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "10:00", e: "10:45", t: "Steering Committee: Marcas", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "10:30", e: "11:00", t: "[Tentativo 1] - Preauth & Captura", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 1, s: "11:00", e: "11:45", t: "Check nuevo WoW: Brand Mktg <> Creative", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 1, s: "11:45", e: "12:30", t: "ajustes skill copilot - decks", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "11:00", e: "11:30", t: "Check nuevo WoW: Brand Mktg <> Creative", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 1, s: "11:30", e: "12:15", t: "ajustes skill copilot - decks", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "12:15", e: "12:30", t: "pausa", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "12:30", e: "13:15", t: "Sync mitad de ciclo (Cata) (toma 2)", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "13:15", e: "14:15", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
@@ -35,6 +36,7 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "15:00", e: "15:30", t: "Licitaci\u00f3n Fotos Tuu", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "15:30", e: "16:00", t: "Sync / 3 / Pruebas de Assets 3D", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "15:45", e: "16:30", t: "sesi\u00f3n TO oliver/constanza", cal: "Topito", group: "personal", guests: 0, shared: true },
+  { day: 1, s: "16:00", e: "16:15", t: "pausa", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "16:15", e: "16:35", t: "Calidad en dise\u00f1o (Javiera Vargas Bravo)", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "16:46", e: "18:31", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
   { day: 1, s: "20:15", e: "20:45", t: "documentacion piloto punches", cal: "Haulmer", group: "work", guests: 0 },
