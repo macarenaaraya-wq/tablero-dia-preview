@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-15 17:34";
+window.TABLERO_UPDATED = "2026-12-15 17:45";
 window.TABLERO_GEN_DATE = "2026-12-15";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -20,8 +20,7 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "16:30", e: "17:15", t: "\ud83e\udde9 salvador gonz\u00e1lez", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "17:20", e: "18:00", t: "Pairing Andco texturas", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "17:45", e: "18:30", t: "Revisi\u00f3n de skills PMs", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 0, s: "18:30", e: "18:50", t: "Calidad en dise\u00f1o (Javi Vargas Bravo)", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "19:30", e: "20:15", t: "revision status marcas", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 0, s: "18:15", e: "19:00", t: "revision status marcas", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "20:15", e: "21:45", t: "ajustes skill copilot - decks", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:00", e: "10:00", t: "Deck andco Brand UI", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:00", e: "10:00", t: "Tiempo de concentraci\u00f3n", cal: "Haulmer", group: "work", guests: 0 },
@@ -36,6 +35,7 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "15:00", e: "15:30", t: "Licitaci\u00f3n Fotos Tuu", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "15:30", e: "16:00", t: "Sync / 3 / Pruebas de Assets 3D", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "15:45", e: "16:30", t: "sesi\u00f3n TO oliver/constanza", cal: "Topito", group: "personal", guests: 0, shared: true },
+  { day: 1, s: "16:15", e: "16:35", t: "Calidad en dise\u00f1o (Javiera Vargas Bravo)", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "16:46", e: "18:31", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
   { day: 1, s: "19:00", e: "20:00", t: "Libreria core design", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "20:15", e: "20:30", t: "documentacion piloto punches", cal: "Haulmer", group: "work", guests: 0 },
