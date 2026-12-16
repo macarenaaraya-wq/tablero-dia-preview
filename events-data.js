@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-16 12:12";
+window.TABLERO_UPDATED = "2026-12-16 12:22";
 window.TABLERO_GEN_DATE = "2026-12-16";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -11,7 +11,8 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "11:15", e: "12:00", t: "ajustes skill copilot - decks", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "12:00", e: "13:00", t: "AndCo Cards \ud83d\udcb3", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "12:15", e: "12:30", t: "pausa", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "12:30", e: "13:15", t: "Sync mitad de ciclo (Cata) (toma 2)", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 0, s: "12:30", e: "13:00", t: "Sync mitad de ciclo (Cata) (toma 2)", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 0, s: "13:00", e: "13:15", t: "no disponible", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "13:15", e: "14:15", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "14:15", e: "15:00", t: "Sync acting-triada growth (adquisici\u00f3n)", cal: "Haulmer", group: "work", guests: 1 },
