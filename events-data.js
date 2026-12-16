@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-16 11:52";
+window.TABLERO_UPDATED = "2026-12-16 12:02";
 window.TABLERO_GEN_DATE = "2026-12-16";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -16,7 +16,6 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "14:15", e: "15:00", t: "Sync acting-triada growth (adquisici\u00f3n)", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "15:00", e: "15:30", t: "Licitaci\u00f3n Fotos Tuu", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "15:30", e: "16:00", t: "Sync / 3 / Pruebas de Assets 3D", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "16:00", e: "16:15", t: "pausa", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:15", e: "16:35", t: "Calidad en dise\u00f1o (Javiera Vargas Bravo)", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:46", e: "18:31", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
