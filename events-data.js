@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-16 20:06";
+window.TABLERO_UPDATED = "2026-12-16 20:16";
 window.TABLERO_GEN_DATE = "2026-12-16";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -21,8 +21,7 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "16:00", e: "16:30", t: "Licitaci\u00f3n Fotos Tuu", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:15", e: "16:35", t: "Calidad en dise\u00f1o (Javiera Vargas Bravo)", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:46", e: "18:31", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
-  { day: 0, s: "19:00", e: "20:15", t: "branding andco", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "20:15", e: "20:45", t: "documentacion piloto punches", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "21:00", e: "22:15", t: "branding andco", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "21:45", e: "22:00", t: "Jab\u00f3n pot\u00e1sico manto de Eva", cal: "Mokisha", group: "personal", guests: 0 },
   { day: 1, s: "09:00", e: "09:30", t: "Libreria core design", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:00", e: "09:45", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
@@ -34,6 +33,7 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "11:00", e: "11:50", t: "[Deep Dive] Payments & DTE", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "11:30", e: "12:00", t: "Check nuevo WoW: Brand Mktg <> Creative", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "12:00", e: "12:45", t: "Weekly HW", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "12:00", e: "13:00", t: "documentacion piloto punches", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "13:00", e: "14:00", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "14:30", e: "15:00", t: "Marco / Macarena", cal: "Haulmer", group: "work", guests: 1 },
