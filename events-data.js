@@ -1,14 +1,14 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-16 11:11";
+window.TABLERO_UPDATED = "2026-12-16 11:22";
 window.TABLERO_GEN_DATE = "2026-12-16";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
   { day: 0, s: "09:00", e: "10:00", t: "Deck andco Brand UI", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "09:00", e: "10:00", t: "Tiempo de concentraci\u00f3n", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "10:00", e: "11:00", t: "Steering Committee: Marcas", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "10:00", e: "11:15", t: "Steering Committee: Marcas", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "10:30", e: "11:00", t: "[Tentativo 1] - Preauth & Captura", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "10:30", e: "11:30", t: "Graduaci\u00f3n Aqualuna", cal: "Topito", group: "personal", guests: 0, shared: true },
-  { day: 0, s: "11:30", e: "12:15", t: "ajustes skill copilot - decks", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "11:15", e: "12:00", t: "ajustes skill copilot - decks", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "12:00", e: "13:00", t: "AndCo Cards \ud83d\udcb3", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "12:15", e: "12:30", t: "pausa", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "12:30", e: "13:15", t: "Sync mitad de ciclo (Cata) (toma 2)", cal: "Haulmer", group: "work", guests: 1 },
