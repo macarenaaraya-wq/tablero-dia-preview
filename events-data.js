@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-16 10:30";
+window.TABLERO_UPDATED = "2026-12-16 10:41";
 window.TABLERO_GEN_DATE = "2026-12-16";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -56,6 +56,7 @@ window.TABLERO_ALLDAY = [
   { day: 49, t: "Vacaciones Maca", cal: "Haulmer", group: "work", date: "2027-02-03" },
   { day: 50, t: "Vacaciones Maca", cal: "Haulmer", group: "work", date: "2027-02-04" },
   { day: 51, t: "Vacaciones Maca", cal: "Haulmer", group: "work", date: "2027-02-05" },
+  { day: 51, t: "Cocinar Moquita", cal: "Mokisha", group: "personal", date: "2027-02-05" },
   { day: 52, t: "Vacaciones Maca", cal: "Haulmer", group: "work", date: "2027-02-06" },
   { day: 53, t: "Vacaciones Maca", cal: "Haulmer", group: "work", date: "2027-02-07" },
   { day: 54, t: "Vacaciones Maca", cal: "Haulmer", group: "work", date: "2027-02-08" },
