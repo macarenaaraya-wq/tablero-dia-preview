@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-16 15:02";
+window.TABLERO_UPDATED = "2026-12-16 15:13";
 window.TABLERO_GEN_DATE = "2026-12-16";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -17,14 +17,15 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "14:15", e: "15:00", t: "Sync acting-triada growth (adquisici\u00f3n)", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "14:45", e: "15:00", t: "pausa", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "15:00", e: "15:30", t: "Licitaci\u00f3n Fotos Tuu", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "15:30", e: "16:15", t: "feedback skill copilot", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "15:00", e: "16:00", t: "andco brand", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "16:00", e: "16:30", t: "Licitaci\u00f3n Fotos Tuu", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:15", e: "16:35", t: "Calidad en dise\u00f1o (Javiera Vargas Bravo)", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:46", e: "18:31", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
+  { day: 0, s: "19:15", e: "20:00", t: "feedback skill copilot", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "20:15", e: "20:45", t: "documentacion piloto punches", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "21:45", e: "22:00", t: "Jab\u00f3n pot\u00e1sico manto de Eva", cal: "Mokisha", group: "personal", guests: 0 },
+  { day: 1, s: "09:00", e: "09:30", t: "Libreria core design", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:00", e: "09:45", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
-  { day: 1, s: "09:00", e: "09:45", t: "Libreria core design", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:00", e: "12:30", t: "\ud83d\udeb8 Aqualuna", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "09:30", e: "10:15", t: "Cluster SaaS PDs Sync", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "10:15", e: "10:30", t: "commute", cal: "Haulmer", group: "work", guests: 0 },
