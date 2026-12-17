@@ -1,11 +1,10 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-17 11:07";
+window.TABLERO_UPDATED = "2026-12-17 11:17";
 window.TABLERO_GEN_DATE = "2026-12-17";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
   { day: 0, s: "09:00", e: "09:30", t: "Libreria core design", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "09:00", e: "09:45", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
-  { day: 0, s: "09:00", e: "12:30", t: "\ud83d\udeb8 Aqualuna", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "09:30", e: "10:15", t: "Cluster SaaS PDs Sync", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "10:15", e: "10:30", t: "commute", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "10:30", e: "11:00", t: "Periodoncista", cal: "Haulmer", group: "work", guests: 0 },
