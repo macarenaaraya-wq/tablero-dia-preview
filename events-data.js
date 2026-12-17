@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-17 16:41";
+window.TABLERO_UPDATED = "2026-12-17 16:51";
 window.TABLERO_GEN_DATE = "2026-12-17";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -19,6 +19,7 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "15:00", e: "15:45", t: "Entrevista Ezequiel Pedrozo - Product Manager", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "15:50", e: "16:30", t: "Sync Brand Andco", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "16:45", e: "17:30", t: "Update Sitio Haulmer", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "17:00", e: "17:15", t: "pausa", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "17:15", e: "17:45", t: "Conversaci\u00f3n Pilares Estrat\u00e9gicos de Producto", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "17:45", e: "18:30", t: "Dominga Guzm\u00e1n", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "17:45", e: "18:30", t: "Presentaci\u00f3n Pilares", cal: "Haulmer", group: "work", guests: 0 },
