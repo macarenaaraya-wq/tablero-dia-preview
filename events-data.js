@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-17 17:11";
+window.TABLERO_UPDATED = "2026-12-17 17:21";
 window.TABLERO_GEN_DATE = "2026-12-17";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -24,7 +24,6 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "17:15", e: "17:45", t: "Conversaci\u00f3n Pilares Estrat\u00e9gicos de Producto", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "17:45", e: "18:30", t: "Presentaci\u00f3n Pilares", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "18:35", e: "18:55", t: "Calidad en dise\u00f1o (Catalina Gonzalez Sanchez)", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "19:00", e: "19:45", t: "feedback skill copilot", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "20:00", e: "21:00", t: "documentacion piloto punches", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:00", e: "09:30", t: "Mar\u00eda de los \u00c1ngeles / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "09:30", e: "10:00", t: "Sync OPS", cal: "Haulmer", group: "work", guests: 1 },
@@ -33,7 +32,9 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "11:30", e: "12:15", t: "Karen / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "12:00", e: "12:50", t: "EMDR", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "12:45", e: "13:30", t: "Blocked - OOO", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 1, s: "15:00", e: "16:30", t: "Tiempo de concentraci\u00f3n", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "13:45", e: "15:00", t: "feedback skill copilot", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "15:00", e: "16:00", t: "Tiempo de concentraci\u00f3n", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "16:00", e: "16:30", t: "no disponible", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "16:30", e: "17:00", t: "medicina del viajero", cal: "Haulmer", group: "work", guests: 0 },
 ];
 window.TABLERO_ALLDAY = [
