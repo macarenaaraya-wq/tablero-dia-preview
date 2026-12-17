@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-17 11:37";
+window.TABLERO_UPDATED = "2026-12-17 11:47";
 window.TABLERO_GEN_DATE = "2026-12-17";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -12,18 +12,19 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "11:00", e: "11:50", t: "[Deep Dive] Payments & DTE", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "11:30", e: "12:00", t: "Check nuevo WoW: Brand Mktg <> Creative", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "12:00", e: "12:45", t: "Weekly HW", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "12:00", e: "13:00", t: "documentacion piloto punches", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "12:30", e: "13:00", t: "revisar deck pilares", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "13:00", e: "14:00", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "14:30", e: "15:00", t: "Marco / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "15:00", e: "15:45", t: "Entrevista Ezequiel Pedrozo - Product Manager", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "15:45", e: "16:30", t: "Sync Brand Andco", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 0, s: "16:00", e: "16:45", t: "feedback skill copilot", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:45", e: "17:30", t: "Update Sitio Haulmer", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "17:15", e: "17:45", t: "Conversaci\u00f3n Pilares Estrat\u00e9gicos de Producto", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "17:45", e: "18:30", t: "(Placeholder) Presentaci\u00f3n Pilares", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "17:45", e: "18:30", t: "Dominga Guzm\u00e1n", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "18:35", e: "18:55", t: "Calidad en dise\u00f1o (Catalina Gonzalez Sanchez)", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "19:00", e: "19:45", t: "feedback skill copilot", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "20:00", e: "21:00", t: "documentacion piloto punches", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:00", e: "09:30", t: "Mar\u00eda de los \u00c1ngeles / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "09:30", e: "10:00", t: "Sync OPS", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "10:00", e: "10:45", t: "Design Copilot - Agente de Dise\u00f1o (PMs)", cal: "Haulmer", group: "work", guests: 0 },
