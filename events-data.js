@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-18 11:31";
+window.TABLERO_UPDATED = "2026-12-18 11:41";
 window.TABLERO_GEN_DATE = "2026-12-18";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -8,7 +8,8 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "10:00", e: "10:45", t: "Design Copilot - Agente de Dise\u00f1o (PMs)", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "10:45", e: "11:00", t: "pendientes", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "11:00", e: "11:30", t: "Maca <> Kari", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 0, s: "11:30", e: "12:15", t: "Karen / Macarena", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 0, s: "11:30", e: "12:00", t: "Karen / Macarena", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 0, s: "12:00", e: "12:45", t: "no disponible", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "12:00", e: "12:50", t: "EMDR", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "12:45", e: "13:30", t: "Blocked - OOO", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "13:45", e: "15:00", t: "feedback skill copilot", cal: "Haulmer", group: "work", guests: 0 },
