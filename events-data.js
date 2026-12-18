@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-18 17:15";
+window.TABLERO_UPDATED = "2026-12-18 19:13";
 window.TABLERO_GEN_DATE = "2026-12-18";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -16,6 +16,7 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "15:00", e: "16:00", t: "Tiempo de concentraci\u00f3n", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:00", e: "16:30", t: "no disponible", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:30", e: "17:00", t: "medicina del viajero", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "17:15", e: "18:45", t: "Vacunaci\u00f3n", cal: "Haulmer", group: "work", guests: 0 },
 ];
 window.TABLERO_ALLDAY = [
   { day: 18, t: "(Placeholder) direcci\u00f3n de arte TUU - sesion fotogr\u00e1fica", cal: "Haulmer", group: "work", date: "2027-01-05" },
