@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-19 07:44";
+window.TABLERO_UPDATED = "2026-12-19 10:20";
 window.TABLERO_GEN_DATE = "2026-12-19";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
