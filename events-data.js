@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-21 08:58";
+window.TABLERO_UPDATED = "2026-12-21 09:08";
 window.TABLERO_GEN_DATE = "2026-12-21";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -40,7 +40,6 @@ window.TABLERO_EVENTS = [
 window.TABLERO_ALLDAY = [
   { day: 15, t: "(Placeholder) direcci\u00f3n de arte TUU - sesion fotogr\u00e1fica", cal: "Haulmer", group: "work", date: "2027-01-05" },
   { day: 18, t: "Cocinar Moquita", cal: "Mokisha", group: "personal", date: "2027-01-08" },
-  { day: 35, t: "Vacaciones Maca", cal: "Haulmer", group: "work", date: "2027-01-25" },
   { day: 36, t: "Vacaciones Maca", cal: "Haulmer", group: "work", date: "2027-01-26" },
   { day: 37, t: "Vacaciones Maca", cal: "Haulmer", group: "work", date: "2027-01-27" },
   { day: 38, t: "Vacaciones Maca", cal: "Haulmer", group: "work", date: "2027-01-28" },
@@ -67,5 +66,6 @@ window.TABLERO_ALLDAY = [
   { day: 58, t: "Vacaciones Maca", cal: "Haulmer", group: "work", date: "2027-02-17" },
   { day: 59, t: "Vacaciones Maca", cal: "Haulmer", group: "work", date: "2027-02-18" },
   { day: 60, t: "Vacaciones Maca", cal: "Haulmer", group: "work", date: "2027-02-19" },
+  { day: 61, t: "Vacaciones Maca", cal: "Haulmer", group: "work", date: "2027-02-20" },
 ];
 window.TABLERO_HOLIDAY = { t: "Navidad", date: "2026-12-25", days: 4 };
