@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-21 15:35";
+window.TABLERO_UPDATED = "2026-12-21 15:45";
 window.TABLERO_GEN_DATE = "2026-12-21";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -16,6 +16,7 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "14:00", e: "15:00", t: "ajustes deck ing", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "15:00", e: "15:55", t: "Onboardings y estrategias de adopcion", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "15:45", e: "16:15", t: "wrap dise\u00f1o 2027", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:15", e: "16:35", t: "Calidad en dise\u00f1o (Javiera Vargas Bravo)", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:45", e: "18:30", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
   { day: 0, s: "19:00", e: "19:45", t: "pulido deck m\u00f1n", cal: "Haulmer", group: "work", guests: 0 },
