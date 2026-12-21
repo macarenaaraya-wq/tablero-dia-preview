@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-21 09:49";
+window.TABLERO_UPDATED = "2026-12-21 09:59";
 window.TABLERO_GEN_DATE = "2026-12-21";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -10,6 +10,7 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "09:30", e: "10:15", t: "AndCo. graphics", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "10:15", e: "11:00", t: "Sync Design Chapter", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "11:00", e: "11:30", t: "L\u00ednea Gr\u00e1fica TUU | Pilares de Contenido", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "11:30", e: "12:00", t: "revisar pruebas clientes internos", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "12:00", e: "13:00", t: "No disponible", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "13:00", e: "14:00", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
