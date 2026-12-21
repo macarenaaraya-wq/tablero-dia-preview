@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-21 18:38";
+window.TABLERO_UPDATED = "2026-12-21 18:48";
 window.TABLERO_GEN_DATE = "2026-12-21";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -18,7 +18,7 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "15:00", e: "15:55", t: "Onboardings y estrategias de adopcion", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:15", e: "16:35", t: "Calidad en dise\u00f1o (Javiera Vargas Bravo)", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:45", e: "18:30", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
-  { day: 0, s: "19:00", e: "19:45", t: "pulido deck m\u00f1n", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "19:15", e: "20:00", t: "pulido deck m\u00f1n", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "22:00", e: "22:15", t: "Jab\u00f3n pot\u00e1sico ficus", cal: "Mokisha", group: "personal", guests: 0 },
   { day: 1, s: "09:00", e: "09:45", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 1, s: "09:00", e: "09:45", t: "\ud83e\udde9 Amaranta", cal: "Topito", group: "personal", guests: 0, shared: true },
