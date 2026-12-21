@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-21 09:28";
+window.TABLERO_UPDATED = "2026-12-21 09:39";
 window.TABLERO_GEN_DATE = "2026-12-21";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -14,7 +14,6 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "13:00", e: "14:00", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "15:00", e: "15:30", t: "Catalina / Macarena", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 0, s: "15:00", e: "15:45", t: "\ud83e\udde9 tom\u00e1s valenzuela", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "15:00", e: "15:55", t: "Onboardings y estrategias de adopcion", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:15", e: "16:35", t: "Calidad en dise\u00f1o (Javiera Vargas Bravo)", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:30", e: "17:15", t: "\ud83e\udde9 Salvador Gonz\u00e1lez", cal: "Topito", group: "personal", guests: 0, shared: true },
@@ -30,6 +29,7 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "13:00", e: "14:00", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "14:30", e: "15:00", t: "Sebasti\u00e1n / Macarena", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 1, s: "15:00", e: "15:45", t: "\ud83e\udde9 tom\u00e1s valenzuela", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "15:00", e: "16:00", t: "Rollout Sync", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "15:45", e: "16:30", t: "\ud83e\udde9 Amaranta", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "16:00", e: "16:45", t: "Conversemos de: Go to Market - Retail", cal: "Haulmer", group: "work", guests: 0 },
