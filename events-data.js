@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-21 17:23";
+window.TABLERO_UPDATED = "2026-12-21 18:18";
 window.TABLERO_GEN_DATE = "2026-12-21";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -33,6 +33,7 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "14:30", e: "15:00", t: "Sebasti\u00e1n / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "15:00", e: "15:45", t: "\ud83e\udde9 tom\u00e1s valenzuela", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "15:00", e: "16:00", t: "Rollout Sync", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 1, s: "15:00", e: "16:00", t: "Seguimiento voz y tono", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "15:45", e: "16:30", t: "\ud83e\udde9 Lorenzo paz", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "16:00", e: "16:45", t: "Conversemos de: Go to Market - Retail", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "16:30", e: "17:15", t: "\ud83e\udde9 salvador gonz\u00e1lez", cal: "Topito", group: "personal", guests: 0, shared: true },
