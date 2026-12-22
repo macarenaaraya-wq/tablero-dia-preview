@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-22 12:23";
+window.TABLERO_UPDATED = "2026-12-22 12:33";
 window.TABLERO_GEN_DATE = "2026-12-22";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -15,15 +15,13 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "13:30", e: "14:30", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "14:30", e: "15:00", t: "Sebasti\u00e1n / Macarena", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 0, s: "15:00", e: "15:45", t: "\ud83e\udde9 tom\u00e1s valenzuela", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "15:00", e: "16:00", t: "Rollout Sync", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "15:00", e: "16:00", t: "Seguimiento voz y tono", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "15:45", e: "16:30", t: "\ud83e\udde9 Lorenzo paz", cal: "Topito", group: "personal", guests: 0, shared: true },
+  { day: 0, s: "15:45", e: "16:30", t: "\ud83e\udde9 Vicente Leiva", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "16:00", e: "16:45", t: "Conversemos de: Go to Market - Retail", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:30", e: "17:15", t: "\ud83e\udde9 salvador gonz\u00e1lez", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "17:00", e: "18:00", t: "[Marcas] Cierre del filtro y mandato para las startups Haulmer", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "17:15", e: "18:00", t: "\ud83e\udde9 Vicente Leiva", cal: "Topito", group: "personal", guests: 0, shared: true },
-  { day: 0, s: "17:15", e: "18:00", t: "\ud83e\udde9 Vicente Urz\u00faa", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "18:00", e: "18:30", t: "Catalina / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "18:30", e: "19:00", t: "Conocimiento > Copilot", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "19:30", e: "20:30", t: "wrap dise\u00f1o 2027", cal: "Haulmer", group: "work", guests: 0 },
@@ -40,6 +38,7 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "14:00", e: "15:20", t: "[Executive Review] Producto", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "14:15", e: "15:00", t: "Sync acting-triada growth (adquisici\u00f3n)", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 1, s: "14:30", e: "15:30", t: "Aqualuna", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "15:30", e: "16:45", t: "Sessions: Plan Estrat\u00e9gico 27\u2019", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "16:00", e: "16:45", t: "Dominga Guzm\u00e1n", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "16:46", e: "18:31", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
