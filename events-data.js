@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-22 13:13";
+window.TABLERO_UPDATED = "2026-12-22 13:23";
 window.TABLERO_GEN_DATE = "2026-12-22";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -23,6 +23,7 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "17:00", e: "18:00", t: "[Marcas] Cierre del filtro y mandato para las startups Haulmer", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "18:00", e: "18:30", t: "Catalina / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "18:30", e: "19:00", t: "Conocimiento > Copilot", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "19:00", e: "19:30", t: "Avira", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "19:30", e: "20:30", t: "wrap dise\u00f1o 2027", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "20:30", e: "21:29", t: "Psicologo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:00", e: "09:30", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
