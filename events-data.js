@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-22 10:41";
+window.TABLERO_UPDATED = "2026-12-22 10:51";
 window.TABLERO_GEN_DATE = "2026-12-22";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -9,7 +9,8 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "09:15", e: "09:45", t: "Check Tarjetas AndCo.", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "09:45", e: "10:30", t: "Agente de Dise\u00f1o para ING (design-copilot)", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "10:45", e: "11:30", t: "Cluster Payments FI PDs Sync", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 0, s: "11:45", e: "12:30", t: "Dry Run -  Demo Andco", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "11:30", e: "12:00", t: "Dry Run -  Demo Andco", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "12:00", e: "12:30", t: "no disponible", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "12:30", e: "13:30", t: "deck andco", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "13:30", e: "14:30", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
