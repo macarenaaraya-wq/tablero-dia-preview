@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-22 17:34";
+window.TABLERO_UPDATED = "2026-12-22 17:44";
 window.TABLERO_GEN_DATE = "2026-12-22";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -22,10 +22,8 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "16:00", e: "16:45", t: "Conversemos de: Go to Market - Retail", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:30", e: "17:15", t: "\ud83e\udde9 salvador gonz\u00e1lez", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "17:00", e: "18:00", t: "[Marcas] Cierre del filtro y mandato para las startups Haulmer", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "17:00", e: "18:00", t: "deck andco", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "18:00", e: "18:30", t: "Catalina / Macarena", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 0, s: "18:30", e: "19:30", t: "no disponible", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "19:30", e: "20:30", t: "wrap dise\u00f1o 2027", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "17:00", e: "18:30", t: "deck andco", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "18:30", e: "20:30", t: "no disponible", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "20:30", e: "21:29", t: "Psicologo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:00", e: "09:30", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 1, s: "09:15", e: "10:00", t: "\ud83d\udeb8 Luz Josefina", cal: "Topito", group: "personal", guests: 0, shared: true },
@@ -40,10 +38,12 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "14:00", e: "15:20", t: "[Executive Review] Producto", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "14:15", e: "15:00", t: "Sync acting-triada growth (adquisici\u00f3n)", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "14:30", e: "15:30", t: "Aqualuna", cal: "Topito", group: "personal", guests: 0, shared: true },
+  { day: 1, s: "15:00", e: "15:30", t: "Catalina / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "15:30", e: "16:45", t: "Sessions: Plan Estrat\u00e9gico 27\u2019", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "16:30", e: "17:15", t: "Dominga Guzm\u00e1n", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "16:46", e: "18:31", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
   { day: 1, s: "18:00", e: "18:45", t: "EMDR", cal: "Topito", group: "personal", guests: 0, shared: true },
+  { day: 1, s: "19:00", e: "20:00", t: "wrap dise\u00f1o 2027", cal: "Haulmer", group: "work", guests: 0 },
 ];
 window.TABLERO_ALLDAY = [
   { day: 14, t: "(Placeholder) direcci\u00f3n de arte TUU - sesion fotogr\u00e1fica", cal: "Haulmer", group: "work", date: "2027-01-05" },
