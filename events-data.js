@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-22 10:11";
+window.TABLERO_UPDATED = "2026-12-22 10:21";
 window.TABLERO_GEN_DATE = "2026-12-22";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -24,6 +24,7 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "17:15", e: "18:00", t: "\ud83e\udde9 Vicente Leiva", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "17:15", e: "18:00", t: "\ud83e\udde9 Vicente Urz\u00faa", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "18:00", e: "18:30", t: "Catalina / Macarena", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 0, s: "18:30", e: "19:00", t: "Conocimiento > Copilot", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "20:30", e: "21:29", t: "Psicologo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:00", e: "09:30", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 1, s: "09:15", e: "10:00", t: "\ud83d\udeb8 Luz Josefina", cal: "Topito", group: "personal", guests: 0, shared: true },
