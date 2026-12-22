@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-22 12:43";
+window.TABLERO_UPDATED = "2026-12-22 12:53";
 window.TABLERO_GEN_DATE = "2026-12-22";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -11,10 +11,9 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "10:45", e: "11:30", t: "Cluster Payments FI PDs Sync", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "11:30", e: "12:00", t: "Dry Run -  Demo Andco", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "12:00", e: "12:30", t: "no disponible", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "12:30", e: "13:30", t: "deck andco", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "13:30", e: "14:30", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "13:00", e: "14:00", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 0, s: "14:30", e: "15:00", t: "Sebasti\u00e1n / Macarena", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 0, s: "14:00", e: "15:00", t: "deck andco", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "15:00", e: "16:00", t: "Rollout Sync", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "15:00", e: "16:00", t: "Seguimiento voz y tono", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "15:45", e: "16:30", t: "\ud83e\udde9 Lorenzo paz", cal: "Topito", group: "personal", guests: 0, shared: true },
@@ -30,7 +29,7 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "09:15", e: "10:00", t: "\ud83d\udeb8 Luz Josefina", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "09:30", e: "10:15", t: "Personas + dise\u00f1o", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "10:00", e: "10:45", t: "\ud83d\udeb8Facu", cal: "Topito", group: "personal", guests: 0, shared: true },
-  { day: 1, s: "10:15", e: "10:45", t: "focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
+  { day: 1, s: "10:15", e: "10:45", t: "Sebasti\u00e1n / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "10:45", e: "11:30", t: "Discuss: Garant\u00eda con tarjeta (Payments)", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "11:30", e: "12:30", t: "Brand & UI Showcase AndCo.", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "12:30", e: "13:00", t: "no disponible", cal: "Haulmer", group: "work", guests: 0 },
