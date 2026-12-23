@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-23 18:14";
+window.TABLERO_UPDATED = "2026-12-23 18:33";
 window.TABLERO_GEN_DATE = "2026-12-23";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -17,7 +17,6 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "15:30", e: "16:45", t: "Sessions: Plan Estrat\u00e9gico 27\u2019", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "16:46", e: "18:31", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
   { day: 0, s: "18:00", e: "18:45", t: "EMDR", cal: "Topito", group: "personal", guests: 0, shared: true },
-  { day: 0, s: "19:00", e: "20:00", t: "wrap dise\u00f1o 2027", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "09:00", e: "09:45", t: "Sync OPS", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "09:45", e: "10:30", t: "Design Ops | Revisi\u00f3n presentaci\u00f3n All Hands", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "10:30", e: "11:00", t: "Cluster SaaS PDs Sync", cal: "Haulmer", group: "work", guests: 1 },
