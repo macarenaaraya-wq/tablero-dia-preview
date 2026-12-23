@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-23 18:53";
+window.TABLERO_UPDATED = "2026-12-23 20:39";
 window.TABLERO_GEN_DATE = "2026-12-23";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -20,6 +20,7 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "09:00", e: "09:45", t: "Sync OPS", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "09:45", e: "10:30", t: "Design Ops | Revisi\u00f3n presentaci\u00f3n All Hands", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "10:30", e: "11:00", t: "Cluster SaaS PDs Sync", cal: "Haulmer", group: "work", guests: 1 },
+  { day: 1, s: "10:30", e: "11:00", t: "Estilo haulmer web", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "11:00", e: "11:15", t: "commute dentista", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "11:15", e: "11:45", t: "Retiro de brackets (dentista)", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "11:45", e: "12:00", t: "commute dentista", cal: "Haulmer", group: "work", guests: 0 },
@@ -27,7 +28,6 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "13:00", e: "14:00", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "14:00", e: "14:30", t: "Monthly Pau <> Maca", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 1, s: "14:30", e: "15:00", t: "Estilo haulmer web", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "15:00", e: "16:00", t: "focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 1, s: "15:00", e: "16:00", t: "reembolsos", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "16:00", e: "16:45", t: "Dominga Guzm\u00e1n", cal: "Topito", group: "personal", guests: 0, shared: true },
