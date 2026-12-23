@@ -1,13 +1,12 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-23 10:02";
+window.TABLERO_UPDATED = "2026-12-23 10:12";
 window.TABLERO_GEN_DATE = "2026-12-23";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
   { day: 0, s: "09:00", e: "09:30", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 0, s: "09:15", e: "10:00", t: "\ud83d\udeb8 Luz Josefina", cal: "Topito", group: "personal", guests: 0, shared: true },
-  { day: 0, s: "09:30", e: "10:15", t: "Personas + dise\u00f1o", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "09:30", e: "10:30", t: "Personas + dise\u00f1o", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "10:00", e: "10:45", t: "\ud83d\udeb8Facu", cal: "Topito", group: "personal", guests: 0, shared: true },
-  { day: 0, s: "10:15", e: "10:45", t: "Sebasti\u00e1n / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "10:45", e: "11:30", t: "Discuss: Garant\u00eda con tarjeta (Payments)", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "11:30", e: "12:30", t: "Brand & UI Showcase AndCo.", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "12:30", e: "13:00", t: "Conocimiento > Copilot", cal: "Haulmer", group: "work", guests: 0 },
@@ -28,6 +27,7 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "11:00", e: "11:15", t: "commute dentista", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "11:15", e: "11:45", t: "Retiro de brackets (dentista)", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "11:45", e: "12:00", t: "commute dentista", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "12:00", e: "12:30", t: "Sebasti\u00e1n / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "12:30", e: "13:00", t: "Monthly Pau <> Maca", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "13:00", e: "14:00", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
