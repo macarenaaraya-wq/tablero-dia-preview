@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-23 12:34";
+window.TABLERO_UPDATED = "2026-12-23 12:44";
 window.TABLERO_GEN_DATE = "2026-12-23";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -9,6 +9,7 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "10:00", e: "10:45", t: "\ud83d\udeb8Facu", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "10:45", e: "11:30", t: "Discuss: Garant\u00eda con tarjeta (Payments)", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "11:30", e: "12:30", t: "Brand & UI Showcase AndCo.", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 0, s: "12:30", e: "13:00", t: "no disponible", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "13:00", e: "14:00", t: "\ud83e\udd57 Almuerzo", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "14:00", e: "15:20", t: "[Executive Review] Producto", cal: "Haulmer", group: "work", guests: 0 },
