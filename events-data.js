@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-23 16:41";
+window.TABLERO_UPDATED = "2026-12-23 16:51";
 window.TABLERO_GEN_DATE = "2026-12-23";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -15,7 +15,6 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "14:00", e: "15:20", t: "[Executive Review] Producto", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "14:30", e: "15:30", t: "Aqualuna", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "15:30", e: "16:45", t: "Sessions: Plan Estrat\u00e9gico 27\u2019", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "16:30", e: "17:15", t: "Dominga Guzm\u00e1n", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "16:46", e: "18:31", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
   { day: 0, s: "18:00", e: "18:45", t: "EMDR", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "19:00", e: "20:00", t: "wrap dise\u00f1o 2027", cal: "Haulmer", group: "work", guests: 0 },
@@ -32,6 +31,7 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "14:30", e: "15:00", t: "Estilo haulmer web", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "15:00", e: "16:00", t: "focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 1, s: "15:00", e: "16:00", t: "reembolsos", cal: "Haulmer", group: "work", guests: 0 },
+  { day: 1, s: "16:00", e: "16:45", t: "Dominga Guzm\u00e1n", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "16:00", e: "20:00", t: "no disponible", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "21:45", e: "22:00", t: "Jab\u00f3n pot\u00e1sico manto de Eva", cal: "Mokisha", group: "personal", guests: 0 },
 ];
