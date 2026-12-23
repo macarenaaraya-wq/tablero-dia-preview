@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-23 15:00";
+window.TABLERO_UPDATED = "2026-12-23 15:10";
 window.TABLERO_GEN_DATE = "2026-12-23";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -34,6 +34,7 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "14:00", e: "14:15", t: "\ud83e\udd9a Daily AndCo. Experience", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "14:30", e: "15:00", t: "Estilo haulmer web", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "15:00", e: "16:00", t: "focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
+  { day: 1, s: "15:00", e: "16:00", t: "reembolsos", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "16:00", e: "20:00", t: "no disponible", cal: "Haulmer", group: "work", guests: 0 },
   { day: 1, s: "21:45", e: "22:00", t: "Jab\u00f3n pot\u00e1sico manto de Eva", cal: "Mokisha", group: "personal", guests: 0 },
 ];
