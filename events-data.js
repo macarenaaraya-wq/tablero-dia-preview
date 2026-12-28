@@ -1,5 +1,5 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-28 10:51";
+window.TABLERO_UPDATED = "2026-12-28 11:13";
 window.TABLERO_GEN_DATE = "2026-12-28";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
@@ -19,10 +19,8 @@ window.TABLERO_EVENTS = [
   { day: 0, s: "15:15", e: "15:45", t: "New hire check-in (Yami)", cal: "Haulmer", group: "work", guests: 0 },
   { day: 0, s: "15:45", e: "16:30", t: "\ud83e\udde9 Helena Von Frey", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "16:15", e: "16:35", t: "Calidad en dise\u00f1o (Catalina Gonzalez Sanchez)", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 0, s: "16:30", e: "17:15", t: "\ud83e\udde9 Salvador Gonz\u00e1lez", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "16:45", e: "18:30", t: "Pilates", cal: "Haulmer", group: "work", guests: 0, type: "away" },
   { day: 0, s: "17:15", e: "18:00", t: "\ud83e\udde9 Vicente Leiva", cal: "Topito", group: "personal", guests: 0, shared: true },
-  { day: 0, s: "17:15", e: "18:00", t: "\ud83e\udde9 Vicente Urz\u00faa", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "22:00", e: "22:15", t: "Jab\u00f3n pot\u00e1sico ficus", cal: "Mokisha", group: "personal", guests: 0 },
   { day: 1, s: "09:00", e: "09:45", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 1, s: "09:45", e: "10:30", t: "Cluster Payments FI PDs Sync", cal: "Haulmer", group: "work", guests: 1 },
@@ -37,7 +35,6 @@ window.TABLERO_EVENTS = [
   { day: 1, s: "15:00", e: "16:00", t: "Rollout Sync", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "15:30", e: "16:30", t: "Mart\u00edn Olivera", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "16:00", e: "17:15", t: "Design copilot", cal: "Haulmer", group: "work", guests: 0 },
-  { day: 1, s: "16:30", e: "17:15", t: "\ud83e\udde9 salvador gonz\u00e1lez", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 1, s: "17:20", e: "18:05", t: "Design Ops", cal: "Haulmer", group: "work", guests: 1 },
   { day: 1, s: "18:30", e: "18:50", t: "Calidad en dise\u00f1o (Roger Garc\u00eda)", cal: "Haulmer", group: "work", guests: 0 },
 ];
