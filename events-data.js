@@ -1,14 +1,14 @@
 // Generado por sync-tablero-events.py. No editar a mano.
-window.TABLERO_UPDATED = "2026-12-31 09:33";
+window.TABLERO_UPDATED = "2026-12-31 10:04";
 window.TABLERO_GEN_DATE = "2026-12-31";
 window.TABLERO_BATTERY = null;
 window.TABLERO_EVENTS = [
   { day: 0, s: "09:00", e: "09:45", t: "Focus time", cal: "Haulmer", group: "work", guests: 0, type: "focus" },
   { day: 0, s: "09:30", e: "10:15", t: "\ud83d\udeb8 Luz Josefina", cal: "Topito", group: "personal", guests: 0, shared: true },
+  { day: 0, s: "09:45", e: "10:15", t: "Marco / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "09:45", e: "10:30", t: "Cluster SaaS PDs Sync", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "10:15", e: "11:00", t: "\ud83d\udeb8Facu", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "10:30", e: "11:00", t: "Sync OPS", cal: "Haulmer", group: "work", guests: 1 },
-  { day: 0, s: "11:00", e: "11:15", t: "Marco / Macarena", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "11:00", e: "11:50", t: "Maca <> Kari", cal: "Haulmer", group: "work", guests: 1 },
   { day: 0, s: "12:00", e: "12:45", t: "Dominga Guzm\u00e1n", cal: "Topito", group: "personal", guests: 0, shared: true },
   { day: 0, s: "12:00", e: "13:00", t: "Reuni\u00f3n Mensual IE HW", cal: "Haulmer", group: "work", guests: 0 },
